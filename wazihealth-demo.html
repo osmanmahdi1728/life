@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-cXkCjQIQ8hWPE3o4qIMjPmzrby84thTsxUc00kc1RpM='; script-src 'sha256-X7MuNzHaeC17jdIGo/QkX+Cnuo9eHr+g3r5iDcsSTuA=' 'sha256-8dMiF1/K8V/vpivz+jKciItrvrEchTVtHy+mCMItS1w=' 'sha256-IRes7/opSzktN1CTQEB9i5OX6RgllmbTRHyC1LIyBNQ=' 'sha256-hh1rlSoWXS+fUBhc9Br62jfuzayOi3ObzfM8ImhzHTo='; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-K6tEbAzEFSs3m+PnlHx/E8pLqwh3WVjVlhSK0BfO2nw='; script-src 'sha256-X7MuNzHaeC17jdIGo/QkX+Cnuo9eHr+g3r5iDcsSTuA=' 'sha256-8dMiF1/K8V/vpivz+jKciItrvrEchTVtHy+mCMItS1w=' 'sha256-IRes7/opSzktN1CTQEB9i5OX6RgllmbTRHyC1LIyBNQ=' 'sha256-Z13ExCArdwJ96Vg0A04KIsdBf1iQ/5wTBAQaeptnug4='; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <title>Wazihealth: from approval to paid</title>
   <meta name="description" content="Insurance approvals and claim follow-up for clinics. Demo with invented data.">
@@ -650,6 +650,12 @@ body:has(.tour:not([hidden])) .case-main footer { position: static; }
 @keyframes sweep { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 @keyframes draw { from { stroke-dashoffset: 1; } 60%, to { stroke-dashoffset: 0; } }
 
+.demo { display: flex; align-items: center; gap: .9rem; }
+.demo a { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--fg); font-weight: 500; text-decoration: none; white-space: nowrap; }
+.demo a .ico { width: 1rem; transition: transform var(--hover-out); }
+@media (hover: hover) { .demo a:hover { text-decoration: underline; text-underline-offset: .2em; } .demo a:hover .ico { transform: translateX(-3px); } }
+@media (max-width: 1000px) and (min-width: 821px) { .where { display: none; } .demo { flex: 1; min-width: 0; padding-left: 0; } .demo span { min-width: 0; line-height: 1.25; white-space: normal; } }
+
 /* The sidebar folded to icons */
 @media (min-width: 821px) {
   .nav .glide { width: 100% !important; }
@@ -704,7 +710,7 @@ body:has(.tour:not([hidden])) .case-main footer { position: static; }
   .top .top-find { display: grid; }
   .top .top-me { display: flex; min-height: 44px; padding: .2rem; }
   .top-me > span:not(.avatar), .top-me .ico, .where, .top .top-tour { display: none; }
-  .demo { order: 9; width: 100%; padding: 0; font-size: .84rem; }
+  .demo { order: 9; justify-content: space-between; width: 100%; padding: 0; font-size: .84rem; }
   main { padding: 1.1rem 1rem 7rem; }
   .tour { left: 50%; bottom: 5rem; flex-direction: column; align-items: stretch; gap: .6rem; width: calc(100vw - 1.5rem); }
   .tour-act { justify-content: space-between; }
@@ -1371,7 +1377,7 @@ window.KIT = (() => {
     $('top').replaceChildren(
       h('p', { class: 'brand' }, logo(), h('span', {}, 'Wazihealth')),
       h('p', { class: 'where' }, h('span', {}, D.clinic), h('b', {}, NAMES[s.view])),
-      h('p', { class: 'demo' }, 'Demo, invented data'),
+      h('p', { class: 'demo' }, h('span', {}, 'Demo, invented data'), h('a', { href: 'https://osmanmahdi-portfolio.vercel.app/' }, icon('back'), 'Osman’s portfolio')),
       h('div', { class: 'seg', id: 'market', role: 'group', 'aria-label': 'Country', 'data-glide': 'market' }, ...['us', 'ca'].map((id) => button(window.WAZI[id].short, () => { market = id; fresh(); endTour(); render(); say(`Now showing ${D.name}`); document.querySelector('#market [aria-pressed=true]').focus(); }, '', { 'aria-pressed': String(market === id), 'aria-label': window.WAZI[id].name, 'data-tip': window.WAZI[id].name }))),
       button(icon('search'), find, 'round top-find', { 'aria-label': 'Search' }),
       button([icon('play'), 'Take the tour'], startTour, 'btn quiet small top-tour'),
