@@ -250,7 +250,7 @@
   const DAYS = ['Mon 5', 'Tue 6', 'Wed 7', 'Thu 8', 'Fri 9'];
   const MEETINGS = [
     { id: 'boots', day: 0, at: 10, long: 1, name: 'Boot supplier', with: 'Oskar Dahl, Fjell Boots', last: 'He offered 4% off for orders over 500 pairs.', items: ['Ask if 4% also counts for two smaller orders', 'Agree on the delivery week'], read: ['Notes, 14 September', 'Stock Check’s forecast'], who: 'stock' },
-    { id: 'team', day: 0, at: 14, long: .5, name: 'Shop managers', with: 'Tess, Kofi and four others', last: 'Everyone wanted shorter returns lines on Saturdays.', items: ['Show the first week of Quick Refunds'], read: ['Notes, 28 September'], who: 'refund' },
+    { id: 'team', day: 0, at: 14, long: .5, name: 'Shop leads', with: 'Tess, Kofi and four others', last: 'Everyone wanted shorter returns lines on Saturdays.', items: ['Show the first week of Quick Refunds'], read: ['Notes, 28 September'], who: 'refund' },
     { id: 'budget', day: 1, at: 11, long: 1, name: 'Winter budget', with: 'Bram Otis', last: 'Travel was cut and photo shoots were not.', items: ['Bring the jacket order, $5,040', 'Decide on the second photo day'], read: ['Notes, 21 September', 'Invoices, open'], who: 'invoice' },
     { id: 'photo', day: 2, at: 9.5, long: 1.5, name: 'Photo shoot plan', with: 'Ada Fenn', last: 'Ada asked for real hikers and not models.', items: ['Pick two trails', 'Confirm the rain date'], read: ['Notes, 30 September'], who: 'words' },
     { id: 'leo', day: 3, at: 13, long: 1, name: 'Leo’s first day', with: 'Leo Hart, Ruth Amsel', last: 'Nothing yet. This is the first meeting.', items: ['Walk him through the shop', 'Introduce Kofi'], read: ['Staff list'], who: 'first' },
