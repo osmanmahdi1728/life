@@ -14,12 +14,14 @@ Then open http://127.0.0.1:8900.
 
 | File | What it holds |
 | --- | --- |
-| `index.html` | Home: the project blocks, how I work, enterprise, personal, about |
+| `index.html` | Home: the project blocks, how I work, enterprise, personal, widgets, about |
 | `desk.html`, `guide.html`, `ready.html`, `board.html` | Enterprise cases, rebuilt with new names and invented data |
 | `keeps.html`, `metacheck.html`, `wazihealth.html` | Personal cases |
+| `widgets.html`, `widgets.css`, `js/widgets.js` | Twelve small tools. Any block with `data-widget` gets one, so the homepage shows three |
+| `desk.css`, `js/desk.js`, `js/crew.js` | Dispatch Desk, and its crew of helpers |
 | `styles.css` | Colors, type, header, buttons and the project page layout |
 | `home.css` | The homepage only |
-| `demos.css` | The seven demos |
+| `demos.css` | The other six demos |
 | `js/home.js`, `js/dial.js` | The five "How I work" steps |
 | `js/morph.js` | The block you click grows into the next page's header |
 | `js/kit.js` | Helpers shared by the project demos |

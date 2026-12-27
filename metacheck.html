@@ -22,6 +22,7 @@
       <nav aria-label="Main">
         <a href="index.html#enterprise">Enterprise</a>
         <a href="index.html#personal" aria-current="true">Personal</a>
+        <a href="widgets.html">Widgets</a>
         <a href="index.html#about">About</a>
       </nav>
     </header>
@@ -44,7 +45,7 @@
           <label class="field">Recording code (ISRC)<input name="isrc" value="QZ-ES1-26-0001" autocomplete="off"></label>
           <label class="field">Songwriter<input name="composer" value="" autocomplete="off"></label>
           <label class="field">Publisher<input name="publisher" value="" autocomplete="off"></label>
-          <label class="field">Expected streams <output id="streams-out"></output><input name="streams" type="range" min="10000" max="1000000" step="10000" value="340000"></label>
+          <label for="streams-range" class="field">Expected streams <output id="streams-out"></output><input id="streams-range" name="streams" type="range" min="10000" max="1000000" step="10000" value="340000"></label>
         </form>
         <div class="panel pad report">
           <div class="verdict"><span class="pill" id="verdict"></span></div>

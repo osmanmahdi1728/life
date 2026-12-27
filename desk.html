@@ -7,12 +7,12 @@
   <!-- Remove this line when the site is ready to be found. -->
   <meta name="robots" content="noindex">
   <title>Dispatch Desk: order tracker for a print shop · Osman Mahdi</title>
-  <meta name="description" content="People open stuck orders one by one and solve the same problem again and again. Dispatch Desk groups the ones that need the same answer, then waits for your yes. Check the orders, then add one of your own.">
+  <meta name="description" content="People open stuck orders one by one and solve the same problem again and again. Dispatch Desk groups the ones that need the same answer, then waits for your yes. Answer a decision, then put the crew to work.">
   <meta name="theme-color" content="#f4b63f">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="demos.css">
+  <link rel="stylesheet" href="desk.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -22,6 +22,7 @@
       <nav aria-label="Main">
         <a href="index.html#enterprise" aria-current="true">Enterprise</a>
         <a href="index.html#personal">Personal</a>
+        <a href="widgets.html">Widgets</a>
         <a href="index.html#about">About</a>
       </nav>
     </header>
@@ -29,27 +30,33 @@
   <main id="main" tabindex="-1">
     <div class="head p-desk"><div class="wrap head-in">
       <h1>Dispatch Desk</h1>
-      <p class="lead">People open stuck orders one by one and solve the same problem again and again. Dispatch Desk groups the ones that need the same answer, then waits for your yes. Check the orders, then add one of your own.</p>
+      <p class="lead">People open stuck orders one by one and solve the same problem again and again. Dispatch Desk groups the ones that need the same answer, then waits for your yes. Answer a decision, then put the crew to work.</p>
     </div></div>
     <section class="wrap demo" aria-label="Working demo">
-      <div class="desk panel">
-        <div class="desk-top">
-          <p id="desk-line"></p>
-          <button class="btn" id="run" type="button">Check all 12 orders</button>
+      <div class="dk panel">
+        <aside class="dk-side">
+          <p class="dk-brand"><i aria-hidden="true"></i><span><strong>Dispatch Desk</strong>Print shop</span></p>
+          <nav aria-label="Dispatch Desk"><ul id="dk-nav"></ul></nav>
+          <div class="dk-flow">
+            <div class="dk-flow-top"><p><strong>Check all orders</strong><span id="check-note">12 min ago</span></p><button id="check" type="button" aria-label="Check all orders now"></button></div>
+            <ol id="chain"><li>Orders</li><li>Files</li><li>Press</li><li>Courier</li></ol>
+          </div>
+          <p class="dk-ready" id="dk-ready"></p>
+          <button class="link" id="restart" type="button">Start over</button>
+        </aside>
+        <div class="dk-main">
+          <div class="dk-search">
+            <span id="dk-search-icon"></span>
+            <input id="find" type="search" maxlength="40" autocomplete="off" placeholder="Search orders, customers, decisions" aria-label="Search orders, customers and decisions" aria-controls="found">
+            <kbd aria-hidden="true">⌘K</kbd>
+            <ul id="found" hidden></ul>
+          </div>
+          <div class="dk-view v-today" id="dk-view"></div>
         </div>
-        <ul class="lanes" id="lanes" aria-hidden="true"></ul>
-        <div class="floor" id="floor" role="img"></div>
       </div>
-      <ul class="decisions" id="decisions"></ul>
-      <form class="panel pad own" id="own" hidden>
-        <div>
-          <h2>Add a stuck order of your own</h2>
-          <label class="field"><span id="own-label"></span><input id="own-text" maxlength="80" autocomplete="off"></label>
-          <button class="btn" id="own-go" type="submit">Check this order</button>
-        </div>
-        <div><div id="own-answer"></div><div id="own-rules" hidden></div></div>
-      </form>
-      <p class="fine">Rebuilt for this site with an invented print shop.</p>
+      <p class="fine">Rebuilt for this site with an invented print shop. It runs on fixed rules in your browser, and nothing is sent.</p>
+      <dialog id="approve" class="dk-dialog" aria-labelledby="approve-title"></dialog>
+      <dialog id="sheet" class="dk-dialog" aria-labelledby="sheet-title"></dialog>
     </section>
     <section class="story p-desk" aria-labelledby="story-title">
       <div class="wrap">
@@ -73,8 +80,8 @@
       <h2 id="notes-title">Three decisions behind it</h2>
       <ul>
         <li><h3>Group by answer</h3><p>Five orders missing the same file need one message.</p></li>
-        <li><h3>Show the check happening</h3><p>You see each order being read, so the result is easier to trust.</p></li>
-        <li><h3>Nothing changes without a yes</h3><p>Every message and fix is ready, and it waits for you.</p></li>
+        <li><h3>A second pair of eyes</h3><p>One helper writes, another one checks. When it finds a mistake, you can turn it into a rule.</p></li>
+        <li><h3>Nothing changes without a yes</h3><p>Risky steps are listed first, and anything that can be undone has an Undo.</p></li>
       </ul>
     </section>
     <a class="next p-guide" href="guide.html"><span class="wrap"><span>Next project</span><strong>Dot</strong></span></a>
@@ -82,6 +89,7 @@
   <div class="sr-only" id="live" role="status" aria-live="polite"></div>
   <script src="js/kit.js" defer></script>
   <script src="js/desk.js" defer></script>
+  <script src="js/crew.js" defer></script>
   <script src="js/morph.js" defer></script>
 </body>
 </html>

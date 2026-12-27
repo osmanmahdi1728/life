@@ -7,12 +7,13 @@
   <!-- Remove this line when the site is ready to be found. -->
   <meta name="robots" content="noindex">
   <title>Osman Mahdi, forward deployed engineer in Montréal</title>
-  <meta name="description" content="Osman Mahdi finds where AI belongs in a team’s work, then builds the tool and tests it. Try seven of them on this site.">
+  <meta name="description" content="Osman Mahdi finds where AI belongs in a team’s work, then builds the tool and tests it. Try seven of them here, and twelve small widgets.">
   <meta name="theme-color" content="#ebebe8">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="widgets.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -22,6 +23,7 @@
     <nav aria-label="Main">
       <a href="#enterprise">Enterprise</a>
       <a href="#personal">Personal</a>
+      <a href="widgets.html">Widgets</a>
       <a href="#about">About</a>
     </nav>
   </header>
@@ -105,7 +107,7 @@
                 <div class="wrong"><dt>Wrong</dt><dd id="n-wrong"></dd></div>
                 <div class="person"><dt>To a person</dt><dd id="n-person"></dd></div>
               </dl>
-              <label class="sure">Reply alone when at least <output id="sure-out" for="sure"></output><input id="sure" type="range" min="50" max="95" step="5" value="50" autocomplete="off"></label>
+              <label for="sure" class="sure">Reply alone when at least <output id="sure-out" for="sure"></output><input id="sure" type="range" min="50" max="95" step="5" value="50" autocomplete="off"></label>
               <p id="why-wrong"></p>
             </div>
           </div>
@@ -141,8 +143,8 @@
         </div>
         <div class="cards">
           <a class="card wide p-desk" href="desk.html">
-            <span class="card-text"><strong>Dispatch Desk</strong><span>Turns ten stuck orders into three decisions</span></span>
-            <span class="art art-desk" aria-hidden="true"><i><b></b><b></b><b></b><b></b><b></b></i><i><b></b><b></b><b></b></i><i><b></b><b></b></i></span>
+            <span class="card-text"><strong>Dispatch Desk</strong><span>Turns seventeen waiting orders into six decisions</span></span>
+            <span class="art art-desk" aria-hidden="true"><i><b></b><b></b><b></b><b></b><b></b></i><i><b></b><b></b><b></b></i><i><b></b><b></b></i><i><b></b><b></b></i><i><b></b><b></b><b></b><b></b></i><i><b></b></i></span>
           </a>
           <a class="card p-guide" href="guide.html">
             <span class="card-text"><strong>Dot</strong><span>Help that points at the right button</span></span>
@@ -183,21 +185,56 @@
       </div>
     </section>
 
+    <section class="widgets-section" id="widgets" aria-labelledby="wid-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="wid-title">Widgets</h2>
+          <p>Smaller pieces I can put in an app. These three work, and there are nine more.</p>
+        </div>
+        <div class="w-grid">
+          <article class="w fill w-whatif" data-widget="whatif">
+            <h3>What if?</h3>
+            <p>See the cost of a price before you change it.</p>
+            <div class="w-body"></div>
+          </article>
+          <article class="w w-pink w-rule" data-widget="rule">
+            <h3>Teach it a rule</h3>
+            <p>Try it on last week before you save it.</p>
+            <div class="w-body"></div>
+          </article>
+          <article class="w  w-stuck" data-widget="stuck">
+            <h3>Where work waits</h3>
+            <p>Forty requests, and the step holding them up.</p>
+            <div class="w-body"></div>
+          </article>
+        </div>
+        <a class="btn" href="widgets.html">Try all twelve</a>
+      </div>
+    </section>
+
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="wrap">
         <h2 id="about-title">Where I’ve worked</h2>
         <dl class="jobs">
           <div>
-            <dt>Stingray</dt>
-            <dd>I run partner integrations for video, and design and build AI tools with the operations teams who use them.</dd>
+            <dt>Stingray<span>2022 to now</span></dt>
+            <dd>AI solutions specialist. I started in client onboarding, began building AI tools on the job, and moved into the AI role in 2026. I still take partner launches live.</dd>
           </div>
           <div>
-            <dt>Wazihealth</dt>
-            <dd>As co-founder, I built the product: symptom checks, booking and insurance approval, with a screen for each person involved.</dd>
+            <dt>Wazihealth<span>2025 to now</span></dt>
+            <dd>Co-founder. I built the product: symptom checks, booking and insurance approval, with a screen for each person involved. More than 50 people tried it in a pilot in Djibouti.</dd>
           </div>
           <div>
-            <dt>ANSIE, Djibouti</dt>
-            <dd>I worked on the national digital code and e-government strategy, and ran UX audits of public services. One was a health appointment system serving more than 400,000 people.</dd>
+            <dt>ANSIE, Djibouti<span>2020 to 2021</span></dt>
+            <dd>Junior project manager at the national e-government agency. I helped draft the Digital Code, which became law in 2025, and designed the experience of the national COVID-19 vaccination passport. I also ran UX audits of public services. One was a health appointment system serving more than 400,000 people.</dd>
+          </div>
+          <div>
+            <dt>Bio-24, Dakar<span>2019 to 2020</span></dt>
+            <dd>Junior process analyst in a medical lab. I helped bring in a new information system and trained the staff on it.</dd>
+          </div>
+          <div>
+            <dt>Studies</dt>
+            <dd>A master’s in UX design at HEC Montréal, in progress. A bachelor’s in business technology from Concordia, 2020.</dd>
           </div>
         </dl>
       </div>
@@ -208,11 +245,13 @@
     <div class="wrap">
       <h2>Tell me what’s stuck.</h2>
       <a class="btn light" href="https://www.linkedin.com/in/osman-mahdi" rel="noopener">Message me on LinkedIn</a>
-      <p>Osman Mahdi, Montréal. I work in English and French.</p>
+      <p>Osman Mahdi, Montréal. I work in English and French, and get by in Spanish.</p>
     </div>
   </footer>
 
   <div class="sr-only" id="live" role="status" aria-live="polite"></div>
+  <script src="js/kit.js" defer></script>
+  <script src="js/widgets.js" defer></script>
   <script src="js/dial.js" defer></script>
   <script src="js/hello.js" defer></script>
   <script src="js/home.js" defer></script>

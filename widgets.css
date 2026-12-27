@@ -1,0 +1,131 @@
+/* The twelve small tools, on widgets.html and in the homepage's Widgets section. */
+.p-widgets { --p: #dcdcd7; --p-ink: #121211; }
+.w-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; }
+.w { --c: #f4b63f; display: flex; flex-direction: column; grid-column: span 2; min-width: 0; padding: 1.5rem; border-radius: 22px; background: var(--surface); }
+.w.half { grid-column: span 3; }
+.w.big { grid-column: span 4; }
+.w.fill { background: var(--c); }
+.w > h2, .w > h3 { font-size: 1.45rem; line-height: 1.15; letter-spacing: -.025em; }
+.w > p { margin-top: .35rem; color: var(--fg-muted); line-height: 1.4; }
+.w.fill > p { color: inherit; }
+.w-body { display: flex; flex: 1; flex-direction: column; gap: .9rem; margin-top: 1.25rem; }
+.w-body > :last-child { margin-top: auto; }
+.w-blue { --c: #9ccaf5; } .w-green { --c: #a5dcc2; } .w-pink { --c: #f3bccb; } .w-red { --c: #f28a6b; }
+
+/* Shared parts */
+.w-big { font-size: clamp(2.2rem, 3.4vw, 3.1rem); font-weight: 600; font-stretch: 108%; line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.w-big.small { font-size: 1.9rem; letter-spacing: -.035em; }
+.w-answer { min-height: 2.7em; font-size: 1.2rem; font-weight: 500; line-height: 1.3; }
+.w-note { min-height: 2.8em; line-height: 1.4; }
+.down { color: var(--signal-text); }
+.w-slider { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; font-weight: 500; }
+.w-slider input { grid-column: 1 / -1; }
+.w-chips { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; border-radius: 12px; background: var(--bg); }
+.w-chips button { min-height: 44px; padding: .25rem; border: 0; border-radius: 9px; background: none; font-weight: 500; cursor: pointer; }
+.w-chips button:hover { background: rgb(255 255 255 / .6); }
+.w-chips [aria-pressed=true], .w-chips [aria-pressed=true]:hover { background: var(--fg); color: #fff; }
+.w-chips.seven button { font-size: .94rem; }
+.w-step { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: var(--bg); font-size: 1.15rem; font-weight: 600; cursor: pointer; }
+.w-step:hover { background: #dcdcd7; }
+.w-past li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 42px; color: var(--fg-muted); }
+.w-past li + li { border-top: 1px solid var(--line); }
+.w-past li span:last-child { padding: .15rem .6rem; border-radius: 99px; background: var(--bg); font-size: .94rem; white-space: nowrap; }
+.w-past .on { color: var(--fg); font-weight: 500; }
+.w-past .on span:last-child { background: var(--c); }
+.w-past .bad { color: var(--fg); }
+.w-past .bad span:last-child { background: var(--signal-soft); color: var(--signal-text); }
+.w .btn:disabled { background: #dededa; }
+
+/* Trend */
+.w-line { display: block; width: 100%; height: 11rem; overflow: visible; }
+.w-area { fill: rgb(18 18 17 / .1); }
+.w-stroke { fill: none; stroke: var(--fg); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.w-mark { stroke: var(--fg); stroke-width: 2; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+
+/* Language */
+.w-ticket { display: flex; flex-direction: column; flex: 1; gap: .3rem; padding: 1.25rem; border-radius: 16px; background: var(--c); }
+.w-ticket strong { margin-bottom: .5rem; font-size: 1.45rem; line-height: 1.15; letter-spacing: -.02em; }
+.w-pay { margin-top: auto; padding-top: 1rem; font-weight: 600; }
+.w-fake { align-self: flex-start; margin-top: .6rem; padding: .5rem 1rem; border-radius: 10px; background: var(--fg); color: #fff; font-weight: 500; }
+
+/* Hours */
+.w-heat { display: grid; flex: 1; gap: 4px; }
+.w-heat div { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; opacity: .4; transition: opacity .2s; }
+.w-heat .on { opacity: 1; }
+.w-heat i { min-height: 1.15rem; border-radius: 4px; background: #2f6fb0; }
+
+/* Where work waits */
+.w-bars { display: grid; flex: 1; gap: .15rem; }
+.w-bar { display: grid; grid-template-columns: 5rem minmax(0, 1fr) 4.4rem; align-items: center; gap: .7rem; min-height: 46px; padding: .3rem .6rem; border: 0; border-radius: 10px; background: none; text-align: left; cursor: pointer; }
+.w-bar:hover { background: var(--subtle); }
+.w-bar[aria-pressed=true] { background: var(--bg); font-weight: 600; }
+.w-track { display: flex; gap: 2px; height: .8rem; }
+.w-track i { border-radius: 4px; background: var(--fg); }
+.w-track .bad { background: #e0562f; }
+.w-num { text-align: right; white-space: nowrap; }
+
+/* Shares */
+.w-shares { display: flex; gap: 3px; height: 2.4rem; transition: width .25s var(--ease); }
+.w-shares i { flex: 0 1 0; min-width: 0; border-radius: 8px; background: #f4b63f; transition: flex-grow .25s var(--ease); }
+.w-shares i:nth-child(2) { background: #6cc5bd; } .w-shares i:nth-child(3) { background: #9ccaf5; }
+.w-people li { display: flex; align-items: center; gap: .5rem; padding-block: .3rem; }
+.w-people strong { flex: 1; font-weight: 600; }
+.w-share { width: 3.2rem; text-align: center; font-variant-numeric: tabular-nums; }
+.w-note:has(+ .btn) { min-height: 1.4em; }
+
+/* Email to ticket */
+.w-email .w-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; }
+.w-email .w-body > div { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.w-mail { font-size: 1.25rem; line-height: 1.6; }
+.w-mail mark { border-radius: 5px; background: none; color: inherit; transition: background-color .3s, box-shadow .3s; }
+.w-mail .on { background: #f4b63f; box-shadow: 0 0 0 3px #f4b63f; }
+.w-email .w-fields { min-height: 17.5rem; margin: 0; padding: .6rem 1.1rem; border-radius: 16px; background: var(--subtle); }
+.w-fields div { padding-block: .55rem; }
+.w-fields div + div { border-top: 1px solid var(--line); }
+.w-fields dt { color: var(--fg-muted); font-size: .94rem; }
+.w-fields dd { font-weight: 600; line-height: 1.3; }
+.w-fields .gap dd { color: var(--signal-text); }
+.w-empty { padding-block: .6rem; color: var(--fg-muted); }
+
+/* Rule */
+.w-when { display: grid; gap: .35rem; font-weight: 500; }
+.w-when select { margin: 0; }
+
+/* Voice */
+.w-wave { display: flex; align-items: center; gap: 3px; height: 3.2rem; }
+.w-wave i { flex: 1; border-radius: 3px; background: rgb(18 18 17 / .22); transition: background-color .15s; }
+.w-wave .on { background: var(--fg); }
+.w-said { min-height: 8.6em; line-height: 1.4; }
+.w-tasks { display: grid; align-content: start; gap: .4rem; min-height: 12.2rem; }
+.w-tasks li { padding: .55rem .8rem; border-radius: 11px; background: #fff; line-height: 1.3; }
+.w-tasks strong { display: block; font-weight: 600; }
+.w-tasks .gap span { color: var(--signal-text); }
+
+/* Board */
+.w-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; flex: 1; }
+.w-col { min-height: 17rem; padding: .8rem; border-radius: 16px; background: var(--subtle); transition: background-color .15s; }
+.w-col.over { background: var(--c); }
+.w-col h3 { padding: .1rem .2rem .7rem; font-size: 1.0625rem; }
+.w-col h3 span { color: var(--fg-muted); font-weight: 400; }
+.w-col ul { display: grid; gap: .5rem; }
+.w-col li { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .5rem .5rem .5rem .85rem; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgb(18 18 17 / .08), 0 2px 6px rgb(18 18 17 / .06); font-weight: 500; line-height: 1.25; cursor: grab; }
+.w-col li:active { cursor: grabbing; }
+.w-col .moved { animation: rise .28s var(--ease) both; }
+
+/* Homepage section */
+.widgets-section { padding-block: clamp(4rem, 9vh, 7rem); }
+.widgets-section .btn { margin-top: 1.75rem; }
+
+.w-page { padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(4rem, 8vw, 7rem); }
+
+@media (max-width: 1100px) {
+  .w, .w.half { grid-column: span 3; }
+  .w.big { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .w-grid { gap: 1rem; }
+  .w, .w.half, .w.big { grid-column: 1 / -1; padding: 1.25rem; }
+  .w-email .w-body, .w-cols { grid-template-columns: minmax(0, 1fr); }
+  .w-email .w-fields { min-height: 19rem; }
+  .w-col { min-height: 0; }
+}
