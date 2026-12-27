@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <!-- Remove this line when the site is ready to be found. -->
+  <meta name="robots" content="noindex">
+  <title>Dot: on-screen guide for new staff · Osman Mahdi</title>
+  <meta name="description" content="Help pages make people read, switch back and hunt for the button. Dot flies to the right control, circles it and waits for your click. Ask it something.">
+  <meta name="theme-color" content="#f0623c">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="demos.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bar p-guide">
+    <header class="top wrap">
+      <a class="name" href="index.html">Osman Mahdi</a>
+      <nav aria-label="Main">
+        <a href="index.html#enterprise" aria-current="true">Enterprise</a>
+        <a href="index.html#personal">Personal</a>
+        <a href="index.html#about">About</a>
+      </nav>
+    </header>
+  </div>
+  <main id="main" tabindex="-1">
+    <div class="head p-guide"><div class="wrap head-in">
+      <h1>Dot</h1>
+      <p class="lead">Help pages make people read, switch back and hunt for the button. Dot flies to the right control, circles it and waits for your click. Ask it something.</p>
+    </div></div>
+    <section class="wrap demo" aria-label="Working demo">
+      <div class="asks" id="asks" role="group" aria-label="Ask Dot"></div>
+      <div class="stage panel" id="stage">
+        <div class="side" role="group" aria-label="Climbing gym app">
+          <strong>Boulder Room</strong>
+          <button type="button" data-view="today" aria-current="page">Today</button>
+          <button type="button" data-view="classes">Classes</button>
+        </div>
+        <div class="view" id="view"></div>
+        <div class="ring" id="ring" hidden></div>
+        <div class="dot" id="dot" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="44" height="44"><path d="M5 5 L27 9 A17 17 0 1 1 9 27 Z"/><circle class="eye" cx="22" cy="25" r="3"/><circle class="eye" cx="32" cy="25" r="3"/></svg>
+        </div>
+        <p class="bubble" id="bubble"></p>
+      </div>
+      <p class="fine">Rebuilt for this site with an invented climbing gym.</p>
+    </section>
+    <section class="wrap notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Three decisions behind it</h2>
+      <ul>
+        <li><h3>You do the clicking</h3><p>People remember what they did themselves.</p></li>
+        <li><h3>It moves when you move</h3><p>Each step waits for your action. There is no timer.</p></li>
+        <li><h3>It says when it doesn’t know</h3><p>A wrong guess sends people to the wrong button, so Dot stops there.</p></li>
+      </ul>
+    </section>
+    <a class="next p-ready" href="ready.html"><span class="wrap"><span>Next project</span><strong>Ready Check</strong></span></a>
+  </main>
+  <div class="sr-only" id="live" role="status" aria-live="polite"></div>
+  <script src="js/kit.js" defer></script>
+  <script src="js/guide.js" defer></script>
+  <script src="js/morph.js" defer></script>
+</body>
+</html>

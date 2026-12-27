@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <!-- Remove this line when the site is ready to be found. -->
+  <meta name="robots" content="noindex">
+  <title>Keeps: stamp card app for cafés · Osman Mahdi</title>
+  <meta name="description" content="Paper cards get lost, and nobody installs an app for one café. With Keeps, a customer scans a code and the card goes in their phone’s wallet. Design a card, then stamp it.">
+  <meta name="theme-color" content="#f3bccb">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="demos.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bar p-keeps">
+    <header class="top wrap">
+      <a class="name" href="index.html">Osman Mahdi</a>
+      <nav aria-label="Main">
+        <a href="index.html#enterprise">Enterprise</a>
+        <a href="index.html#personal" aria-current="true">Personal</a>
+        <a href="index.html#about">About</a>
+      </nav>
+    </header>
+  </div>
+  <main id="main" tabindex="-1">
+    <div class="head p-keeps"><div class="wrap head-in">
+      <h1>Keeps</h1>
+      <p class="lead">Paper cards get lost, and nobody installs an app for one café. With Keeps, a customer scans a code and the card goes in their phone’s wallet. Design a card, then stamp it.</p>
+    </div></div>
+    <section class="wrap demo" aria-label="Working demo">
+      <div class="split keeps">
+        <div class="panel pad">
+          <h2>Design the card</h2>
+          <label class="field">Shop name<input id="shop" maxlength="22" value="Northside Coffee" autocomplete="off"></label>
+          <label class="field">Reward<input id="reward" maxlength="24" value="Free pour-over" autocomplete="off"></label>
+          <fieldset class="field"><legend>Look</legend><div class="looks" id="looks"></div></fieldset>
+          <label class="field color">Text color<input id="ink" type="color"></label>
+          <div class="check" id="contrast"></div>
+        </div>
+        <div class="card-side">
+          <div class="pass" id="pass">
+            <div class="pass-top"><strong id="pass-name"></strong><span id="pass-count"></span></div>
+            <div class="stamps" id="stamps" role="img"></div>
+            <div class="pass-foot"><span>Reward</span><strong id="pass-reward"></strong></div>
+          </div>
+          <button class="btn wide" id="stamp" type="button">Add a stamp</button>
+          <p class="center" id="stamp-note"></p>
+        </div>
+      </div>
+      <p class="fine">A small version of the real card studio. Nothing you type leaves this page.</p>
+    </section>
+    <section class="wrap notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Three decisions behind it</h2>
+      <ul>
+        <li><h3>No app to install</h3><p>Joining takes a scan, a name and an email.</p></li>
+        <li><h3>Owners can’t make an unreadable card</h3><p>If the text is too faint, the studio offers a one-click fix. Try a pale text color.</p></li>
+        <li><h3>One action at the counter</h3><p>Staff see one large button, and can’t stamp past the last space.</p></li>
+      </ul>
+    </section>
+    <a class="next p-meta" href="metacheck.html"><span class="wrap"><span>Next project</span><strong>MetaCheck</strong></span></a>
+  </main>
+  <div class="sr-only" id="live" role="status" aria-live="polite"></div>
+  <script src="js/kit.js" defer></script>
+  <script src="js/keeps.js" defer></script>
+  <script src="js/morph.js" defer></script>
+</body>
+</html>

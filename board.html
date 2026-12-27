@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <!-- Remove this line when the site is ready to be found. -->
+  <meta name="robots" content="noindex">
+  <title>Morning Board: dashboard for a bakery chain · Osman Mahdi</title>
+  <meta name="description" content="Most dashboards show everything and leave you to work out what matters. This one opens with a sentence, then what needs you. Ask it a question or rearrange it.">
+  <meta name="theme-color" content="#9ccaf5">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="demos.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bar p-board">
+    <header class="top wrap">
+      <a class="name" href="index.html">Osman Mahdi</a>
+      <nav aria-label="Main">
+        <a href="index.html#enterprise" aria-current="true">Enterprise</a>
+        <a href="index.html#personal">Personal</a>
+        <a href="index.html#about">About</a>
+      </nav>
+    </header>
+  </div>
+  <main id="main" tabindex="-1">
+    <div class="head p-board"><div class="wrap head-in">
+      <h1>Morning Board</h1>
+      <p class="lead">Most dashboards show everything and leave you to work out what matters. This one opens with a sentence, then what needs you. Ask it a question or rearrange it.</p>
+    </div></div>
+    <section class="wrap demo" aria-label="Working demo">
+      <div class="board-bar">
+        <div class="segments two" id="layouts" role="group" aria-label="Layout"><button type="button" data-layout="morning" aria-pressed="true">Morning</button><button type="button" data-layout="ledger" aria-pressed="false">Ledger</button></div>
+        <div class="board-actions" id="board-actions"></div>
+      </div>
+      <p class="headline" id="headline"></p>
+      <div class="ask panel"><p>Ask about today</p><div class="asks" id="board-asks"></div><p class="answer" id="answer" hidden></p></div>
+      <div class="board" id="board"></div>
+      <div class="hidden-list" id="hidden-list" hidden></div>
+      <p class="fine">Rebuilt for this site with an invented bakery chain.</p>
+    </section>
+    <section class="wrap notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Three decisions behind it</h2>
+      <ul>
+        <li><h3>Locked until you ask</h3><p>Cards can’t move by accident, and Cancel puts everything back.</p></li>
+        <li><h3>Two layouts, same numbers</h3><p>Some people want a summary and others want rows.</p></li>
+        <li><h3>Answers show their source</h3><p>Each answer points at the card it came from.</p></li>
+      </ul>
+    </section>
+    <a class="next p-keeps" href="keeps.html"><span class="wrap"><span>Next project</span><strong>Keeps</strong></span></a>
+  </main>
+  <div class="sr-only" id="live" role="status" aria-live="polite"></div>
+  <script src="js/kit.js" defer></script>
+  <script src="js/board.js" defer></script>
+  <script src="js/morph.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <!-- Remove this line when the site is ready to be found. -->
+  <meta name="robots" content="noindex">
+  <title>MetaCheck: release checker for musicians · Osman Mahdi</title>
+  <meta name="description" content="When a song comes out with a missing songwriter, some of its royalties can’t be collected. MetaCheck finds the gap first and shows what it could cost. Fix this track.">
+  <meta name="theme-color" content="#17181c">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="demos.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bar p-meta">
+    <header class="top wrap">
+      <a class="name" href="index.html">Osman Mahdi</a>
+      <nav aria-label="Main">
+        <a href="index.html#enterprise">Enterprise</a>
+        <a href="index.html#personal" aria-current="true">Personal</a>
+        <a href="index.html#about">About</a>
+      </nav>
+    </header>
+  </div>
+  <main id="main" tabindex="-1">
+    <div class="head p-meta"><div class="wrap head-in">
+      <h1>MetaCheck</h1>
+      <p class="lead">When a song comes out with a missing songwriter, some of its royalties can’t be collected. MetaCheck finds the gap first and shows what it could cost. Fix this track.</p>
+    </div></div>
+    <section class="wrap demo" aria-label="Working demo">
+      <div class="split meta">
+        <form class="panel pad" id="track" novalidate>
+          <h2>The track</h2>
+          <label class="field">Title<input name="title" value="Harbour Lights" autocomplete="off"></label>
+          <label class="field">Main artist<input name="artist" value="Nadia Okoro feat. Teo" autocomplete="off"></label>
+          <label class="field">Recording code (ISRC)<input name="isrc" value="QZ-ES1-26-0001" autocomplete="off"></label>
+          <label class="field">Songwriter<input name="composer" value="" autocomplete="off"></label>
+          <label class="field">Publisher<input name="publisher" value="" autocomplete="off"></label>
+          <label class="field">Expected streams <output id="streams-out"></output><input name="streams" type="range" min="10000" max="1000000" step="10000" value="340000"></label>
+        </form>
+        <div class="panel pad report">
+          <div class="verdict"><span class="pill" id="verdict"></span></div>
+          <p class="money" id="money"></p>
+          <p class="money-note" id="money-note"></p>
+          <ul class="issues" id="issues"></ul>
+        </div>
+      </div>
+      <p class="fine">Uses the same rules and estimated rates as the real app, on an invented track. The amount is an estimate.</p>
+    </section>
+    <section class="wrap notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Three decisions behind it</h2>
+      <ul>
+        <li><h3>Money before rules</h3><p>"Songwriter missing" is easy to ignore. The amount it could cost comes first.</p></li>
+        <li><h3>Every problem has a fix</h3><p>Each one says what to enter and takes you to the field.</p></li>
+        <li><h3>It claims only what the data shows</h3><p>If no record is found, it says the registration is unconfirmed.</p></li>
+      </ul>
+      <p class="links"><a class="btn" href="https://metacheck-kappa.vercel.app" rel="noopener">Open the live app</a><a class="btn quiet" href="https://github.com/osmanmahdi1728/metacheck" rel="noopener">See the code</a></p>
+    </section>
+    <a class="next p-waz" href="wazihealth.html"><span class="wrap"><span>Next project</span><strong>Wazihealth</strong></span></a>
+  </main>
+  <div class="sr-only" id="live" role="status" aria-live="polite"></div>
+  <script src="js/kit.js" defer></script>
+  <script src="js/metacheck.js" defer></script>
+  <script src="js/morph.js" defer></script>
+</body>
+</html>

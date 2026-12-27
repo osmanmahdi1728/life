@@ -1,0 +1,35 @@
+# Osman Mahdi: portfolio
+
+A portfolio with working demos of seven projects, split into enterprise and personal work. Plain HTML, CSS and JavaScript, with no build step, no dependencies and no tracking.
+
+## Run it
+
+```sh
+python3 -m http.server 8900 --bind 127.0.0.1
+```
+
+Then open http://127.0.0.1:8900.
+
+## What is where
+
+| File | What it holds |
+| --- | --- |
+| `index.html` | Home: the project blocks, what I can do, enterprise, personal, about |
+| `desk.html`, `guide.html`, `ready.html`, `board.html` | Enterprise demos, rebuilt with new names and invented data |
+| `keeps.html`, `metacheck.html`, `wazihealth.html` | Personal projects, each with its demo |
+| `styles.css` | Colors, type, header, buttons and the project page layout |
+| `home.css` | The homepage only |
+| `demos.css` | The seven demos |
+| `js/home.js`, `js/dial.js` | The four "What I can do" panels |
+| `js/morph.js` | The block you click grows into the next page's header |
+| `js/kit.js` | Helpers shared by the project demos |
+| `js/hello.js` | Personal links: `?hi=Sam` greets Sam |
+| `fonts/` | Mona Sans, under the SIL Open Font License |
+
+Each project has one color, set in `styles.css` and used on its block, its card and its page.
+
+All names, orders and requests in the demos are invented.
+
+## Before publishing
+
+Remove the `noindex` line in every `.html` file.

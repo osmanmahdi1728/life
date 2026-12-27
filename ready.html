@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <!-- Remove this line when the site is ready to be found. -->
+  <meta name="robots" content="noindex">
+  <title>Ready Check: readiness check for new projects · Osman Mahdi</title>
+  <meta name="description" content="Projects slip when work starts before the basics are agreed. Ready Check shows what is missing and who has the answer. Get this one ready to start.">
+  <meta name="theme-color" content="#0f5a42">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="demos.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bar p-ready">
+    <header class="top wrap">
+      <a class="name" href="index.html">Osman Mahdi</a>
+      <nav aria-label="Main">
+        <a href="index.html#enterprise" aria-current="true">Enterprise</a>
+        <a href="index.html#personal">Personal</a>
+        <a href="index.html#about">About</a>
+      </nav>
+    </header>
+  </div>
+  <main id="main" tabindex="-1">
+    <div class="head p-ready"><div class="wrap head-in">
+      <h1>Ready Check</h1>
+      <p class="lead">Projects slip when work starts before the basics are agreed. Ready Check shows what is missing and who has the answer. Get this one ready to start.</p>
+    </div></div>
+    <section class="wrap demo" aria-label="Working demo">
+      <div class="split ready">
+        <div class="panel pad">
+          <h2>Audio guide for a city museum</h2>
+          <div id="questions"></div>
+        </div>
+        <div class="panel pad gate">
+          <p class="score"><strong id="score"></strong> of 100 ready</p>
+          <div class="meter"><span id="meter"></span></div>
+          <p id="gate-note"></p>
+          <button class="btn wide" id="start" type="button">Start the project</button>
+          <form id="risk" hidden>
+            <label class="field">Why start with gaps?<input id="reason" maxlength="80" autocomplete="off"></label>
+            <button class="btn quiet wide" type="submit">Start anyway and record why</button>
+          </form>
+          <p class="result" id="result" hidden></p>
+          <h3>Who has the answers</h3>
+          <ul class="owes" id="owes"></ul>
+        </div>
+      </div>
+      <p class="fine">Rebuilt for this site with an invented project.</p>
+    </section>
+    <section class="wrap notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Three decisions behind it</h2>
+      <ul>
+        <li><h3>"Not decided" is an answer</h3><p>The gap stays visible, so nobody fills it with a guess.</p></li>
+        <li><h3>Gaps belong to people</h3><p>The list is grouped by who can answer, with a message ready to send.</p></li>
+        <li><h3>You can overrule it, on the record</h3><p>Starting early is sometimes right. The reason is saved.</p></li>
+      </ul>
+    </section>
+    <a class="next p-board" href="board.html"><span class="wrap"><span>Next project</span><strong>Morning Board</strong></span></a>
+  </main>
+  <div class="sr-only" id="live" role="status" aria-live="polite"></div>
+  <script src="js/kit.js" defer></script>
+  <script src="js/ready.js" defer></script>
+  <script src="js/morph.js" defer></script>
+</body>
+</html>
