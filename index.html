@@ -7,7 +7,7 @@
   <!-- Remove this line when the site is ready to be found. -->
   <meta name="robots" content="noindex">
   <title>Osman Mahdi, forward deployed engineer in Montréal</title>
-  <meta name="description" content="Osman Mahdi designs and builds AI tools for teams whose work gets stuck. Seven of them work on this site.">
+  <meta name="description" content="Osman Mahdi finds where AI belongs in a team’s work, then builds the tool and tests it. Try seven of them on this site.">
   <meta name="theme-color" content="#ebebe8">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,8 +30,8 @@
     <section class="hero wrap" aria-labelledby="hero-title">
       <div>
         <p class="hello" id="hello" hidden></p>
-        <h1 id="hero-title"><span class="row">I build AI tools that</span> <span class="row">get work <span class="unstuck">unstuck</span></span></h1>
-        <p class="lead">I’m Osman, a forward deployed engineer in Montréal. I work with the people doing the job, find what slows them down, then design and build the tool that fixes it.</p>
+        <h1 id="hero-title"><span class="row">I find where AI belongs</span> <span class="row">and get work <span class="unstuck">unstuck</span></span></h1>
+        <p class="lead">I’m Osman, a forward deployed engineer in Montréal. I learn how the work is really done, decide what needs software, AI or a person, then build it and prove it works.</p>
       </div>
       <nav class="index" aria-label="Projects">
         <div class="group">
@@ -56,25 +56,62 @@
 
     <section class="skills-section" id="skills" aria-labelledby="skills-title">
       <div class="wrap">
-        <h2 id="skills-title">What I can do for a team</h2>
+        <div class="how-head">
+          <h2 id="skills-title">How I work</h2>
+          <p>Five steps on one problem: returns at a bike shop. The shop is invented.</p>
+        </div>
         <div class="acts" id="acts">
           <div class="lines" role="tablist" aria-orientation="vertical" aria-labelledby="skills-title">
-            <button type="button" role="tab" id="act-1" aria-controls="show-1" aria-selected="true">Find the <span class="w-real">real</span> problem</button>
-            <button type="button" role="tab" id="act-2" aria-controls="show-2" aria-selected="false" tabindex="-1">Decide when AI should <span class="w-ask">ask</span></button>
+            <button type="button" role="tab" id="act-1" aria-controls="show-1" aria-selected="true">Find the <span class="w-real">real</span> work</button>
+            <button type="button" role="tab" id="act-2" aria-controls="show-2" aria-selected="false" tabindex="-1">Decide where AI <span class="w-belongs">belongs</span></button>
             <button type="button" role="tab" id="act-3" aria-controls="show-3" aria-selected="false" tabindex="-1">Make it <span class="w-simple">simple</span> to use</button>
-            <button type="button" role="tab" id="act-4" aria-controls="show-4" aria-selected="false" tabindex="-1">Build it and <span class="w-ship"><span>ship it</span></span></button>
+            <button type="button" role="tab" id="act-4" aria-controls="show-4" aria-selected="false" tabindex="-1"><span class="w-prove">Prove</span> it works</button>
+            <button type="button" role="tab" id="act-5" aria-controls="show-5" aria-selected="false" tabindex="-1">Trust it <span class="w-slowly">slowly</span></button>
           </div>
 
           <div class="show" role="tabpanel" id="show-1" aria-labelledby="act-1">
-            <p class="say">Ten orders were stuck. Once grouped, they had three causes, so three decisions cleared them.</p>
-            <div class="stage-box sort" role="img" aria-label="Ten stuck orders sorted into three causes: five are missing the same file, three have the wrong paper size and two have the wrong year.">
-              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-              <b>Same file missing</b><b>Wrong paper size</b><b>Wrong year typed</b>
+            <p class="say" id="work-note"></p>
+            <div class="stage-box">
+              <div class="segments two" role="group" aria-label="Compare the work">
+                <button type="button" data-work="paper" aria-pressed="true">On paper</button>
+                <button type="button" data-work="real" aria-pressed="false">Real life</button>
+              </div>
+              <ol class="work-map" id="work-map"></ol>
             </div>
           </div>
 
           <div class="show" role="tabpanel" id="show-2" aria-labelledby="act-2" hidden>
-            <p class="say">Set how much this agent does alone. The largest refund waits for a person at every setting.</p>
+            <p class="say">Your turn. Should software, AI or a person do each step? Then see what I’d pick.</p>
+            <div class="stage-box judge" id="judge"></div>
+          </div>
+
+          <div class="show" role="tabpanel" id="show-3" aria-labelledby="act-3" hidden>
+            <p class="say" id="form-note"></p>
+            <div class="stage-box form-box">
+              <div class="segments two" role="group" aria-label="Compare the form">
+                <button type="button" data-form="before" aria-pressed="true">Before</button>
+                <button type="button" data-form="after" aria-pressed="false">After</button>
+              </div>
+              <div class="fake-form" id="fake-form" role="img"></div>
+            </div>
+          </div>
+
+          <div class="show" role="tabpanel" id="show-4" aria-labelledby="act-4" hidden>
+            <p class="say">Twenty past emails, with answers we already know. Drag to set how sure the AI must be to reply alone.</p>
+            <div class="stage-box proof">
+              <div class="past" id="past" aria-hidden="true"></div>
+              <dl class="counts">
+                <div class="right"><dt>Right</dt><dd id="n-right"></dd></div>
+                <div class="wrong"><dt>Wrong</dt><dd id="n-wrong"></dd></div>
+                <div class="person"><dt>To a person</dt><dd id="n-person"></dd></div>
+              </dl>
+              <label class="sure">Reply alone when at least <output id="sure-out" for="sure"></output><input id="sure" type="range" min="50" max="95" step="5" value="50" autocomplete="off"></label>
+              <p id="why-wrong"></p>
+            </div>
+          </div>
+
+          <div class="show" role="tabpanel" id="show-5" aria-labelledby="act-5" hidden>
+            <p class="say">It starts by suggesting. When the tests hold up, it does more. The largest refund always waits for a person.</p>
             <div class="stage-box dial" id="dial">
               <fieldset class="levels">
                 <legend class="sr-only">How much should the agent do alone?</legend>
@@ -91,27 +128,6 @@
               </div>
               <ul class="queue" id="queue"></ul>
             </div>
-          </div>
-
-          <div class="show" role="tabpanel" id="show-3" aria-labelledby="act-3" hidden>
-            <p class="say" id="form-note"></p>
-            <div class="stage-box form-box">
-              <div class="segments two" role="group" aria-label="Compare the form">
-                <button type="button" data-form="before" aria-pressed="true">Before</button>
-                <button type="button" data-form="after" aria-pressed="false">After</button>
-              </div>
-              <div class="fake-form" id="fake-form" role="img"></div>
-            </div>
-          </div>
-
-          <div class="show" role="tabpanel" id="show-4" aria-labelledby="act-4" hidden>
-            <p class="say">I build with AI coding tools, so the first version is something people can click.</p>
-            <ul class="stage-box shipped">
-              <li><strong>MetaCheck</strong><a href="https://metacheck-kappa.vercel.app" rel="noopener">Open the live app</a></li>
-              <li><strong>Keeps</strong><span>Web app for Apple and Google Wallet</span></li>
-              <li><strong>Wazihealth</strong><span>Web, WhatsApp and voice</span></li>
-              <li><strong>This site</strong><span>HTML, CSS and JavaScript</span></li>
-            </ul>
           </div>
         </div>
       </div>

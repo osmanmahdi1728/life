@@ -14,19 +14,19 @@ Then open http://127.0.0.1:8900.
 
 | File | What it holds |
 | --- | --- |
-| `index.html` | Home: the project blocks, what I can do, enterprise, personal, about |
+| `index.html` | Home: the project blocks, how I work, enterprise, personal, about |
 | `desk.html`, `guide.html`, `ready.html`, `board.html` | Enterprise cases, rebuilt with new names and invented data |
 | `keeps.html`, `metacheck.html`, `wazihealth.html` | Personal cases |
 | `styles.css` | Colors, type, header, buttons and the project page layout |
 | `home.css` | The homepage only |
 | `demos.css` | The seven demos |
-| `js/home.js`, `js/dial.js` | The four "What I can do" panels |
+| `js/home.js`, `js/dial.js` | The five "How I work" steps |
 | `js/morph.js` | The block you click grows into the next page's header |
 | `js/kit.js` | Helpers shared by the project demos |
 | `js/hello.js` | Personal links: `?hi=Sam` greets Sam |
 | `fonts/` | Mona Sans, under the SIL Open Font License |
 
-Every case page has the same parts: the demo, the problem, how it works, where AI fits, what it can’t do, and three decisions. The demos run on fixed rules in the browser. Nothing typed is sent or saved.
+Every case page has the same parts: the demo, the problem, how it works and who does each step, where AI fits, how it’s tested, what it can’t do, and three decisions. The demos run on fixed rules in the browser. Nothing typed is sent or saved.
 
 Each project has one color, set in `styles.css` and used on its block, its card and its page.
 

@@ -57,13 +57,14 @@
         <p class="problem">A coordinator opened each stuck ticket, followed its error through several systems, then worked out who could fix it. Many tickets needed the same answer, but you can’t see that one ticket at a time.</p>
         <h2>How it works</h2>
         <ol class="flow">
-          <li><h3>Read</h3><p>Every open ticket, its files and its due date.</p></li>
-          <li><h3>Trace</h3><p>Follow each error back to the system it came from.</p></li>
-          <li><h3>Group</h3><p>Put the tickets that need the same answer together.</p></li>
-          <li><h3>Wait</h3><p>Messages and fixes are ready, and nothing changes until a person says yes.</p></li>
+          <li><span class="who">Software</span><h3>Read</h3><p>Every open ticket, its files and its due date.</p></li>
+          <li><span class="who">Software</span><h3>Trace</h3><p>Follow each error back to the system it came from.</p></li>
+          <li><span class="who">Software, then AI</span><h3>Group</h3><p>Put the tickets that need the same answer together.</p></li>
+          <li><span class="who">Person</span><h3>Wait</h3><p>Messages and fixes are ready, and nothing changes until a person says yes.</p></li>
         </ol>
         <div class="limits">
           <div><h2>Where AI fits</h2><p>Rules decide who owns an error, so the same error always goes to the same place. A model is only asked when no rule fits.</p></div>
+          <div><h2>How it’s tested</h2><p>Every change to the rules is replayed on past tickets that a person already reviewed. A change that breaks an old answer shows up right away.</p></div>
           <div><h2>What it can’t do</h2><p>It can send a problem to the wrong team. Each correction is recorded, and one that keeps coming back can be saved as a rule.</p></div>
         </div>
       </div>

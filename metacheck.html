@@ -62,13 +62,14 @@
         <p class="problem">An artist can release a song everywhere and still miss part of the money, because one empty field stops it from being matched to them.</p>
         <h2>How it works</h2>
         <ol class="flow">
-          <li><h3>Enter</h3><p>Upload a list, type a song in, or find it on Spotify.</p></li>
-          <li><h3>Check</h3><p>Compare every field with what music services require.</p></li>
-          <li><h3>Look up</h3><p>Search a public music database for the missing songwriter.</p></li>
-          <li><h3>Price</h3><p>Show what each gap could cost.</p></li>
+          <li><span class="who">Person</span><h3>Enter</h3><p>Upload a list, type a song in, or find it on Spotify.</p></li>
+          <li><span class="who">Software</span><h3>Check</h3><p>Compare every field with what music services require.</p></li>
+          <li><span class="who">Software</span><h3>Look up</h3><p>Search a public music database for the missing songwriter.</p></li>
+          <li><span class="who">Software</span><h3>Price</h3><p>Show what each gap could cost.</p></li>
         </ol>
         <div class="limits">
           <div><h2>Where AI fits</h2><p>There is none. The rules are fixed, so the same song always gets the same result.</p></div>
+          <div><h2>How it’s tested</h2><p>Automatic tests cover the rules, the estimate and the music database search.</p></div>
           <div><h2>What it can’t do</h2><p>The amount is an estimate from typical rates. It also can’t prove that a song isn’t registered, so it never says that.</p></div>
         </div>
       </div>
