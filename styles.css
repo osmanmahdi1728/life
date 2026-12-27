@@ -168,17 +168,41 @@ input[type=range] { display: block; width: 100%; margin: 0; height: 44px; accent
 .next:hover strong { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .14em; }
 .next:focus-visible { outline-color: var(--p-ink); outline-offset: -10px; }
 
+/* The real app: its question, then its screens. */
+.real { margin-top: clamp(3.5rem, 7vw, 6rem); padding-block: clamp(3.5rem, 7vw, 6rem); background: var(--p); color: var(--p-ink); }
+.real .wrap { width: min(100% - 3rem, 92rem); }
+.real + .story { margin-top: 0; }
+.real-tag { font-weight: 500; }
+.real-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem clamp(1.5rem, 5vw, 5rem); align-items: end; margin-top: .6rem; }
+.real-head h2 { font-size: clamp(2.4rem, 5.4vw, 4.75rem); font-stretch: 112%; line-height: 1; letter-spacing: -.045em; }
+.real-head p { max-width: 38rem; font-size: 1.15rem; line-height: 1.45; }
+.real-body { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: clamp(1.25rem, 2.5vw, 2.5rem); margin-top: clamp(2rem, 4vw, 3.25rem); }
+.real-tabs { display: flex; flex-direction: column; gap: .5rem; }
+.real-tabs button { padding: 1rem 1.1rem; border: 0; border-radius: 14px; background: none; color: inherit; text-align: left; line-height: 1.4; cursor: pointer; transition: background-color .2s; }
+.real-tabs button:hover { background: rgb(127 127 127 / .16); }
+.real-tabs [aria-selected=true], .real-tabs [aria-selected=true]:hover { background: var(--p-ink); color: var(--p); }
+.real-tabs strong { display: block; margin-bottom: .25rem; font-size: 1.25rem; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.real-views { min-width: 0; }
+.real-view { border-radius: 14px; box-shadow: 0 0 0 1px rgb(18 18 17 / .14), 0 24px 70px rgb(18 18 17 / .28); overflow: hidden; }
+.real-view:not([hidden]) { animation: rise .35s var(--ease) both; }
+.real-view a { display: block; }
+.real-view a:focus-visible { outline-offset: -4px; }
+.real-view img { display: block; width: 100%; height: auto; }
+
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   ::view-transition-group(project) { animation-duration: .45s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
 }
 @media (max-width: 900px) {
-  .head-in, .notes ul { grid-template-columns: minmax(0, 1fr); }
+  .head-in, .notes ul, .real-head, .real-body { grid-template-columns: minmax(0, 1fr); }
   .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .limits { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
-  .wrap { width: calc(100% - 2.5rem); }
+  .wrap, .real .wrap { width: calc(100% - 2.5rem); }
+  /* Small screens slide across the picture, so it stays readable. */
+  .real-view { overflow-x: auto; }
+  .real-view a { width: 46rem; }
   .top { flex-wrap: wrap; gap: 0 1rem; }
   .top a { font-size: .97rem; }
   .top nav { gap: .9rem; }

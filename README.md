@@ -15,10 +15,11 @@ Then open http://127.0.0.1:8900.
 | File | What it holds |
 | --- | --- |
 | `index.html` | Home: the project blocks, how I work, enterprise, personal, widgets, about |
-| `desk.html`, `guide.html`, `ready.html`, `board.html` | Enterprise cases, rebuilt with new names and invented data |
+| `desk.html`, `guide.html`, `ready.html`, `board.html` | Enterprise cases: a demo rebuilt for this site, then screens of the real app |
 | `keeps.html`, `metacheck.html`, `wazihealth.html` | Personal cases |
 | `widgets.html`, `widgets.css`, `js/widgets.js` | Twelve small tools. Any block with `data-widget` gets one, so the homepage shows three |
 | `desk.css`, `js/desk.js`, `js/crew.js` | Dispatch Desk, and its crew of helpers |
+| `shots/`, `js/real.js` | Screens of the real apps, captured on invented data with names changed |
 | `styles.css` | Colors, type, header, buttons and the project page layout |
 | `home.css` | The homepage only |
 | `demos.css` | The other six demos |
@@ -28,7 +29,7 @@ Then open http://127.0.0.1:8900.
 | `js/hello.js` | Personal links: `?hi=Sam` greets Sam |
 | `fonts/` | Mona Sans, under the SIL Open Font License |
 
-Every case page has the same parts: the demo, the problem, how it works and who does each step, where AI fits, how it’s tested, what it can’t do, and three decisions. The demos run on fixed rules in the browser. Nothing typed is sent or saved.
+Every case page has the same parts: the demo (then the real screens, for enterprise), the problem, how it works and who does each step, where AI fits, how it’s tested, what it can’t do, and three decisions. The demos run on fixed rules in the browser. Nothing typed is sent or saved.
 
 Each project has one color, set in `styles.css` and used on its block, its card and its page.
 
