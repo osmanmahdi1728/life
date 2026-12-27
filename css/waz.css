@@ -1,6 +1,6 @@
 /* Wazihealth: the phone is warm and simple, the desk is precise. Green comes from the real product. */
 .wz { --win: #f2f7f4; --rule: #dbe6e0; --hover: #eef5f1; --on: #dfece5; --soft: #4b5b53; --edge-in: #7f9188; --ink: #0f1d17; --go: #0c6b48; --go-hover: #0f8056; --a: #0c6b48; --a-ink: #fff; grid-template-columns: 24rem minmax(0, 1fr); min-height: 50rem; }
-.wz-patient { display: grid; justify-items: center; align-content: start; gap: 1rem; padding: 1.25rem 1.5rem 1.75rem; background: linear-gradient(165deg, #c5ead8, #8fd0b1); }
+.wz-patient { display: grid; justify-items: center; align-content: start; gap: 1rem; padding: 1.25rem 1.5rem 1.75rem; background: #a5dcc2; }
 .wz-toggles { display: flex; gap: .5rem; width: min(100%, 20rem); }
 .w-switch { display: flex; flex: 1; padding: 3px; border-radius: 12px; background: rgb(255 255 255 / .5); }
 .w-switch button { flex: 1; min-height: 44px; padding: .2rem .3rem; border: 0; border-radius: 9px; background: none; font-weight: 500; cursor: pointer; }

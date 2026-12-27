@@ -2,42 +2,61 @@
 // Move the time and every truck moves with it. A closed bridge makes one late, unless you accept the detour.
 (() => {
   const { $, el, button } = Kit;
-  const { h, svg, icon, nav, count, key, updater, iso, reveal } = App;
+  const { h, svg, icon, nav, count, key, updater, iso, reveal, recall } = App;
   const root = $('fr');
   const clock = (m) => `${((Math.floor(m / 60) + 11) % 12) + 1}:${String(Math.round(m % 60)).padStart(2, '0')} ${m < 720 ? 'AM' : 'PM'}`;
   const spell = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`);
   const NOW = 590;
-  const DEPOT = [180, 600];
 
-  /* ---------- the trucks ---------- */
+  /* ---------- places and routes ---------- */
 
-  // A leg goes from one minute to another along its points. Between legs the truck stands still.
-  const leg = (from, to, ...points) => ({ from, to, points });
-  const FERN = [430, 556]; const CLINIC = [566, 300]; const SCHOOL = [652, 204]; const CAFE = [516, 112];
-  const toFern = leg(540, 575, DEPOT, [300, 592], FERN);
-  const after = (m) => [leg(m, m + 30, CLINIC, [600, 250], SCHOOL), leg(m + 45, m + 75, SCHOOL, [600, 140], CAFE)];
-  const PLANS = {
-    planned: [toFern, leg(595, 645, FERN, [553, 506], [553, 420], [560, 340], CLINIC), ...after(655)],
-    closed: [toFern, leg(595, 612, FERN, [553, 506], [553, 470]), leg(720, 740, [553, 470], [553, 420], [560, 340], CLINIC), ...after(750)],
-    detour: [toFern, leg(595, 670, FERN, [330, 548], [234, 526], [234, 455], [262, 366], [410, 330], CLINIC), ...after(680)],
-  };
+  const PLACES = [['depot', 'Northline depot', 180, 600], ['fern', 'Fern Market', 430, 556], ['clinic', 'Eastgate Clinic', 566, 300], ['school', 'Harbour School', 652, 204], ['cafe', 'Pine Street Café', 516, 112], ['gym', 'Oakridge Gym', 112, 322], ['library', 'Hilltop Library', 118, 168], ['bakery', 'North Bakery', 330, 172], ['quay', 'Quay Kitchens', 632, 598], ['ferry', 'Ferry Terminal', 806, 648], ['print', 'Dockside Print', 708, 482]]
+    .map(([id, name, x, y]) => ({ id, name, node: City.nearest([x, y]) }));
+  const spot = (id) => PLACES.find((p) => p.id === id).node;
+  const MILL = City.bridge('Mill Bridge');
+  const OPENS = 720; // the bridge opens again at noon
+  const way = (from, to, closed) => City.route(spot(from), spot(to), closed);
+
+  // A leg is a stretch of a route between two moments. Between legs the truck stands still.
+  function day(start, stops, closed) {
+    const legs = [];
+    let from = 'depot'; let at = start;
+    stops.forEach(({ id, stay }) => {
+      const r = way(from, id, closed);
+      legs.push({ from: at, to: at + r.minutes, r, a: 0, b: 1, stop: id });
+      at += r.minutes + stay; from = id;
+    });
+    return legs;
+  }
+  const ROSA = [{ id: 'fern', stay: 27 }, { id: 'clinic', stay: 10 }, { id: 'school', stay: 15 }, { id: 'cafe', stay: 0 }];
+  const PLANS = { planned: day(555, ROSA), detour: day(555, ROSA, new Set([MILL.id])) };
+  // Waiting: drive to the bridge, stand there until noon, then carry on. Everything after it moves by the same delay.
+  PLANS.closed = (() => {
+    const [first, second, ...rest] = PLANS.planned;
+    const share = second.r.marks[second.r.path.findIndex((e) => e.id === MILL.id)] / second.r.length;
+    const reach = second.from + Math.round(second.r.minutes * share);
+    const end = OPENS + Math.round(second.r.minutes * (1 - share));
+    return [first, { ...second, to: reach, b: share, stop: null }, { ...second, from: OPENS, to: end, a: share }, ...rest.map((l) => ({ ...l, from: l.from + end - second.to, to: l.to + end - second.to }))];
+  })();
   const TRUCKS = [
     { id: '12', driver: 'Rosa Lind', face: 'f5', room: 6000, stops: [
-      { name: 'Fern Market', goods: 'Dry groceries', boxes: 9, kg: 1080, place: FERN }, { name: 'Eastgate Clinic', goods: 'Cold medicine', boxes: 6, kg: 240, place: CLINIC, by: 720 },
-      { name: 'Harbour School', goods: 'Desks, heavy', boxes: 12, kg: 1900, place: SCHOOL, left: true }, { name: 'Pine Street Café', goods: 'Glasses, fragile', boxes: 5, kg: 310, place: CAFE }] },
-    { id: '07', driver: 'Tomas Reyes', face: 'f2', room: 4000, legs: [leg(530, 585, DEPOT, [234, 526], [234, 455], [160, 380], [112, 322]), leg(600, 640, [112, 322], [80, 250], [118, 168]), leg(655, 690, [118, 168], [230, 130], [330, 172])], stops: [
-      { name: 'Oakridge Gym', goods: 'Mats', boxes: 8, kg: 420, place: [112, 322] }, { name: 'Hilltop Library', goods: 'Books', boxes: 11, kg: 1310, place: [118, 168] }, { name: 'North Bakery', goods: 'Flour', boxes: 7, kg: 700, place: [330, 172] }] },
-    { id: '21', driver: 'Ines Okafor', face: 'f4', room: 6000, legs: [leg(550, 604, DEPOT, [360, 640], [540, 618], [632, 598]), leg(622, 660, [632, 598], [700, 640], [806, 648]), leg(675, 705, [806, 648], [760, 540], [708, 482])], stops: [
-      { name: 'Quay Kitchens', goods: 'Worktops', boxes: 10, kg: 2350, place: [632, 598] }, { name: 'Ferry Terminal', goods: 'Signs', boxes: 4, kg: 180, place: [806, 648] }, { name: 'Dockside Print', goods: 'Paper', boxes: 12, kg: 1640, place: [708, 482] }] },
+      { id: 'fern', goods: 'Dry groceries', boxes: 9, kg: 1080 }, { id: 'clinic', goods: 'Cold medicine', boxes: 6, kg: 240, by: 720 }, { id: 'school', goods: 'Desks, heavy', boxes: 12, kg: 1900 }, { id: 'cafe', goods: 'Glasses, fragile', boxes: 5, kg: 310 }] },
+    { id: '07', driver: 'Tomas Reyes', face: 'f2', room: 4000, legs: day(555, [{ id: 'gym', stay: 15 }, { id: 'library', stay: 15 }, { id: 'bakery', stay: 0 }]), stops: [
+      { id: 'gym', goods: 'Mats', boxes: 8, kg: 420 }, { id: 'library', goods: 'Books', boxes: 11, kg: 1310 }, { id: 'bakery', goods: 'Flour', boxes: 7, kg: 700 }] },
+    { id: '21', driver: 'Ines Okafor', face: 'f4', room: 6000, legs: day(566, [{ id: 'quay', stay: 18 }, { id: 'ferry', stay: 15 }, { id: 'print', stay: 0 }]), stops: [
+      { id: 'quay', goods: 'Worktops', boxes: 10, kg: 2350 }, { id: 'ferry', goods: 'Signs', boxes: 4, kg: 180 }, { id: 'print', goods: 'Paper', boxes: 12, kg: 1640 }] },
   ];
+  TRUCKS.forEach((t) => t.stops.forEach((stop) => { const p = PLACES.find((x) => x.id === stop.id); stop.name = p.name; stop.node = p.node; }));
   // The minute the truck reaches each stop: the end of the leg that ends there.
   const legsOf = (truck, plan) => (truck.id === '12' ? PLANS[plan || route] : truck.legs);
-  const arrival = (truck, stop, plan) => legsOf(truck, plan).find((l) => String(l.points.at(-1)) === String(stop.place)).to;
+  const arrival = (truck, stop, plan) => legsOf(truck, plan).find((l) => l.stop === stop.id).to;
   const planned = (truck, stop) => arrival(truck, stop, 'planned');
   const lateBy = (truck, stop) => arrival(truck, stop) - planned(truck, stop);
   const weight = (truck) => truck.stops.reduce((sum, stop) => sum + stop.kg, 0);
+  const signed = {}; // what the driver handed over, by stop
+  const isDone = (t, stop, minute = time) => Boolean(signed[stop.id]) || arrival(t, stop) <= minute;
 
-  let view = 'map';
+  let view = recall('view', ['map', 'driver', 'stops', 'yard'], 'map');
   let route = 'closed';
   let time = NOW;
   let truck = TRUCKS[0];
@@ -46,55 +65,32 @@
   let told = new Set();
   let decided = false;
 
-  const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
-  function along(points, share) {
-    const lengths = points.slice(1).map((p, i) => distance(points[i], p));
-    let left = lengths.reduce((a, b) => a + b, 0) * share;
-    const done = [points[0]];
-    for (let i = 0; i < lengths.length; i += 1) {
-      if (left <= lengths[i]) {
-        const t = lengths[i] ? left / lengths[i] : 0;
-        const p = [points[i][0] + (points[i + 1][0] - points[i][0]) * t, points[i][1] + (points[i + 1][1] - points[i][1]) * t];
-        return { p, done: [...done, p] };
-      }
-      left -= lengths[i];
-      done.push(points[i + 1]);
-    }
-    return { p: points.at(-1), done };
-  }
   // Where a truck is at a given minute, and the road already behind it.
   function position(t, minute) {
-    let behind = [];
-    let p = legsOf(t)[0].points[0];
-    for (const l of legsOf(t)) {
+    const legs = legsOf(t);
+    let p = [legs[0].r.points[0][0], legs[0].r.points[0][1]];
+    const behind = [p];
+    for (const l of legs) {
       if (minute <= l.from) break;
-      const now = along(l.points, Math.min(1, (minute - l.from) / (l.to - l.from)));
-      behind = [...behind, ...now.done];
-      p = now.p;
+      const share = l.a + (l.b - l.a) * Math.min(1, (minute - l.from) / (l.to - l.from));
+      const now = City.along(l.r, l.r.length * share);
+      p = [now.x, now.y];
+      behind.push(...l.r.points.filter((_, k) => l.r.marks[k] >= l.r.length * l.a && l.r.marks[k] < l.r.length * share), p);
     }
     return { p, behind };
   }
-  const nextStop = (t, minute = time) => t.stops.find((stop) => arrival(t, stop) > minute);
-  const stuck = (t) => t.id === '12' && route === 'closed' && time >= 612 && time < 720;
-  const lateStops = () => TRUCKS.flatMap((t) => t.stops.filter((stop) => lateBy(t, stop) > 10).map((stop) => ({ t, stop, late: lateBy(t, stop) })));
+  const nextStop = (t, minute = time) => t.stops.find((stop) => !isDone(t, stop, minute));
+  const stuck = (t) => t.id === '12' && route === 'closed' && time >= PLANS.closed[1].to && time < OPENS;
+  const reported = new Map(); // roads the driver reported closed
+  const closedNow = () => new Set([...(time < OPENS ? [MILL.id] : []), ...reported.keys()]);
+  const lateStops = () => TRUCKS.flatMap((t) => t.stops.filter((stop) => !signed[stop.id] && lateBy(t, stop) > 10).map((stop) => ({ t, stop, late: lateBy(t, stop) })));
 
   /* ---------- the map ---------- */
 
   const line = (points) => points.map((p) => p.map((n) => n.toFixed(1)).join(',')).join(' ');
   const label = (x, y, text, className = '') => { const t = svg('text', { x, y, class: `m-label ${className}` }); t.textContent = text; return t; };
-  const ROADS = ['M0 640L180 600L420 560L640 596L860 660', 'M234 700L234 526L234 455L262 366L330 172L360 0', 'M553 700V420L560 340L566 300L652 204L690 0', 'M0 330L112 322L262 366L410 330L566 300L720 310', 'M80 250L118 168L330 172L516 112L640 60', 'M430 556L553 506L708 482'];
-  function land() {
-    const g = svg('g', {});
-    const tile = svg('pattern', { id: 'fr-blocks', width: 46, height: 34, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(-14)' }, svg('rect', { x: 3, y: 3, width: 40, height: 28, rx: 3, class: 'm-block' }));
-    g.append(svg('defs', {}, tile), svg('rect', { width: 1000, height: 700, class: 'm-land' }), svg('rect', { width: 1000, height: 700, fill: 'url(#fr-blocks)' }),
-      ...['M300 210C360 180 470 190 480 250S400 320 340 300 260 240 300 210Z', 'M20 520c50-30 130-20 140 20s-60 60-110 50-70-50-30-70Z', 'M590 40c40-20 90 0 88 40s-60 50-92 30-30-55 4-70Z'].map((d) => svg('path', { d, class: 'm-park' })),
-      svg('path', { d: 'M720 0C690 90 760 160 735 250S800 360 790 440 860 560 850 700H1000V0Z', class: 'm-water' }),
-      svg('path', { d: 'M790 392C640 360 560 450 430 430S180 500-10 480', class: 'm-river' }),
-      ...ROADS.map((d) => svg('path', { d, class: 'm-road-edge' })), ...ROADS.map((d) => svg('path', { d, class: 'm-road' })),
-      label(360, 256, 'City Park', 'green'), label(874, 300, 'The Bay', 'blue'), label(330, 476, 'Mill River', 'blue'), label(120, 236, 'Hilltop'), label(622, 262, 'Eastgate'), label(610, 660, 'Old Quay'), label(420, 66, 'Northside'));
-    return g;
-  }
-  const LAND = land();
+  const LAND = City.flat();
+  LAND.append(label(372, 266, 'City Park', 'green'), label(872, 300, 'The Bay', 'blue'), label(300, 446, 'Mill River', 'blue'));
 
   function map() {
     const width = $('fr-map').clientWidth || 1000;
@@ -106,19 +102,19 @@
     const x = Math.max(0, Math.min(1000 - w, focus[0] - w / 2));
     const y = Math.max(0, Math.min(Math.max(0, 700 - hh), focus[1] - hh / 2));
     const picture = svg('svg', { viewBox: `${x.toFixed(0)} ${y.toFixed(0)} ${w} ${hh.toFixed(0)}`, preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true' }, LAND);
-    const all = legsOf(truck).flatMap((l) => l.points);
-    TRUCKS.filter((t) => t !== truck).forEach((t) => picture.append(svg('polyline', { points: line(legsOf(t).flatMap((l) => l.points)), class: 'm-other' })));
-    picture.append(svg('polyline', { points: line(all), class: 'm-ahead' }), svg('polyline', { points: line(position(truck, time).behind.length ? position(truck, time).behind : [DEPOT, DEPOT]), class: 'm-behind' }));
-    const bridge = svg('g', { class: `m-bridge${route === 'detour' ? ' calm' : ''}`, transform: 'translate(553 420)' }, svg('circle', { r: 15 }), svg('path', { d: 'M-6-6L6 6M6-6L-6 6' }));
-    if (time < 720) picture.append(bridge);
-    picture.append(svg('rect', { x: DEPOT[0] - 9, y: DEPOT[1] - 9, width: 18, height: 18, rx: 4, class: 'm-depot' }));
+    const all = legsOf(truck).filter((l) => !l.a).flatMap((l) => l.r.points);
+    TRUCKS.filter((t) => t !== truck).forEach((t) => picture.append(svg('polyline', { points: line(legsOf(t).filter((l) => !l.a).flatMap((l) => l.r.points)), class: 'm-other' })));
+    picture.append(svg('polyline', { points: line(all), class: 'm-ahead' }), svg('polyline', { points: line(position(truck, time).behind), class: 'm-behind' }));
+    City.edges.filter((e) => closedNow().has(e.id)).forEach((e) => picture.append(svg('g', { class: `m-bridge${route === 'detour' && e === MILL ? ' calm' : ''}`, transform: `translate(${(e.a.x + e.b.x) / 2} ${(e.a.y + e.b.y) / 2})` }, svg('circle', { r: 13 }), svg('path', { d: 'M-6 0H6' }))));
+    picture.append(svg('rect', { x: spot('depot').x - 9, y: spot('depot').y - 9, width: 18, height: 18, rx: 4, class: 'm-depot' }));
     truck.stops.forEach((stop, i) => {
       const on = stopAt === i;
-      const done = arrival(truck, stop) <= time;
+      const done = isDone(truck, stop);
       const late = !done && lateBy(truck, stop) > 10;
-      const g = svg('g', { class: `m-stop${done ? ' done' : ''}${late ? ' late' : ''}${on ? ' on' : ''}`, transform: `translate(${stop.place[0]} ${stop.place[1]})` }, svg('circle', { r: on ? 15 : 11 }));
+      const g = svg('g', { class: `m-stop${done ? ' done' : ''}${late ? ' late' : ''}${on ? ' on' : ''}`, transform: `translate(${stop.node.x} ${stop.node.y})` }, svg('circle', { r: on ? 15 : 11 }));
       const n = svg('text', { y: 5 }); n.textContent = String(i + 1); g.append(n);
-      picture.append(g, label(stop.place[0] + (stop.left ? -20 : 28), stop.place[1] + 5, stop.name, `stop${stop.left ? ' left' : ''}`));
+      const flip = w > 640 && stop.node.x > 600; // the card on the right covers names that run that way
+      picture.append(g, label(stop.node.x + (flip ? -22 : 22), stop.node.y + 5, stop.name, `stop${flip ? ' flip' : ''}`));
     });
     TRUCKS.forEach((t) => {
       const { p } = position(t, time);
@@ -141,7 +137,7 @@
   /* ---------- the load, drawn ---------- */
 
   // First stop nearest the doors, last stop against the cab, so nobody unloads twice.
-  function loadPicture(t, small) {
+  function loadPicture(t, one = stopAt, keep = false) {
     const k = iso(30);
     const [bw, bd, bt] = [1.18, .74, .68];
     const length = t.stops.length * 1.34 + .2;
@@ -152,18 +148,18 @@
     const boxes = [];
     [...t.stops].reverse().forEach((stop, slot) => {
       const i = t.stops.indexOf(stop);
-      if (arrival(t, stop) <= time) return;
+      if (isDone(t, stop) && !(keep && i === one)) return;
       for (let n = 0; n < stop.boxes; n += 1) boxes.push({ x: .15 + slot * 1.34, y: .08 + (n % 4) * .77, z: Math.floor(n / 4) * .7, i });
     });
-    boxes.sort((a, b) => a.x - b.x || a.y - b.y || a.z - b.z).forEach((b) => g.append(k.box(b.x, b.y, b.z, bw, bd, bt, stopAt === -1 ? 'crate' : b.i === stopAt ? 'crate on' : 'crate off')));
+    boxes.sort((a, b) => a.x - b.x || a.y - b.y || a.z - b.z).forEach((b) => g.append(k.box(b.x, b.y, b.z, bw, bd, bt, one === -1 ? 'crate' : b.i === one ? 'crate on' : 'crate off')));
     g.append(k.line('l-shell front', [0, 3.2, 2.7], [length, 3.2, 2.7], [length, 0, 2.7]), k.line('l-shell front', [length, 3.2, 0], [length, 3.2, 2.7]), wheel(-.95), wheel(length - 1.7), wheel(length - .75));
     const right = (length * .866 + 1) * 30;
-    return svg('svg', { viewBox: `-150 -100 ${(150 + right).toFixed(0)} ${(length * 15 + 175).toFixed(0)}`, class: `l-truck${small ? ' small' : ''}`, 'aria-hidden': 'true' }, g);
+    return svg('svg', { viewBox: `-150 -100 ${(150 + right).toFixed(0)} ${(length * 15 + 175).toFixed(0)}`, class: 'l-truck', 'aria-hidden': 'true' }, g);
   }
 
   function truckCard() {
     const total = weight(truck);
-    const left = truck.stops.filter((stop) => arrival(truck, stop) > time);
+    const left = truck.stops.filter((stop) => !isDone(truck, stop));
     const list = h('div', 'fr-trucks', ...TRUCKS.map((t) => { const b = key(button(t.id, () => pick(t), ''), `t-${t.id}`); b.setAttribute('aria-pressed', String(t === truck)); b.setAttribute('aria-label', `Truck ${t.id}`); return b; }));
     list.setAttribute('role', 'group'); list.setAttribute('aria-label', 'Trucks');
     const head = h('div', 'fr-who', el('i', `face ${truck.face}`, truck.driver[0]), h('p', '', el('strong', '', truck.driver), el('span', stuck(truck) ? 'late' : 'calm', status(truck))));
@@ -176,7 +172,7 @@
     }
     const stop = truck.stops[stopAt];
     const steps = h('div', 'fr-steps', key(button('All', () => { stopAt = -1; update('stop-all', 'The whole load'); }, ''), 'stop-all'), ...truck.stops.map((x, i) => {
-      const b = key(button(String(i + 1), () => { stopAt = i; update(`stop-${i}`, `${x.name}: ${count(x.boxes, 'box', 'boxes')}, ${x.goods.toLowerCase()}`); }, arrival(truck, x) <= time ? 'done' : ''), `stop-${i}`);
+      const b = key(button(String(i + 1), () => { stopAt = i; update(`stop-${i}`, `${x.name}: ${count(x.boxes, 'box', 'boxes')}, ${x.goods.toLowerCase()}`); }, isDone(truck, x) ? 'done' : ''), `stop-${i}`);
       b.setAttribute('aria-label', `Stop ${i + 1}, ${x.name}`);
       return b;
     }));
@@ -197,14 +193,14 @@
   }
   function alertCard() {
     const clinic = TRUCKS[0].stops[1];
-    if (route === 'detour') return h('section', 'fr-card fr-alert done', h('p', 'fr-flag', icon('check'), 'Rerouted by West Bridge'), el('p', '', `The medicine arrives at ${clock(arrival(TRUCKS[0], clinic))}, before it warms up. Three customers have the new times.`),
-      key(button('Undo', () => { route = 'closed'; decided = false; told = new Set(); update('accept', 'Back to the closed bridge.'); }, 'link'), 'undo'));
+    if (route === 'detour') return h('section', 'fr-card fr-alert done', h('p', 'fr-flag', icon('check'), 'Rerouted by West Bridge'), el('p', '', signed.clinic ? `${signed.clinic.by} took the medicine at ${clock(signed.clinic.at)}.` : `The medicine arrives at ${clock(arrival(TRUCKS[0], clinic))}. Three customers have the new times.`),
+      signed.clinic ? null : key(button('Follow Rosa', () => { driver.go('fern', 'clinic'); view = 'driver'; update('start'); }), 'follow'), signed.clinic ? null : key(button('Undo', () => { route = 'closed'; decided = false; told = new Set(); update('accept', 'Back to the closed bridge.'); }, 'link'), 'undo'));
     const waits = arrival(TRUCKS[0], clinic, 'closed');
     const around = arrival(TRUCKS[0], clinic, 'detour');
-    if (decided) return h('section', 'fr-card fr-alert', h('p', 'fr-flag bad', icon('alert'), 'Truck 12 will wait'), el('p', '', `Cold medicine reaches the clinic at ${clock(waits)}, ${spell(waits - clinic.by)} too late.`), key(button('Go around after all', () => decide(true)), 'again'));
+    if (decided) return h('section', 'fr-card fr-alert', h('p', 'fr-flag bad', icon('alert'), 'Truck 12 will wait'), el('p', '', `Cold medicine reaches the clinic at ${clock(waits)}, ${spell(waits - clinic.by)} too late.`), key(button('Go around by West Bridge', () => decide(true)), 'again'));
     const row = (name, minute, bad) => h('div', bad ? 'bad' : '', el('span', '', name), el('strong', '', clock(minute)));
-    return h('section', 'fr-card fr-alert', h('p', 'fr-flag bad', icon('alert'), 'Mill Bridge is closed until noon'), el('p', '', 'Truck 12 has cold medicine for Eastgate Clinic. It has to be there by noon.'),
-      h('div', 'fr-compare', row('Wait', waits, true), row('Go around', around)), h('div', 'fr-actions', key(button('Go around, tell 3 customers', () => decide(true)), 'accept'), key(button('Wait', () => decide(false), 'btn quiet'), 'wait')));
+    return h('section', 'fr-card fr-alert', h('p', 'fr-flag bad', icon('alert'), 'Mill Bridge is closed until noon'), el('p', '', 'Truck 12 has medicine for Eastgate Clinic, due by noon.'),
+      h('div', 'fr-compare', row('Wait', waits, true), row('Go around', around)), h('div', 'fr-actions', key(button('Go around and tell 3 customers', () => decide(true)), 'accept'), key(button('Wait for the bridge', () => decide(false), 'btn quiet'), 'wait')));
   }
 
   function scrubber() {
@@ -238,7 +234,7 @@
   function cards() {
     const held = document.activeElement?.dataset?.key;
     $('fr-left')?.replaceChildren(truckCard());
-    $('fr-right')?.replaceChildren(alertCard());
+    $('fr-right')?.replaceChildren(alertCard(), ...(reported.size ? [h('section', 'fr-card', h('p', 'fr-flag', icon('alert'), `Rosa reported ${[...reported.values()].at(-1).street} closed`), key(button('Open the road again', () => { reported.clear(); update('accept', 'The road is open again.'); }, 'btn quiet'), 'reopen'))] : []));
     if (held && held !== document.activeElement?.dataset?.key) root.querySelector(`[data-key="${held}"]`)?.focus({ preventScroll: true });
   }
 
@@ -251,11 +247,12 @@
     const tell = key(button(`Tell ${count(waiting.length, 'customer')}`, () => { waiting.forEach((x) => told.add(x.stop.name)); update('row-Eastgate Clinic', `${count(waiting.length, 'customer')} told the new time.`); }), 'tell');
     const table = h('ul', 'fr-table', ...rows.map(({ t, stop, at, late: by }) => {
       const b = key(button('', () => { truck = t; loadOpen = true; stopAt = t.stops.indexOf(stop); view = 'map'; update('shut', `${stop.name} on the map`); reveal('#fr-left'); }, ''), `row-${stop.name}`);
-      const state = at <= time ? el('span', 'tag good', 'Delivered') : by > 10 ? el('span', `tag ${stop.by && at > stop.by ? 'bad' : 'warn'}`, `${spell(by)} late`) : el('span', 'tag', 'On time');
-      b.append(el('time', '', clock(at)), h('span', 'fr-name', el('strong', '', stop.name), el('small', '', `${stop.boxes} boxes, ${stop.goods.toLowerCase()}`)), h('span', 'fr-by', el('i', `face ${t.face}`, t.driver[0]), `Truck ${t.id}`), state, el('span', 'fr-told', told.has(stop.name) ? 'Customer told' : ''));
+      const got = signed[stop.id];
+      const state = got?.boxes < stop.boxes ? el('span', 'tag bad', `${count(stop.boxes - got.boxes, 'box', 'boxes')} missing`) : isDone(t, stop) ? el('span', 'fr-ok', 'Delivered') : by > 10 ? el('span', `tag ${stop.by && at > stop.by ? 'bad' : 'warn'}`, `${spell(by)} late`) : el('span', 'fr-ok', 'On time');
+      b.append(el('time', '', clock(at)), h('span', 'fr-name', el('strong', '', stop.name), el('small', '', `${stop.boxes} boxes, ${stop.goods.toLowerCase()}`)), h('span', 'fr-by', el('i', `face ${t.face}`, t.driver[0]), `Truck ${t.id}`), state, el('span', 'fr-told', got ? `Signed by ${got.by}` : told.has(stop.name) ? 'Customer told' : ''), icon('next'));
       return h('li', '', b);
     }));
-    return h('div', 'app-view', h('div', 'row-top', h('div', '', el('h2', '', late.length ? `${count(late.length, 'delivery', 'deliveries')} running late` : 'Everything is on time'), el('p', 'calm', `${rows.filter((r) => r.at <= time).length} of ${rows.length} delivered at ${clock(time)}`)), waiting.length ? tell : null), h('section', 'tile-in fr-list', table));
+    return h('div', 'app-view', h('div', 'row-top', h('div', '', el('h2', '', late.length ? `${count(late.length, 'delivery', 'deliveries')} running late` : 'Everything is on time'), el('p', 'calm', `${rows.filter((r) => isDone(r.t, r.stop)).length} of ${rows.length} delivered at ${clock(time)}`)), waiting.length ? tell : null), h('section', 'tile-in fr-list', table));
   }
 
   /* ---------- the yard ---------- */
@@ -326,16 +323,33 @@
     return h('div', 'app-view', h('div', 'row-top', h('div', '', el('h2', '', 'The yard'), el('p', 'calm', `${cans2.length} containers, ${out.length} on the train`)), key2), h('div', 'y-body', h('section', 'tile-in y-stage', picture), side));
   }
 
+  /* ---------- the driver ---------- */
+
+  const rosa = TRUCKS[0];
+  const driver = Driver({
+    places: PLACES, clock, closed: closedNow,
+    leaves: (from, to) => Math.max(time, PLANS.detour.find((l, k) => l.stop === to && (k ? PLANS.detour[k - 1].stop : 'depot') === from)?.from || 0),
+    start: (from, to) => { if (to === 'clinic' && route === 'closed') { route = 'detour'; decided = true; } },
+    stopAt: (id) => (signed[id] ? null : rosa.stops.find((stop) => stop.id === id)),
+    signed: (id) => signed[id],
+    picture: (stop) => loadPicture(rosa, rosa.stops.indexOf(stop), true),
+    report: (edge) => reported.set(edge.id, edge),
+    deliver: (id, by, boxes, at) => { signed[id] = { by, boxes, of: rosa.stops.find((stop) => stop.id === id).boxes, at }; time = Math.min(820, Math.max(time, at)); },
+    nextAfter: (id) => { const k = rosa.stops.findIndex((stop) => stop.id === id); return k < 0 ? null : rosa.stops.slice(k + 1).find((stop) => !signed[stop.id]) || null; },
+  });
+
   /* ---------- all of it ---------- */
 
   function render() {
     const late = lateStops().filter((x) => x.stop.by && arrival(x.t, x.stop) > x.stop.by).length;
-    nav($('fr-nav'), [{ id: 'map', label: 'Map', icon: 'map', badge: route === 'closed' && !decided ? 1 : 0, hot: true }, { id: 'stops', label: 'Deliveries', icon: 'orders', badge: late, hot: true }, { id: 'yard', label: 'Yard', icon: 'yard' }], view, (id) => { view = id; update(); });
+    nav($('fr-nav'), [{ id: 'map', label: 'Map', icon: 'map', badge: route === 'closed' && !decided ? 1 : 0, hot: true }, { id: 'driver', label: 'Driver', icon: 'truck' }, { id: 'stops', label: 'Deliveries', icon: 'orders', badge: late, hot: true }, { id: 'yard', label: 'Yard', icon: 'yard' }], view, (id) => { view = id; update(); });
     root.dataset.view = view;
+    if (view !== 'driver') driver.stop();
     if (view === 'map') {
       $('fr-view').replaceChildren(h('div', 'fr-map', Object.assign(el('div', 'fr-canvas'), { id: 'fr-map' }), Object.assign(el('div', 'fr-left'), { id: 'fr-left' }), Object.assign(el('div', 'fr-right'), { id: 'fr-right' }), scrubber()));
       map(); cards();
-    } else $('fr-view').replaceChildren(view === 'stops' ? stops() : yardView());
+    } else if (view === 'driver') driver.mount($('fr-view'));
+    else $('fr-view').replaceChildren(view === 'stops' ? stops() : yardView());
   }
   const update = updater(root, render);
   let width = 0;

@@ -2,7 +2,7 @@
 // Approvals, runs and tests share one state: say yes on Home and the run that was waiting moves on.
 (() => {
   const { $, el, button } = Kit;
-  const { h, svg, icon, nav, count, key, updater, reveal, still } = App;
+  const { h, svg, icon, nav, count, key, updater, reveal, still, recall } = App;
   const root = $('co');
   const money = (n) => `$${n.toLocaleString('en-CA')}`;
 
@@ -57,7 +57,7 @@
   const answers = {}; // id: 'yes' or 'no'
   let jackets = 120;
   let picked = 'jackets';
-  let view = 'home';
+  let view = recall('view', ['home', 'runs', 'agents', 'access', 'week'], 'home');
   let run = 'restock';
   let step = 3;
   let head = 99; // the playhead, in minutes
@@ -245,6 +245,39 @@
     return [h('div', 'row-top', h('div', '', el('h2', '', 'Agents'), el('p', 'calm', 'Each one has an owner, and a list of what it can’t do alone.')), key(button('New agent', build), 'new')), cards];
   }
 
+  /* ---------- who may touch what ---------- */
+
+  const SYSTEMS = { orders: 'Orders', stock: 'Warehouse', money: 'Payments', people: 'Customer details', notes: 'Calendar and notes', site: 'Website' };
+  const LEVELS = ['None', 'Read', 'Change'];
+  // What each agent's last job needed, in order: [system, level, what it did there].
+  const LASTJOB = {
+    stock: [['stock', 1, 'counting the jackets'], ['orders', 2, 'placing the order']], refund: [['orders', 1, 'finding order 4471'], ['people', 1, 'matching the email address'], ['money', 2, 'sending the refund']],
+    prep: [['notes', 1, 'reading the calendar']], invoice: [['orders', 1, 'comparing the invoice'], ['money', 1, 'reading the invoice']], words: [['stock', 1, 'reading the fact sheet'], ['site', 2, 'publishing a page']], first: [['notes', 2, 'planning the first week']],
+  };
+  const START = { stock: { stock: 1, orders: 2, notes: 1 }, refund: { orders: 1, people: 1, money: 2, notes: 1 }, prep: { notes: 1, people: 1 }, invoice: { orders: 1, money: 1 }, words: { stock: 1, site: 2 }, first: { notes: 2 } };
+  const access = structuredClone(START);
+  let log = [];
+  const levelOf = (a, sys) => access[a][sys] || 0;
+  const needOf = (a, sys) => Math.max(0, ...LASTJOB[a].filter((n) => n[0] === sys).map((n) => n[1]));
+  const spareOf = (a) => Object.keys(SYSTEMS).filter((sys) => levelOf(a, sys) > needOf(a, sys));
+  const stopOf = (a) => LASTJOB[a].find(([sys, level]) => levelOf(a, sys) < level);
+  function grant(a, sys, level, quiet) { log.unshift({ a, sys, from: levelOf(a, sys), to: level }); access[a][sys] = level; if (!quiet) { const stop = stopOf(a); update(`x-${a}-${sys}`, stop ? `${AGENTS[a].name} would stop at ${stop[2]}.` : `${AGENTS[a].name} still works.`); } }
+  function accessView() {
+    const spare = Object.keys(AGENTS).flatMap((a) => spareOf(a).map((sys) => [a, sys])); const stopped = Object.keys(AGENTS).filter(stopOf);
+    const head2 = h('tr', '', el('th', '', 'Agent'), ...Object.values(SYSTEMS).map((n) => { const t = el('th', '', n); t.scope = 'col'; return t; }), el('th', '', 'If it repeats its last job'));
+    head2.firstChild.scope = 'col'; head2.lastChild.scope = 'col';
+    const rows = Object.entries(AGENTS).map(([a, x]) => {
+      const name = h('th', '', h('span', '', mark(a), x.name)); name.scope = 'row'; const stop = stopOf(a); const extra = spareOf(a);
+      return h('tr', '', name, ...Object.entries(SYSTEMS).map(([sys, label]) => { const pick = key(el('select'), `x-${a}-${sys}`); LEVELS.forEach((t, i) => { const o = el('option', '', t); o.value = i; pick.append(o); }); pick.value = levelOf(a, sys); pick.setAttribute('aria-label', `${x.name}, ${label}`); pick.dataset.level = levelOf(a, sys); if (levelOf(a, sys) > needOf(a, sys)) pick.dataset.spare = ''; pick.addEventListener('change', () => grant(a, sys, Number(pick.value))); const cell = h('td', '', pick); cell.dataset.label = label; return cell; }),
+        el('td', `co-would${stop ? ' bad' : ''}`, stop ? `Stops at ${stop[2]}` : extra.length ? `Works, and never uses ${App.list(extra.map((e) => SYSTEMS[e].toLowerCase()))}` : 'Works'));
+    });
+    const title = stopped.length ? `${count(stopped.length, 'agent')} would stop` : spare.length ? `${count(new Set(spare.map((q) => q[0])).size, 'agent')} can open things ${new Set(spare.map((q) => q[0])).size === 1 ? 'it doesn’t' : 'they don’t'} need` : 'Every agent has only what it needs';
+    const act = spare.length ? key(button('Turn off what’s never used', () => { const was = structuredClone(access); spare.forEach(([a, sys]) => grant(a, sys, needOf(a, sys), true)); log = [{ all: spare.length, was }, ...log.slice(spare.length)]; update('x-undo', 'Every agent has only what it needs.'); }), 'x-tidy') : null;
+    const said = (l) => (l.all ? `You turned off ${count(l.all, 'permission')} nobody used` : `You set ${AGENTS[l.a].name} to ${LEVELS[l.to].toLowerCase()} for ${SYSTEMS[l.sys].toLowerCase()}`);
+    return [h('div', 'row-top', el('h2', '', title), act), h('section', 'tile-in co-access', h('table', '', h('thead', '', head2), h('tbody', '', ...rows))),
+      log.length ? h('section', 'tile-in', h('div', 'tile-top', el('h3', '', 'Changes'), key(button('Undo the last one', () => { const l = log.shift(); if (l.all) Object.assign(access, l.was); else access[l.a][l.sys] = l.from; update(log.length ? 'x-undo' : 'x-tidy', 'Undone'); }, 'link'), 'x-undo')), h('ul', 'co-log', ...log.slice(0, 5).map((l) => el('li', '', said(l))))) : null].filter(Boolean);
+  }
+
   /* ---------- the week ---------- */
 
   const DAYS = ['Mon 5', 'Tue 6', 'Wed 7', 'Thu 8', 'Fri 9'];
@@ -276,9 +309,9 @@
   /* ---------- all of it ---------- */
 
   function render() {
-    nav($('co-nav'), [{ id: 'home', label: 'Home', icon: 'home', badge: open().length, hot: true }, { id: 'runs', label: 'Runs', icon: 'timeline' }, { id: 'agents', label: 'Agents', icon: 'agent' }, { id: 'week', label: 'Calendar', icon: 'date' }], view, (id) => { view = id; agent = null; if (id !== 'runs') { clearInterval(timer); timer = null; } head = 99; update(); reveal('#co-view'); });
+    nav($('co-nav'), [{ id: 'home', label: 'Home', icon: 'home', badge: open().length, hot: true }, { id: 'runs', label: 'Runs', icon: 'timeline' }, { id: 'agents', label: 'Agents', icon: 'agent' }, { id: 'access', label: 'Access', icon: 'lock' }, { id: 'week', label: 'Calendar', icon: 'date' }], view, (id) => { view = id; agent = null; if (id !== 'runs') { clearInterval(timer); timer = null; } head = 99; update(); reveal('#co-view'); });
     root.dataset.view = view;
-    $('co-view').replaceChildren(...[{ home, runs, agents, week: calendar }[view]()].flat());
+    $('co-view').replaceChildren(...[{ home, runs, agents, access: accessView, week: calendar }[view]()].flat());
   }
   const update = updater(root, render);
   render();

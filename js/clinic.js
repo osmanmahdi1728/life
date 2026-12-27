@@ -2,7 +2,7 @@
 // One rule picks who is next and says why. The same rule, run forward, gives the waiting times on the wall.
 (() => {
   const { $, el, button } = Kit;
-  const { h, svg, icon, nav, count, key, updater, iso, reveal } = App;
+  const { h, svg, icon, nav, count, key, updater, iso, reveal, still, recall } = App;
   const root = $('cl');
   const clock = (m) => `${((Math.floor(m / 60) + 11) % 12) + 1}:${String(m % 60).padStart(2, '0')}`;
   const KINDS = { G: ['Doctor', 'Médecin'], B: ['Blood test', 'Prise de sang'], X: ['X-ray', 'Radiographie'] };
@@ -23,7 +23,7 @@
     later: [person('G25', 'Hugo Marsh', 8, 'Ear ache', 638, 10), person('B10', 'Vera Lang', 72, 'Blood test', 642, 8), person('G26', 'Amir Dawes', 31, 'Cough', 649, 10), person('X07', 'June Ferris', 81, 'Hip X-ray', 653, 14), person('G27', 'Lena Fox', 27, 'Dizzy', 659, 14, { urgent: true })],
   });
   let s = fresh();
-  let view = 'queue';
+  let view = recall('view', ['queue', 'rooms', 'screen', 'patient'], 'queue');
   let chosen = null;
   let room = 3;
   let lang = 0;
@@ -108,7 +108,7 @@
     const side = p.state === 'waiting' ? `${wait} min` : p.state === 'called' ? `Room ${p.room}` : p.state === 'in' ? `${Math.max(0, r.until - s.now)} min left` : '';
     const b = key(button('', () => { chosen = chosen === p.id ? null : p.id; update(`p-${p.id}`); }, 'cl-face'), `p-${p.id}`);
     b.setAttribute('aria-expanded', String(chosen === p.id));
-    b.append(el('b', `k-${p.kind}`, p.id), h('span', '', el('strong', '', p.name), el('small', '', `${p.reason}, ${p.age}`)), el('em', p.state === 'waiting' && wait > 30 ? 'long' : '', side));
+    b.append(el('b', `k-${p.kind}`, p.id), h('span', '', el('strong', '', p.name), el('small', '', `${p.says || p.reason}, ${p.age}`)), el('em', p.state === 'waiting' && wait > 30 ? 'long' : '', side));
     const item = h('li', `cl-card${p.urgent && p.state !== 'done' ? ' urgent' : ''}`, b);
     if (chosen === p.id) {
       const acts = h('div', 'cl-acts');
@@ -150,7 +150,7 @@
 
   const stateOf = (r) => (r.shut ? ['shut', 'closed'] : r.clean ? ['clean', `being cleaned until ${clock(r.clean)}`] : r.p ? ['busy', s.people.find((p) => p.id === r.p).state === 'called' ? 'patient on the way' : `busy until ${clock(r.until)}`] : ['free', 'free']);
   const SPOTS = { 1: [0, 0], 2: [4, 0], 3: [8, 0], 6: [12, 0], 4: [0, 5], 5: [4, 5] };
-  function plan() {
+  function plan(guide) {
     const k = iso(27);
     const g = svg('g', {});
     const floor = (x, y, w, d, name) => k.face(name, [x, y, 0], [x + w, y, 0], [x + w, y + d, 0], [x, y + d, 0]);
@@ -171,7 +171,7 @@
       else if (!r.shut && !r.clean) cell.append(someone(x + 2.35, y + 1.95, 'doc'));
       if (r.clean) cell.append(k.box(x + 1.7, y + 1.7, 0, .45, .45, .5, 'bucket'));
       cell.append(onFloor(x + .5, y + 2.95, String(r.n)));
-      if (p?.state === 'called') cell.append(someone(x + 2.9, y + 3.85));
+      if (p?.state === 'called' && !(guide && p.id === you)) cell.append(someone(x + 2.9, y + 3.85));
       cell.addEventListener('click', () => { room = r.n; update(`r-${r.n}`, `Room ${r.n}, ${stateOf(r)[1]}`); });
       g.append(cell);
     });
@@ -183,6 +183,7 @@
       g.append(k.box(x, y, 0, .74, .16, .95, 'chair'), k.box(x, y + .16, 0, .74, .55, .42, 'chair'));
       if (p) g.append(someone(x + .4, y + .62, p.urgent ? 'hot' : ''));
     }
+    if (guide) { g.append(k.line('cl-route', ...guide.path)); const me = someone(...guide.at, 'me'); g.append(me); guide.node = me; guide.spot = (x, y) => k.at(x, y, 0).map(Number); }
     return svg('svg', { viewBox: '-218 -52 602 400', class: 'cl-plan', 'aria-hidden': 'true' }, g);
   }
   // When each room opens again, soonest first.
@@ -240,13 +241,76 @@
     return [h('div', 'row-top', el('h2', '', staff ? 'Staff see the names' : 'The waiting room sees numbers'), h('div', 'cl-tools', check, langs)), h('div', 'cl-screens', tv, h('div', 'cl-phone-side', phone, h('div', 'cl-pick', name, pick)))];
   }
 
+  /* ---------- the patient's own phone ---------- */
+
+  // Checking in here adds a real person to the queue, and calling them there shows the way here.
+  const VISITS = { G: ['See a doctor', 'Voir un médecin'], B: ['Blood test', 'Prise de sang'], X: ['X-ray', 'Radiographie'] };
+  const T = { hello: ['Check in', 'Je m’enregistre'], why: ['Why are you here?', 'Pourquoi venez-vous ?'], signs: ['Do you have any of these now?', 'Avez-vous un de ces signes ?'], none: ['No, none of these', 'Non, aucun'], nurse: ['A nurse is coming to see you. Stay where you are.', 'Une infirmière arrive. Restez où vous êtes.'], walk: ['Start walking', 'Je me mets en route'], here: ['I’m in the room', 'Je suis dans la salle'], out: ['I have to leave', 'Je dois partir'] };
+  const SIGNS = [['Chest pain', 'Douleur à la poitrine'], ['Trouble breathing', 'Difficulté à respirer'], ['Heavy bleeding', 'Saignement important']];
+  let you = null; let visit = null; let steps = 0; let walked = 0; let walking = 0;
+  const t2 = (id) => T[id][lang];
+  // From the waiting room into the hall, then to the door. The words are worked out from the same points as the line.
+  function wayTo(n) {
+    const [x, y] = SPOTS[n]; const door = x + 2.9; const top = y === 0;
+    const left = door < 8.25; const side = left === top ? 1 : 0; // 1 is on your right
+    const nth = Object.values(SPOTS).filter(([a, b]) => (b === 0) === top && (left ? a + 2.9 < 8.25 && a >= x : a + 2.9 > 8.25 && a <= x)).length;
+    const path = [[8.25, 7.8], [8.25, 4.1], [door, 4.1], [door, top ? 2.3 : 5.9]];
+    const en = `Leave the waiting room and turn ${left ? 'left' : 'right'}. It’s the ${nth === 1 ? 'first' : 'second'} door on your ${side ? 'right' : 'left'}.`;
+    const fr = `Sortez de la salle d’attente et tournez à ${left ? 'gauche' : 'droite'}. C’est la ${nth === 1 ? 'première' : 'deuxième'} porte à ${side ? 'droite' : 'gauche'}.`;
+    return { path, words: [en, fr][lang] };
+  }
+  function pointOn(path, share) {
+    const parts = path.slice(1).map((p, i) => Math.hypot(p[0] - path[i][0], p[1] - path[i][1])); let left = share * parts.reduce((a, b) => a + b, 0);
+    for (let i = 0; i < parts.length; i += 1) { if (left <= parts[i]) { const k = left / parts[i]; return [path[i][0] + (path[i + 1][0] - path[i][0]) * k, path[i][1] + (path[i + 1][1] - path[i][1]) * k]; } left -= parts[i]; }
+    return path.at(-1);
+  }
+  function walk(guide) {
+    cancelAnimationFrame(walking);
+    if (still.matches) { walked = 1; update('arrived', 'You’re at the door.'); return; }
+    const began = performance.now();
+    const tick = (now) => {
+      walked = Math.min(1, (now - began) / 4200);
+      const [x, y] = guide.spot(...pointOn(guide.path, walked)); guide.node.setAttribute('transform', `translate(${x} ${y})`);
+      if (walked < 1 && guide.node.isConnected) walking = requestAnimationFrame(tick); else if (view === 'patient') update('arrived', 'You’re at the door.');
+    };
+    walking = requestAnimationFrame(tick);
+  }
+  function checkIn(sign) {
+    const n = Math.max(...[...s.people, ...s.later].filter((p) => p.kind === visit).map((p) => Number(p.id.slice(1)))) + 1;
+    you = `${visit}${String(n).padStart(2, '0')}`;
+    s.people.push(person(you, 'You', 36, KINDS[visit][0], s.now, 10, sign ? { says: `Says: ${sign[0].toLowerCase()}`, sign } : {}));
+    steps = 0; walked = 0; update('mine-out', `You’re number ${you}.`);
+  }
+  function patient() {
+    const me = s.people.find((p) => p.id === you); const wait = forecast();
+    const pressed = (label, action, id, className = 'btn wide') => key(button(label, action, className), id);
+    let guide = null; let body;
+    if (!me) {
+      body = steps === 0 ? [el('h3', '', t2('why')), h('div', 'cl-choices', ...Object.entries(VISITS).map(([k, names]) => pressed(names[lang], () => { visit = k; steps = 1; update('sign-none'); }, `v-${k}`, 'cl-choice')))]
+        : [el('h3', '', t2('signs')), h('div', 'cl-choices', ...SIGNS.map((x, i) => pressed(x[lang], () => checkIn(x), `sign-${i}`, 'cl-choice')), pressed(t2('none'), () => checkIn(null), 'sign-none', 'cl-choice'))];
+    } else if (me.state === 'waiting') {
+      const line = s.people.filter((p) => p.state === 'waiting' && p.kind === me.kind).sort((a, b) => (wait[a.id] ?? 999) - (wait[b.id] ?? 999)); const before = line.indexOf(me);
+      body = [el('p', '', say2('you')), el('strong', 'cl-token', me.id), h('div', 'cl-mine-in', el('strong', 'cl-wait', about(wait[me.id])[lang]), el('p', '', before > 0 ? `${before} ${say2('ahead')}` : say2('next')), me.sign && !me.urgent ? el('p', '', t2('nurse')) : null), pressed(t2('out'), () => { s.people.splice(s.people.indexOf(me), 1); you = null; steps = 0; update('v-G', 'You left the line.'); }, 'mine-out', 'link')];
+    } else if (me.state === 'called') {
+      const w = wayTo(me.room); guide = { path: w.path, at: pointOn(w.path, walked) };
+      body = [el('p', '', say2('go')), el('strong', 'cl-token', String(me.room)), el('p', 'cl-way', w.words), walked < 1 ? pressed(t2('walk'), (event) => { (event?.currentTarget || document.querySelector('[data-key=walk]')).disabled = true; walk(guide); }, 'walk') : pressed(t2('here'), () => { move(me, 'in'); update('later', `You’re in room ${me.room}.`); }, 'arrived')];
+    } else body = me.state === 'in' ? [el('p', '', say2('with')), el('strong', 'cl-token', String(me.room))] : [el('h3', '', say2('done')), pressed(t2('hello'), () => { you = null; steps = 0; update('v-G'); }, 'again', 'btn wide quiet')];
+    const phone = h('div', 'phone cl-phone', h('div', 'phone-screen', h('div', 'phone-bar', el('span', '', clock(s.now)), el('i')), h('div', `cl-own ${me ? me.state : ''}`, ...body))); phone.lang = lang ? 'fr' : 'en';
+    const langs = h('div', 'cl-seg', ...['English', 'Français'].map((t, i) => { const b = key(button(t, () => { lang = i; update(`pl-${i}`, t); }, ''), `pl-${i}`); b.setAttribute('aria-pressed', String(lang === i)); return b; }));
+    langs.setAttribute('role', 'group'); langs.setAttribute('aria-label', 'Language on the phone');
+    const next = choose(s);
+    const desk = me?.state === 'waiting' ? h('div', 'cl-desk', el('p', '', next ? `At the desk, the next to call is ${next.p.id === you ? 'you' : next.p.id}.` : `At the desk, every room is busy. It’s ${clock(s.now)}.`), next ? key(button(next.p.id === you ? 'Call yourself' : `Call ${next.p.id}`, () => { place(s, next.p, next.room); last = next.p.id; update(next.p.id === you ? 'walk' : 'desk-act', `${next.p.id} called to room ${next.room.n}`); }, 'btn quiet'), 'desk-act') : key(button('5 minutes later', () => { pass(5); update('desk-act'); }, 'btn quiet'), 'desk-act')) : null;
+    const title = !me ? 'Check in from your phone' : { waiting: 'You’re in line', called: `Your way to room ${me.room}`, in: `You’re in room ${me.room}`, done: 'Your visit is done' }[me.state];
+    return [h('div', 'row-top', el('h2', '', title), langs), h('div', 'cl-patient', h('div', 'cl-phone-side', phone), h('div', 'cl-stack2', h('section', 'tile-in cl-stage', plan(guide)), desk))];
+  }
+
   /* ---------- all of it ---------- */
 
   function render() {
     const urgent = s.people.filter((p) => p.state === 'waiting' && p.urgent).length;
-    nav($('cl-nav'), [{ id: 'queue', label: 'Queue', icon: 'crew', badge: urgent, hot: true }, { id: 'rooms', label: 'Rooms', icon: 'door' }, { id: 'screen', label: 'Screen', icon: 'screen' }], view, (id) => { view = id; update(); reveal('#cl-view'); });
+    nav($('cl-nav'), [{ id: 'queue', label: 'Queue', icon: 'crew', badge: urgent, hot: true }, { id: 'rooms', label: 'Rooms', icon: 'door' }, { id: 'screen', label: 'Screen', icon: 'screen' }, { id: 'patient', label: 'Patient', icon: 'member' }], view, (id) => { view = id; update(); reveal('#cl-view'); });
     $('cl-clock').replaceChildren(h('p', '', icon('clock'), el('strong', '', clock(s.now)), ' AM'.replace('AM', s.now < 720 ? 'AM' : 'PM')), key(button('5 minutes later', () => pass(5), 'btn quiet'), 'later'));
-    $('cl-view').replaceChildren(...{ queue, rooms, screen }[view]());
+    $('cl-view').replaceChildren(...{ queue, rooms, screen, patient }[view]());
   }
   const update = updater(root, render);
   render();

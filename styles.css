@@ -43,6 +43,7 @@
 .p-freight { --p: #d3ec58; --p-ink: #121211; }
 .p-clinic { --p: #174f57; --p-ink: #ffffff; }
 .p-homes { --p: #6b1f33; --p-ink: #ffffff; }
+.p-mail { --p: #ffc49b; --p-ink: #121211; }
 .p-commons { --p: #1f3f8f; --p-ink: #ffffff; }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -115,7 +116,6 @@ fieldset.segments { margin: 0; }
 .segments button { min-height: 44px; border: 0; border-radius: 9px; background: none; font-weight: 500; cursor: pointer; }
 .segments button[aria-pressed=true] { background: var(--surface); }
 .pill { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .65rem; border-radius: 99px; font-size: .94rem; font-weight: 500; white-space: nowrap; }
-.pill::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: currentColor; }
 .pill.done { background: var(--success-soft); color: var(--success-text); }
 .pill.held { background: var(--warning-soft); color: var(--warning-text); }
 .pill.bad { background: var(--signal-soft); color: var(--signal-text); }
@@ -129,7 +129,6 @@ textarea { display: block; width: 100%; padding: .7rem .8rem; border: 1px solid 
 ::placeholder { color: #6a6a64; opacity: 1; }
 .link { min-height: 44px; padding: .25rem .5rem; border: 0; background: none; font-weight: 500; text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
 .link:hover { text-decoration-thickness: 2px; }
-.title-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; }
 .ask-line { display: flex; gap: .6rem; }
 .ask-line input { flex: 1; width: 100%; min-width: 0; min-height: 46px; padding: .5rem .8rem; border: 1px solid var(--edge); border-radius: 9px; background: var(--surface); }
 .ask-line .btn { flex: none; }
@@ -145,18 +144,22 @@ input[type=range] { display: block; width: 100%; margin: 0; height: 44px; accent
 .head h1 { font-size: clamp(2.9rem, 7vw, 6.25rem); line-height: .95; letter-spacing: -.045em; font-stretch: 112%; margin-left: -.04em; }
 .head .lead { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.45; }
 .demo { padding-block: clamp(1.5rem, 3vw, 2.5rem) 0; }
-.pad { padding: clamp(1.25rem, 2.6vw, 2rem); }
-.pad > h2, .stage h2, .tile h2, .trail h2 { font-size: 1.2rem; line-height: 1.3; }
+.stage h2, .trail h2 { font-size: 1.2rem; line-height: 1.3; }
 .split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
-.fine { margin-top: 1rem; color: var(--fg-muted); }
 .story { margin-top: clamp(3.5rem, 7vw, 6rem); padding-block: clamp(4rem, 8vw, 7rem); background: var(--surface); }
 .story h2 { font-size: 1.0625rem; }
 .problem { max-width: 58rem; margin-block: 1rem clamp(3rem, 6vw, 5rem); font-size: clamp(1.5rem, 2.7vw, 2.35rem); font-weight: 500; line-height: 1.24; letter-spacing: -.025em; text-wrap: pretty; }
-.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin-top: 1.25rem; }
-.flow li { display: flex; flex-direction: column; min-height: 15rem; padding: 1.25rem; border-radius: 18px; background: var(--p); color: var(--p-ink); }
-.who { align-self: flex-start; padding: .25rem .7rem; border-radius: 99px; box-shadow: inset 0 0 0 1.5px currentColor; font-size: .94rem; font-weight: 500; }
-.flow h3 { margin-top: auto; font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.05; letter-spacing: -.035em; font-stretch: 112%; }
-.flow p { min-height: 4.4em; margin-top: .6rem; line-height: 1.4; }
+.flow { margin-top: 1rem; }
+.flow li, .pairs > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr) minmax(0, 11rem); gap: .3rem clamp(1.5rem, 4vw, 4rem); align-items: baseline; padding-block: 1.15rem; }
+.flow li + li, .pairs > div + div { border-top: 1px solid var(--line); }
+.flow h3, .pairs dt { font-size: clamp(1.35rem, 1.9vw, 1.65rem); font-weight: 600; line-height: 1.15; letter-spacing: -.025em; }
+.flow p, .pairs dd { font-size: 1.15rem; line-height: 1.45; }
+.who { color: var(--fg-muted); }
+.pairs { margin-top: 1rem; } .pairs > div { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); }
+.story .big-h { font-size: clamp(1.9rem, 3.3vw, 3rem); line-height: 1.05; letter-spacing: -.035em; } .story * + .big-h { margin-top: clamp(3.5rem, 7vw, 6rem); }
+.table-wrap { margin-top: 1.25rem; overflow-x: auto; }
+.access { width: 100%; border-collapse: collapse; font-size: 1.15rem; line-height: 1.4; text-align: left; } .access th, .access td { padding: .9rem 2rem .9rem 0; vertical-align: top; } .access thead th { color: var(--fg-muted); font-size: 1.0625rem; font-weight: 400; } .access tbody th { font-weight: 600; } .access tbody tr { border-top: 1px solid var(--line); }
+.after { margin-top: 1rem; font-size: 1.15rem; }
 .limits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem clamp(1.5rem, 4vw, 4rem); margin-top: clamp(3rem, 6vw, 5rem); }
 .limits p { margin-top: .75rem; max-width: 36rem; font-size: 1.15rem; line-height: 1.45; }
 .notes { padding-block: clamp(4rem, 8vw, 7rem); }
@@ -172,11 +175,13 @@ input[type=range] { display: block; width: 100%; margin: 0; height: 44px; accent
 .next:hover strong { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .14em; }
 .next:focus-visible { outline-color: var(--p-ink); outline-offset: -10px; }
 
+/* The last lines of every page */
+.foot .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2rem; padding-block: 1.25rem; } .foot p { margin-right: auto; } .foot a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-underline-offset: .25em; }
+
 /* The real app: its question, then its screens. */
 .real { margin-top: clamp(3.5rem, 7vw, 6rem); padding-block: clamp(3.5rem, 7vw, 6rem); background: var(--p); color: var(--p-ink); }
 .real .wrap { width: min(100% - 3rem, 92rem); }
 .real + .story { margin-top: 0; }
-.real-tag { font-weight: 500; }
 .real-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem clamp(1.5rem, 5vw, 5rem); align-items: end; margin-top: .6rem; }
 .real-head h2 { font-size: clamp(2.4rem, 5.4vw, 4.75rem); font-stretch: 112%; line-height: 1; letter-spacing: -.045em; }
 .real-head p { max-width: 38rem; font-size: 1.15rem; line-height: 1.45; }
@@ -199,7 +204,7 @@ input[type=range] { display: block; width: 100%; margin: 0; height: 44px; accent
 }
 @media (max-width: 900px) {
   .head-in, .notes ul, .real-head, .real-body { grid-template-columns: minmax(0, 1fr); }
-  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flow li, .pairs > div { grid-template-columns: minmax(0, 1fr); }
   .limits { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
@@ -211,10 +216,7 @@ input[type=range] { display: block; width: 100%; margin: 0; height: 44px; accent
   .top a { font-size: .97rem; }
   .top nav a { font-size: .9rem; }
   .top nav { gap: .6rem; }
-  .flow { grid-template-columns: minmax(0, 1fr); }
-  .flow li { min-height: 0; }
-  .flow h3 { margin-top: 1.5rem; }
-  .flow p { min-height: 0; }
+  .access { font-size: 1.0625rem; } .access th, .access td { padding-right: 1rem; }
 }
 @media (max-width: 370px) {
   .top nav { flex-wrap: wrap; gap: 0 .9rem; }

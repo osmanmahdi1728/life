@@ -58,7 +58,7 @@
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
 
 /* Decisions */
-.inbox { padding: 1.2rem 1rem 1rem; border-radius: 16px; background: linear-gradient(#fdeec9, #fffaf0 9rem, #fff); box-shadow: 0 0 0 1px rgb(18 18 17 / .07), 0 1px 3px rgb(18 18 17 / .05); }
+.inbox { padding: 1.2rem 1rem 1rem; border-radius: 16px; background: #fff8e8; box-shadow: 0 0 0 1px rgb(18 18 17 / .07), 0 1px 3px rgb(18 18 17 / .05); }
 .inbox > h2, .inbox > p { padding-inline: .25rem; }
 .inbox > p { margin-top: .2rem; }
 .strip { display: flex; gap: .55rem; margin: .9rem .25rem 1rem; }

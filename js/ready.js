@@ -39,7 +39,7 @@
   PROJECTS[0].answers.signal.value = QUESTIONS.find((q) => q.id === 'signal').good[1];
 
   const FACES = { Priya: 'f1', Marc: 'f2', Lin: 'f4', Theo: 'f5', Ada: 'f3', Noor: 'f6', Sam: 'f7' };
-  let view = 'project';
+  let view = App.recall('view', ['today', 'project', 'owes', 'timeline'], 'project');
   let project = PROJECTS[0];
   let picked = 'languages';
   let person = 'Marc';

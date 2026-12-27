@@ -1,6 +1,6 @@
 # Osman Mahdi: portfolio
 
-A portfolio with working demos of seven projects, split into enterprise and personal work, plus four industry templates and twenty widgets. Plain HTML, CSS and JavaScript, with no build step, no dependencies and no tracking.
+A portfolio with working demos of seven projects, split into enterprise and personal work, plus a small trained model, four industry templates and twenty widgets. Plain HTML, CSS and JavaScript, with no build step, no dependencies and no tracking.
 
 ## Run it
 
@@ -14,11 +14,16 @@ Then open http://127.0.0.1:8900.
 
 | File | What it holds |
 | --- | --- |
-| `index.html` | Home: the project blocks, how I work, enterprise, personal, templates, widgets, about |
+| `index.html` | Home: the Wazihealth story, enterprise work, the model, experience, how I work, personal projects, templates, contact |
 | `desk.html`, `guide.html`, `ready.html`, `board.html` | Enterprise cases: a demo rebuilt for this site, then screens of the real app |
+| `desk-system.html`, `js/system.js` | How Dispatch Desk is built: one order step by step, with systems you can switch off |
+| `messages.html`, `js/messages.js`, `js/reader*.js` | Message Desk, a small model that reads customer messages in the browser |
+| `model/` | Its examples, training and test. See below |
+| `resume.html`, `Osman-Mahdi-Resume.pdf` | The resume. The PDF is this page, printed |
+| `privacy.html`, `404.html`, `robots.txt`, `sitemap.xml`, `vercel.json`, `share/` | Privacy and terms, the missing page, search files, security headers, link previews |
 | `keeps.html`, `metacheck.html`, `wazihealth.html` | Personal cases |
-| `logistics.html`, `healthcare.html`, `real-estate.html`, `internal-platform.html` | Industry templates with invented companies. Scripts are `js/freight.js`, `js/clinic.js`, `js/homes.js` and `js/commons.js`, each with a style file of the same name in `css/` |
-| `widgets.html`, `widgets.css`, `js/widgets.js` | Small tools. Any block with `data-widget` gets one, so the homepage shows three |
+| `logistics.html`, `healthcare.html`, `real-estate.html`, `internal-platform.html` | Industry templates with invented companies. Scripts are `js/freight.js`, `js/clinic.js`, `js/homes.js` and `js/commons.js`, each with a style file of the same name in `css/`. `js/city.js` and `js/driver.js` are the streets and the driver’s view, and `js/floor.js` is the floor plan |
+| `widgets.html`, `widgets.css`, `js/widgets.js` | Small tools. Any block with `data-widget` gets one |
 | `js/widgets-more.js` | Eight more tools and the filter, loaded only on `widgets.html` |
 | `desk.css`, `js/desk.js`, `js/crew.js` | Dispatch Desk, and its crew of helpers |
 | `shots/`, `js/real.js` | Screens of the real enterprise apps, captured on invented data with names changed, and phone views of the personal demos for the homepage |
@@ -33,12 +38,25 @@ Then open http://127.0.0.1:8900.
 | `js/hello.js` | Personal links: `?hi=Sam` greets Sam |
 | `fonts/` | Mona Sans, under the SIL Open Font License |
 
-Every case page has the same parts: the demo (then the real screens, for enterprise), the problem, how it works and who does each step, where AI fits, how it’s tested, what it can’t do, and three decisions. The demos run on fixed rules in the browser. Nothing typed is sent or saved.
+Every case page has the same parts: the demo (then the real screens, for enterprise), the problem, how it works and who does each step, where AI fits, how it’s tested, what it can’t do, and three decisions. The four templates have only the demo, the problem and how I’d fit it to a business. Message Desk runs a trained model, and the other demos run on fixed rules, all in the browser. Nothing typed is sent or saved.
 
 Each project has one color, set in `styles.css` and used on its block, its card and its page.
 
 All names, orders and requests in the demos are invented.
 
-## Before publishing
+Tabs, filters and open pages are kept in the address, so a link or a refresh comes back to them (`App.recall`, `App.remember`).
+
+## The model
+
+It names the topic of a message, out of eight. It isn’t a language model. The messages in `model/` were written for this site. The word lists come from GloVe, through the npm package `wink-embeddings-sg-100d`.
+
+```sh
+node model/train.mjs   # about five minutes, never opens the tests
+node model/test.mjs    # scores 120 messages it hasn’t seen; --wrong lists the mistakes
+```
+
+The final score is 99 of 120. After changing the model because of a mistake in that test, write a new test before quoting a score.
+
+## Before launch
 
 Remove the `noindex` line in every `.html` file.

@@ -1,5 +1,5 @@
 /* Next Up: calm teal, one big number. Red only for urgent, amber only for a room being cleaned. */
-.cl { --win: #edf2f1; --rule: #d9e2e0; --hover: #eef4f3; --on: #dbe8e6; --soft: #4b5f60; --edge-in: #728a8b; --ink: #0f2427; --go: #174f57; --go-hover: #22666f; --a: #174f57; --a-ink: #fff; --tabs: 3; min-height: 50rem; }
+.cl { --win: #edf2f1; --rule: #d9e2e0; --hover: #eef4f3; --on: #dbe8e6; --soft: #4b5f60; --edge-in: #728a8b; --ink: #0f2427; --go: #174f57; --go-hover: #22666f; --a: #174f57; --a-ink: #fff; --tabs: 4; min-height: 50rem; }
 .cl-top { display: grid; grid-template-columns: minmax(0, 1fr) 11.5rem 15rem; gap: 1rem; }
 .cl-next { display: grid; align-items: center; min-height: 10.5rem; padding: 1.3rem 1.5rem; border-radius: 18px; background: #174f57; color: #fff; }
 .cl-who { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .1rem 1.5rem; } .cl-who > p { grid-column: 1 / -1; font-weight: 500; } .cl-who:not(:has(.cl-token)) { grid-template-columns: minmax(0, 1fr) auto; }
@@ -39,6 +39,12 @@
 .cl-pick { display: flex; align-items: center; gap: .7rem; } .cl .cl-pick select { min-height: 44px; width: auto; margin: 0; padding: .3rem .7rem; }
 .cl-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; } .cl-check { display: flex; align-items: center; gap: .6rem; min-height: 44px; margin: 0; cursor: pointer; } .cl-check input { width: 1.25rem; height: 1.25rem; accent-color: #174f57; }
 .cl-seg { display: flex; padding: 3px; border-radius: 12px; background: #d5e1df; } .cl-seg button { min-height: 44px; padding-inline: 1rem; border: 0; border-radius: 9px; background: none; font-weight: 500; cursor: pointer; } .cl-seg button:hover { background: #e6eeec; } .cl-seg [aria-pressed=true] { background: #fff; }
+
+.cl-patient { display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.cl-own { display: flex; flex-direction: column; flex: 1; padding: 2.2rem 1.4rem 1.4rem; font-size: 1.1rem; } .cl-own h3 { font-size: 1.65rem; line-height: 1.12; letter-spacing: -.03em; } .cl-own .cl-token { font-size: 6rem; } .cl-own > .btn, .cl-own > .link { margin-top: auto; } .cl-own .cl-mine-in { margin-top: 1.2rem; } .cl-own .cl-mine-in p { line-height: 1.35; } .cl-own .link { align-self: start; margin-left: -.5rem; } .cl-own.called { background: #174f57; color: #fff; } .cl .cl-own.called .btn { background: #fff; color: #123f46; } .cl-way { margin-top: .6rem; font-size: 1.2rem; line-height: 1.35; }
+.cl-choices { display: grid; gap: .5rem; margin-top: 1.2rem; } .cl-choice { min-height: 60px; padding: .5rem 1rem; border: 0; border-radius: 16px; background: #dbe8e6; text-align: left; font-size: 1.1rem; font-weight: 500; line-height: 1.2; cursor: pointer; } .cl-choice:hover { background: #c5dcd9; }
+.cl-route { fill: none; stroke: #c4472a; stroke-width: 5; stroke-dasharray: 2 9; stroke-linecap: round; stroke-linejoin: round; } .who.me path { fill: #c4472a; } .cl-desk { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+@media (max-width: 1100px) { .cl-patient { grid-template-columns: minmax(0, 1fr); } }
 
 @media (max-width: 1240px) { .cl-top { grid-template-columns: 1fr 1.3fr; } .cl-next { grid-column: 1 / -1; } .cl-board { grid-template-columns: 1fr 1fr; } .cl-col { min-height: 0; } .cl-rooms, .cl-screens { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 1000px) { .app-foot#cl-clock { display: flex; align-items: center; justify-content: space-between; } }

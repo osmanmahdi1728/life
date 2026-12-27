@@ -2,7 +2,7 @@
 // The call is written ahead, but who answers, when it hands over and which homes are left all follow from your choices.
 (() => {
   const { $, el, button } = Kit;
-  const { h, svg, icon, nav, count, key, updater, reveal, still } = App;
+  const { h, svg, icon, nav, count, key, updater, reveal, still, recall, remember } = App;
   const root = $('ho');
   const money = (n) => `$${n.toLocaleString('en-CA')}`;
 
@@ -63,7 +63,9 @@
     // The assistant carried on.
     ai: { lines: [{ who: 'ai', text: 'I can’t speak for the seller on price. Hannah can, and she’ll call you before six.' }, { who: 'buyer', text: 'All right. Can we see it on Thursday?' }, { who: 'ai', text: 'Thursday at 4:30 is open. I’ve booked it and sent you the address.' }], task: 'Call Marcus Vale about $560,000 before 6:00', visit: true },
   };
-  let view = 'calls';
+  let view = recall('view', ['today', 'calls', 'homes'], 'calls');
+  let shownHome = recall('home', HOMES.map((x) => x.id), null);
+  let slotOpen = false;
   let shown = 2; // how many lines of the call have been said
   let mode = 'live'; // live, asking, yours, over
   let extra = []; // what was said after the price came up
@@ -156,16 +158,16 @@
 
   function today() {
     const open = tasks.filter((t) => !t.done);
-    const list = h('ul', 'ho-tasks', ...tasks.map((t) => h('li', t.done ? 'done' : '', h('div', '', el('strong', '', t.text), el('small', '', t.done ? 'Done' : t.from)), key(button(t.done ? 'Undo' : t.act || 'Done', () => { t.done = !t.done; update(`t-${t.id}`, `${t.text}: ${t.done ? 'done' : 'open again'}`); }, t.done ? 'btn quiet' : 'btn'), `t-${t.id}`))));
+    const list = h('ul', 'ho-tasks', ...tasks.map((t) => h('li', t.done ? 'done' : '', h('div', '', el('strong', '', t.text), el('small', '', t.done ? 'Done' : t.from)), key(button(t.done ? 'Undo' : t.act || 'Done', () => { t.done = !t.done; update(`t-${t.id}`, `${t.text}: ${t.done ? 'done' : 'open again'}`); }, 'btn quiet'), `t-${t.id}`))));
     const day = h('ul', 'ho-visits', ...visits.map((v) => { const x = home(v.home); return h('li', '', front(x), h('div', '', el('time', '', v.at), el('strong', '', x.name), el('small', '', v.who))); }));
-    const night = h('ul', 'ho-night', ...[['Answered', '9 calls', 'Average 40 seconds to a useful answer.'], ['Booked', '3 visits', 'Two today and one on Friday.'], ['Passed to you', '2 calls', 'One about price, one complaint.']].map(([a, b, c]) => h('li', '', el('span', '', a), el('strong', '', b), el('small', '', c))));
     return [h('section', 'ho-hello', h('div', '', el('h2', '', open.length ? `${count(open.length, 'thing')} need${open.length === 1 ? 's' : ''} you` : 'Nothing needs you'), el('p', '', mode === 'over' ? 'Marcus Vale just called about 3 Ferry Lane.' : 'Marcus Vale is on the phone with the assistant.')), key(button(mode === 'over' ? 'Read the call' : 'Listen in', () => go('calls'), 'btn'), 'listen-in')),
-      h('div', 'ho-today', h('section', 'tile-in', h('h3', '', 'Needs you'), list), h('section', 'tile-in', h('h3', '', 'While you were out'), night)), h('section', 'tile-in', h('h3', '', 'Viewings'), day)];
+      h('section', 'tile-in', h('h3', '', 'Needs you'), list), h('section', 'tile-in', h('h3', '', 'Viewings'), day)];
   }
 
   /* ---------- every home ---------- */
 
   function homes() {
+    if (shownHome) return one(home(shownHome));
     const fits = (x) => x.price <= filter.max * 1000 && x.beds >= filter.beds && (!filter.dogs || x.dogs) && (!filter.outside || x.out !== 'None');
     const range = key(el('input'), 'max'); Object.assign(range, { type: 'range', min: 540, max: 750, step: 5, value: filter.max, id: 'ho-max' });
     const label = el('label', '', `Up to ${money(filter.max * 1000)}`); label.htmlFor = 'ho-max';
@@ -174,13 +176,30 @@
     const fill = () => {
       const list = HOMES.filter(fits);
       title.textContent = list.length ? `${count(list.length, 'home')} for sale` : 'No home fits all of that';
-      grid.replaceChildren(...list.map((x) => h('li', '', front(x), h('div', '', h('p', '', el('strong', '', x.name), el('b', '', money(x.price))), el('small', '', [x.area, `${x.beds} bedrooms`, x.out === 'None' ? '' : x.out, x.dogs ? 'Dogs welcome' : 'No dogs'].filter(Boolean).join(', '))))));
+      grid.replaceChildren(...list.map((x) => h('li', '', openHome(x), h('div', '', h('p', '', el('strong', '', x.name), el('b', '', money(x.price))), el('small', '', [x.area, `${x.beds} bedrooms`, x.out === 'None' ? '' : x.out, x.dogs ? 'Dogs welcome' : 'No dogs'].filter(Boolean).join(', '))))));
       label.textContent = `Up to ${money(filter.max * 1000)}`;
     };
     range.addEventListener('input', () => { filter.max = Number(range.value); fill(); });
     const chip = (name, on, set) => { const b = key(button(name, () => { set(); update(`c-${name}`, `${HOMES.filter(fits).length} homes`); }, ''), `c-${name}`); b.setAttribute('aria-pressed', String(on)); return b; };
     fill();
     return [h('div', 'row-top', title), h('section', 'tile-in ho-filter', h('div', '', label, range), h('div', 'ho-chips', chip('3 bedrooms', filter.beds === 3, () => { filter.beds = filter.beds ? 0 : 3; }), chip('Dogs welcome', filter.dogs, () => { filter.dogs = !filter.dogs; }), chip('Somewhere outside', filter.outside, () => { filter.outside = !filter.outside; }))), grid];
+  }
+
+  function openHome(x) {
+    const b = key(button('', () => { shownHome = x.id; slotOpen = false; remember('home', x.id); update('back', `${x.name}, floor plan`); reveal('#ho-view'); }, 'ho-open'), `h-${x.id}`);
+    b.setAttribute('aria-label', `See the floor plan of ${x.name}`); b.append(front(x), h('span', '', 'Floor plan', icon('next')));
+    return b;
+  }
+  // One home from above. Marcus's sofa is already in it.
+  const TIMES = ['Wed 5:00', 'Thu 6:15', 'Sat 10:00', 'Sat 11:30'];
+  function one(x) {
+    const f = Floor.view(x.id, (focus, message) => update(focus, message));
+    const back = key(button('', () => { shownHome = null; remember('home', ''); update(`h-${x.id}`, 'All homes'); }, 'ho-back'), 'back'); back.append(icon('back')); back.setAttribute('aria-label', 'All homes');
+    const booked = visits.find((v) => v.home === x.id && v.mine);
+    const book = booked ? h('div', 'ho-booked', h('p', '', icon('check'), `Viewing on ${booked.at}`), key(button('Cancel it', () => { visits.splice(visits.indexOf(booked), 1); update('book', 'Viewing cancelled'); }, 'link'), 'unbook'))
+      : slotOpen ? h('div', 'ho-slots', el('p', '', 'Pick a time'), h('div', '', ...TIMES.map((t, i) => key(button(t, () => { visits.push({ at: t, home: x.id, who: 'Marcus Vale', mine: true }); slotOpen = false; update('unbook', `Viewing booked for ${t}. It’s on Today.`); }, 'btn quiet'), `slot-${i}`)))) : key(button('Book a viewing', () => { slotOpen = true; update('slot-0'); }), 'book');
+    return [h('div', 'ho-one-top', back, h('div', '', el('h2', '', x.name), el('p', 'calm', `${money(x.price)}, ${x.area}, ${x.beds} bedrooms`))),
+      h('div', 'ho-one', h('section', 'tile-in fl-stage', f.picture), h('section', 'tile-in fl-side', h('div', '', el('h3', '', 'Does it fit?'), f.result), f.tools, h('div', '', el('h3', '', 'Add furniture'), f.add), book))];
   }
 
   function go(id) { view = id; if (id !== 'calls') { clearTimeout(timer); timer = null; if (mode === 'live') paused = true; } update(); reveal('#ho-view'); }

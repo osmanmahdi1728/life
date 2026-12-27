@@ -25,7 +25,7 @@
   const shop = { name: 'Northside Coffee', reward: 'Free pour-over', look: LOOKS[0], ink: LOOKS[0].ink, symbol: 'Star', total: 10 };
   const week = [31, 24, 27, 35, 48, 62, 22];
   let given = 14;
-  let view = 'card';
+  let view = App.recall('view', ['home', 'card', 'counter', 'messages'], 'card');
   let person = people[0];
   let notice = null; // the message on the customer's phone
   let popped = false;

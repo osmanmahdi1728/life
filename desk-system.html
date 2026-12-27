@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <!-- Remove this line when the site is ready to be found. -->
+  <meta name="robots" content="noindex">
+  <title>How Dispatch Desk is built, by Osman Mahdi</title>
+  <meta name="description" content="How Dispatch Desk is wired: what it reads, what decides, what waits for a person, and what happens when a system goes down.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Osman Mahdi">
+  <meta property="og:title" content="How Dispatch Desk is built, by Osman Mahdi">
+  <meta property="og:description" content="How Dispatch Desk is wired: what it reads, what decides, what waits for a person, and what happens when a system goes down.">
+  <meta property="og:url" content="https://osmanmahdi-portfolio.vercel.app/desk-system.html">
+  <meta property="og:image" content="https://osmanmahdi-portfolio.vercel.app/share/desk-system.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f4b63f">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="css/system.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bar p-desk">
+    <header class="top wrap">
+      <a class="name" href="index.html">Osman Mahdi</a>
+      <nav aria-label="Main">
+        <a href="index.html#work" aria-current="true">Work</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#templates">Templates</a>
+        <a href="widgets.html">Widgets</a>
+        <a href="resume.html">Resume</a>
+      </nav>
+    </header>
+  </div>
+  <main id="main" tabindex="-1">
+    <div class="head p-desk"><div class="wrap head-in">
+      <h1>How it’s built</h1>
+      <p class="lead">Follow one stuck order through Dispatch Desk. Then switch a system off and see what it does. The system names are simplified for the print shop version.</p>
+    </div></div>
+    <section class="wrap demo" aria-label="Follow an order">
+      <div class="app sy" id="sy"></div>
+    </section>
+    <section class="story p-desk" aria-labelledby="access-title">
+      <div class="wrap">
+        <h2 class="big-h" id="access-title">What it may touch</h2>
+        <div class="table-wrap"><table class="access">
+          <thead><tr><th scope="col">System</th><th scope="col">Reads</th><th scope="col">Changes</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Tickets</th><td>Tickets assigned to the person signed in</td><td>Comments, status and due date, after a yes</td></tr>
+            <tr><th scope="row">Order list</th><td>The order behind each ticket</td><td>Nothing</td></tr>
+            <tr><th scope="row">Press log</th><td>The last error of each file</td><td>Nothing</td></tr>
+            <tr><th scope="row">People list</th><td>Who owns each system</td><td>Nothing</td></tr>
+            <tr><th scope="row">Model</th><td>One error message at a time</td><td>Nothing. It suggests an owner</td></tr>
+          </tbody>
+        </table></div>
+        <p class="after">It signs in as the person using it, so it can never see or change more than they can.</p>
+        <h2 class="big-h">When something goes wrong</h2>
+        <dl class="pairs">
+          <div><dt>A system doesn’t answer</dt><dd>It names the system and keeps the last good result. A failed read is never reported as a change.</dd></div>
+          <div><dt>A system asks it to slow down</dt><dd>It waits a little longer each time and tries again, up to four times.</dd></div>
+          <div><dt>The error looks temporary</dt><dd>It suggests one retry before anyone opens an investigation.</dd></div>
+          <div><dt>No rule knows the error</dt><dd>The order is marked “unsure” and comes to you. A model can suggest an owner, and that’s off until you turn it on.</dd></div>
+          <div><dt>A draft has a mistake</dt><dd>A second check compares names, counts and quotes with the source, and stops the draft if they don’t match.</dd></div>
+          <div><dt>One change fails halfway</dt><dd>It stops there and shows what was done and what wasn’t.</dd></div>
+        </dl>
+        <h2 class="big-h">How I test a change</h2>
+        <dl class="pairs">
+          <div><dt>Replay</dt><dd>Past cases that a person already reviewed run through the new rules. Any answer that changed is listed.</dd></div>
+          <div><dt>Practice mode</dt><dd>The whole app runs on invented data and can’t write anything.</dd></div>
+          <div><dt>Count the corrections</dt><dd>It keeps the share of wrong owners over two weeks, against a limit set in advance.</dd></div>
+        </dl>
+        <div class="links"><a class="btn" href="desk.html">Try Dispatch Desk</a></div>
+      </div>
+    </section>
+    <a class="next p-mail" href="messages.html"><span class="wrap"><span>See a model and its test results</span><strong>Message Desk</strong></span></a>
+  </main>
+  <footer class="foot"><div class="wrap">
+    <p>Osman Mahdi, Montréal</p>
+    <a href="mailto:osman.mahdi@outlook.com">osman.mahdi@outlook.com</a>
+    <a href="https://www.linkedin.com/in/osman-mahdi" rel="noopener">LinkedIn</a>
+    <a href="privacy.html">Privacy and terms</a>
+  </div></footer>
+  <div class="sr-only" id="live" role="status" aria-live="polite"></div>
+  <script src="js/kit.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/system.js" defer></script>
+  <script src="js/morph.js" defer></script>
+</body>
+</html>

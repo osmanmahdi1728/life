@@ -1,0 +1,29 @@
+/* The resume, on screen and on paper, and the two plain text pages. */
+.p-plain { --p: #ebebe8; --p-ink: #121211; }
+.cv .print-only { display: none; }
+.cv { padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(4rem, 8vw, 6rem); }
+.cv-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 2rem; align-items: end; }
+.cv-top h1 { font-size: clamp(2.6rem, 6vw, 5rem); font-stretch: 112%; line-height: 1; letter-spacing: -.045em; margin-left: -.03em; }
+.cv-top > p { grid-column: 1; font-size: clamp(1.15rem, 1.8vw, 1.45rem); } .cv-top ul { grid-column: 1; display: flex; flex-wrap: wrap; gap: 0 1.75rem; } .cv-top li { display: flex; align-items: center; min-height: 44px; } .cv-top .btn { grid-column: 2; grid-row: 1; }
+.cv a:not(.btn) { color: inherit; text-underline-offset: .25em; }
+.cv-intro { max-width: 52rem; margin-top: 1.75rem; font-size: clamp(1.3rem, 2.1vw, 1.75rem); font-weight: 500; line-height: 1.3; letter-spacing: -.02em; }
+.cv section { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 1.5rem 2rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
+.cv h2 { font-size: 1.45rem; letter-spacing: -.02em; }
+.cv article, .cv dl { grid-column: 2; }
+.cv article { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem 1.5rem; } .cv section > h2 + article { grid-row: 1; } .cv article + article { margin-top: 1.25rem; }
+.cv h3 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -.015em; } .cv h3 span { display: block; font-size: 1.0625rem; font-weight: 400; letter-spacing: 0; color: var(--fg-muted); } .when { color: var(--fg-muted); line-height: 1.55; }
+.cv article ul { grid-column: 1 / -1; display: grid; gap: .5rem; max-width: 52rem; } .cv article li { padding-left: 1.1rem; list-style: none; position: relative; } .cv article li::before { content: ""; position: absolute; left: 0; top: .62em; width: .35rem; height: .35rem; background: currentColor; }
+.cv dl { display: grid; gap: .75rem; } .cv dl div { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: .25rem 1.5rem; } .cv dt { font-weight: 600; }
+.text-page { min-height: 60vh; padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(4rem, 8vw, 6rem); }
+.text-page h1 { font-size: clamp(2.4rem, 5.4vw, 4.5rem); font-stretch: 112%; line-height: 1; letter-spacing: -.045em; }
+.text-page h2 { margin-top: 2.5rem; font-size: 1.45rem; letter-spacing: -.02em; } .text-page p { max-width: 44rem; margin-top: .9rem; font-size: 1.15rem; } .text-page a:not(.btn) { color: inherit; text-underline-offset: .25em; }
+@media (max-width: 760px) {
+  .cv section, .cv dl div { grid-template-columns: minmax(0, 1fr); } .cv article, .cv dl { grid-column: 1; } .cv section > h2 + article { grid-row: auto; }
+  .cv-top { grid-template-columns: minmax(0, 1fr); } .cv-top .btn { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .5rem; }
+}
+@page { size: letter; margin: 13mm 15mm; }
+@media print {
+  .bar, .foot, .skip, .no-print { display: none !important; } .cv .print-only { display: flex; }
+  body { background: #fff; font-size: 9.6pt; line-height: 1.38; } .wrap.cv { width: 100%; padding: 0; } .cv-top { gap: 1pt; } .cv-top h1 { font-size: 25pt; } .cv-top > p { font-size: 12.5pt; } .cv-top li { min-height: 0; } .cv-top ul { gap: 0 16pt; margin-top: 3pt; } .cv a { text-decoration: none; }
+  .cv-intro { margin-top: 9pt; font-size: 11.5pt; line-height: 1.35; letter-spacing: -.01em; } .cv section { display: block; position: relative; padding-left: 31mm; margin-top: 13pt; } .cv section > h2 { position: absolute; left: 0; top: 0; width: 25mm; } .cv h2 { font-size: 11.5pt; } .cv h3 { font-size: 11pt; } .cv h3 span { font-size: 9.6pt; } .cv article { gap: 2pt 8pt; break-inside: avoid; } .cv article + article { margin-top: 8pt; } .cv article ul { gap: 2pt; max-width: none; } .cv article li { padding-left: 9pt; } .cv article li::before { width: 2.5pt; height: 2.5pt; } .cv dl { gap: 2.5pt; } .cv dl div { grid-template-columns: 40mm minmax(0, 1fr); }
+}

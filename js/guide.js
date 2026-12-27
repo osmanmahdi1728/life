@@ -28,7 +28,7 @@
   const VIEW_NAMES = { today: 'Today', classes: 'Classes', members: 'Members', gym: 'The gym' };
   const VIEW_ICONS = { today: 'home', classes: 'date', members: 'crew', gym: 'gear' };
   const UNKNOWN = 'I don’t know that one, so I won’t guess. You can teach me.';
-  let view = 'today';
+  let view = App.recall('view', ['today', 'classes', 'members', 'gym'], 'today');
   let formOpen = false;
   let editHours = false;
   let steps = [];
@@ -220,6 +220,7 @@
     b.addEventListener('click', () => {
       const guiding = target;
       view = b.dataset.view;
+      App.remember('view', view);
       formOpen = false;
       draw();
       // If the visitor wanders off mid-tour, stop pointing at something that has gone.

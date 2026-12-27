@@ -294,5 +294,7 @@ Object.assign(WIDGETS, {
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.group === group)));
     grid.querySelectorAll('.w').forEach((w) => { w.hidden = group !== 'all' && w.dataset.in !== group; });
   };
-  buttons.forEach((b) => b.addEventListener('click', () => { pick(b.dataset.group); Kit.say(`${grid.querySelectorAll('.w:not([hidden])').length} widgets`); }));
+  const asked = new URLSearchParams(location.search).get('group');
+  if (buttons.some((b) => b.dataset.group === asked)) pick(asked);
+  buttons.forEach((b) => b.addEventListener('click', () => { pick(b.dataset.group); const url = new URL(location.href); url.searchParams.set('group', b.dataset.group); history.replaceState(null, '', url); Kit.say(`${grid.querySelectorAll('.w:not([hidden])').length} widgets`); }));
 })();

@@ -442,12 +442,13 @@ const Desk = (() => {
     if (view === 'crew') { Crew.sync(); return; }
     $('dk-view').replaceChildren(...MAKE[view]().filter(Boolean));
   }
-  function go(id) {
+  function go(id, first) {
     view = id;
+    if (!first) App.remember('view', id);
     $('dk-view').className = `dk-view v-${id}`;
     if (id === 'crew') $('dk-view').replaceChildren(Crew.node());
     paint();
-    document.querySelector(`#dk-nav [data-view="${id}"]`).focus({ preventScroll: true });
+    if (!first) document.querySelector(`#dk-nav [data-view="${id}"]`).focus({ preventScroll: true });
   }
 
   // The check walks through every order, one system after another.
@@ -514,6 +515,9 @@ const Desk = (() => {
     $('restart').addEventListener('click', () => { reset(); Crew.reset(); view = 'today'; $('dk-view').className = 'dk-view v-today'; paint(); say('Started over.'); });
     reset();
     paint();
+    // The crew's script loads after this one, so a link to its page waits for it.
+    const asked = App.recall('view', ['orders', 'owes', 'activity', 'crew'], null);
+    if (asked) document.addEventListener('DOMContentLoaded', () => go(asked, true));
   }
 
   return {

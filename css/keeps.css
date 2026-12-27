@@ -1,11 +1,11 @@
 /* Keeps: warm paper and forest green, like the real one. The phone on the right is the customer's. */
 .kp { --win: #f3eadc; --side: #fbf6ec; --card: #fffaf2; --raise: #fff; --ink: #1c1914; --soft: #635b50; --rule: #e6dac8; --hover: #f3eadc; --on: #ecdfcb; --edge-in: #8f8576; --a: #2f463c; --a-ink: #fffaf2; --go: #2f463c; --go-hover: #3f5b4f; --col: #dccdb6;
   grid-template-columns: 13.5rem minmax(0, 1fr) 23.5rem; min-height: 50rem; }
-.kp-customer { display: grid; justify-items: center; align-content: start; gap: .9rem; padding: 1.25rem 1.5rem 1.75rem; background: linear-gradient(160deg, #3a5a4c, #22372e); color: #f3eadc; }
+.kp-customer { display: grid; justify-items: center; align-content: start; gap: .9rem; padding: 1.25rem 1.5rem 1.75rem; background: #2b4439; color: #f3eadc; }
 .kp-customer > p { font-weight: 500; }
 
 /* Phone */
-.kp .phone-screen { background: linear-gradient(170deg, #fbf4e8, #e9d9c2); }
+.kp .phone-screen { background: #f6ecdc; }
 .kp .phone-bar { color: #1c1914; }
 .k-wallet { display: grid; gap: .9rem; padding: 2.6rem 1rem 0; }
 .k-wallet-title { padding-inline: .3rem; color: #1c1914; font-size: 1.7rem; font-weight: 700; letter-spacing: -.03em; }
@@ -52,10 +52,10 @@
 .k-choice button:hover { box-shadow: inset 0 0 0 1px var(--edge-in); }
 .k-choice [aria-pressed=true] { box-shadow: 0 0 0 2px var(--card), 0 0 0 4.5px var(--ink); }
 .k-choice .k-symbol { width: 1.6rem; }
-.pick-look { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.pick-look button { align-content: space-between; justify-items: start; min-height: 6.2rem; padding: .7rem .75rem; background: var(--bg); color: var(--ink); }
-.kp .pick-look [aria-pressed=true] { box-shadow: 0 0 0 2px var(--card), 0 0 0 4.5px #1c1914; }
-.pick-look i { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--accent); }
+
+
+
+
 .k-ink { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.25rem; min-height: 60px; }
 .k-ink label { display: flex; align-items: center; gap: .9rem; font-weight: 500; }
 .k-ink input { width: 4rem; height: 44px; padding: 4px; border: 1px solid var(--edge-in); border-radius: 10px; background: #fff; cursor: pointer; }
@@ -76,7 +76,7 @@
 .k-write textarea { margin-bottom: .9rem; padding: .85rem 1rem; font-size: 1.15rem; }
 .k-log li { padding-block: .7rem; } .k-log li + li { border-top: 1px solid var(--rule); } .k-log li:last-child { padding-bottom: 0; }
 
-@media (max-width: 1240px) { .kp { grid-template-columns: 13.6rem minmax(0, 1fr) 20.5rem; } .kp-customer { padding-inline: 1rem; } .pick-look { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pick-look button { min-height: 4.8rem; } .k-two, .k-stats { grid-template-columns: minmax(0, 1fr); } .k-stats { grid-template-columns: 1fr 1fr; } .k-stats section:first-child { grid-column: 1 / -1; } .k-audience { grid-template-columns: minmax(0, 1fr); } .k-audience button { grid-template-columns: 1fr auto; min-height: 0; } .k-audience small { grid-row: 2; } .k-heads { grid-row: 1 / span 2; align-self: center; padding-right: .5rem; } }
+@media (max-width: 1240px) { .kp { grid-template-columns: 13.6rem minmax(0, 1fr) 20.5rem; } .kp-customer { padding-inline: 1rem; } .k-two, .k-stats { grid-template-columns: minmax(0, 1fr); } .k-stats { grid-template-columns: 1fr 1fr; } .k-stats section:first-child { grid-column: 1 / -1; } .k-audience { grid-template-columns: minmax(0, 1fr); } .k-audience button { grid-template-columns: 1fr auto; min-height: 0; } .k-audience small { grid-row: 2; } .k-heads { grid-row: 1 / span 2; align-self: center; padding-right: .5rem; } }
 @media (max-width: 1000px) { .kp { grid-template-columns: minmax(0, 1fr) 20rem; } .kp .app-side { grid-column: 1 / -1; } }
 @media (max-width: 760px) { .kp { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; } .k-pad { order: -1; } .kp .phone-screen { height: 34rem; } }
 @media (max-width: 480px) { .k-pair { grid-template-columns: minmax(0, 1fr); } .k-people button { grid-template-columns: 2.1rem minmax(0, 1fr) 3.4rem 2.6rem; } .k-stamp { min-height: 8.5rem; } }

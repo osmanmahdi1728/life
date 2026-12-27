@@ -92,8 +92,18 @@ const App = (() => {
     return box;
   }
 
+  function remember(name, value) {
+    const url = new URL(location.href);
+    url.searchParams.set(name, value);
+    history.replaceState(null, '', url);
+  }
+  const recall = (name, allowed, fallback) => { const value = new URLSearchParams(location.search).get(name); return allowed.includes(value) ? value : fallback; };
+
   // The sidebar menu. `items` are { id, label, icon, badge, hot }.
+  // The open page is kept in the address, so a link or a refresh comes back to it.
   function nav(host, items, current, go) {
+    if (host.dataset.view && host.dataset.view !== current) remember('view', current);
+    host.dataset.view = current;
     host.replaceChildren(...items.map((item) => {
       const b = Kit.button('', () => { go(item.id); host.querySelector(`[data-go="${item.id}"]`)?.focus({ preventScroll: true }); }, '');
       b.dataset.go = item.id;
@@ -161,5 +171,5 @@ const App = (() => {
     return { at, face, line, box };
   }
 
-  return { $, h, svg, icon, ring, columns, nav, menu, list, count, reveal, still, key, updater, iso };
+  return { $, h, svg, icon, ring, columns, nav, menu, list, count, reveal, still, key, updater, iso, remember, recall };
 })();

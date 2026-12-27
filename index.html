@@ -6,14 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <!-- Remove this line when the site is ready to be found. -->
   <meta name="robots" content="noindex">
-  <title>Osman Mahdi, forward deployed engineer in Montréal</title>
-  <meta name="description" content="Osman Mahdi finds where AI belongs in a team’s work, then builds the tool and tests it. Try seven of them here, with four templates and twenty small widgets.">
+  <title>Osman Mahdi, AI solutions and forward deployed engineer in Montréal</title>
+  <meta name="description" content="I build AI tools with the people who use them. Try the tools, a model I trained with its test results, and the story of a health pilot.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Osman Mahdi">
+  <meta property="og:title" content="Osman Mahdi, AI solutions and forward deployed engineer in Montréal">
+  <meta property="og:description" content="I build AI tools with the people who use them. Try the tools, a model I trained with its test results, and the story of a health pilot.">
+  <meta property="og:url" content="https://osmanmahdi-portfolio.vercel.app/">
+  <meta property="og:image" content="https://osmanmahdi-portfolio.vercel.app/share/index.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ebebe8">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="home.css">
-  <link rel="stylesheet" href="widgets.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -21,20 +30,21 @@
   <header class="top wrap">
     <a class="name" href="#main">Osman Mahdi</a>
     <nav aria-label="Main">
-      <a href="#enterprise">Enterprise</a>
-      <a href="#personal">Personal</a>
-      <a href="#templates">Templates</a>
-      <a href="widgets.html">Widgets</a>
-      <a href="#about">About</a>
-    </nav>
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#templates">Templates</a>
+        <a href="widgets.html">Widgets</a>
+        <a href="resume.html">Resume</a>
+      </nav>
   </header>
 
   <main id="main" tabindex="-1">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div>
         <p class="hello" id="hello" hidden></p>
-        <h1 id="hero-title"><span class="row">I find where AI belongs</span> <span class="row">and get work <span class="unstuck">unstuck</span></span></h1>
-        <p class="lead">I’m Osman, a forward deployed engineer in Montréal. I learn how the work is really done, decide what needs software, AI or a person, then build it and prove it works.</p>
+        <h1 id="hero-title"><span class="row">I build AI tools with</span> <span class="row">the people who use them</span></h1>
+        <p class="lead">I’m an AI solutions and forward deployed engineer in Montréal, with a background in UX design. I sit with a team, find the slow part of the work, then build, test and roll out the tool.</p>
+        <div class="hero-acts"><a class="btn" href="mailto:osman.mahdi@outlook.com">Email Osman</a><a class="btn quiet" href="resume.html">Read my resume</a></div>
       </div>
       <nav class="index" aria-label="Projects">
         <div class="group">
@@ -57,6 +67,87 @@
       </nav>
     </section>
 
+    <section class="case p-waz" id="deployment" aria-labelledby="dep-title">
+      <div class="wrap">
+        <div class="case-text">
+          <h2 id="dep-title">Wazihealth, from an idea to a pilot</h2>
+          <p>I co-founded Wazihealth so patients can ask for insurance approval by WhatsApp or voice. I built it, then more than 50 people tried it in a lab in Djibouti.</p>
+          <a class="btn" href="wazihealth.html#deployment">See what broke and how I fixed it</a>
+        </div>
+        <a class="case-shot" href="wazihealth.html" aria-label="Try the Wazihealth demo"><img src="shots/waz.webp" width="1920" height="1200" alt="A patient’s phone beside the insurer’s screen, where a visit waits for a yes or a no."></a>
+      </div>
+    </section>
+
+    <section class="work-section enterprise" id="work" aria-labelledby="ent-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="ent-title">Enterprise work</h2>
+          <p>Four tools I designed and built at Stingray. The screens are real, with names and data changed.</p>
+        </div>
+        <div class="cards two-up">
+          <a class="card p-desk" href="desk.html">
+            <span class="card-text"><strong>Dispatch Desk</strong><span>Coordinators answer five stuck orders at once</span></span>
+            <span class="shot"><img src="shots/desk-1.webp" width="2880" height="1800" alt="" loading="lazy" decoding="async"></span>
+          </a>
+          <a class="card p-ready" href="ready.html">
+            <span class="card-text"><strong>Ready Check</strong><span>Project managers see what a project is missing</span></span>
+            <span class="shot"><img src="shots/ready-2.webp" width="2880" height="1800" alt="" loading="lazy" decoding="async"></span>
+          </a>
+          <a class="card p-board" href="board.html">
+            <span class="card-text"><strong>Morning Board</strong><span>Leaders read what changed since yesterday</span></span>
+            <span class="shot"><img src="shots/board-2.webp" width="2880" height="1800" alt="" loading="lazy" decoding="async"></span>
+          </a>
+          <a class="card p-guide" href="guide.html">
+            <span class="card-text"><strong>Dot</strong><span>New staff are shown where to click</span></span>
+            <span class="shot"><img src="shots/guide-2.webp" width="2880" height="1800" alt="" loading="lazy" decoding="async"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="try p-mail" id="try" aria-labelledby="try-title">
+      <div class="wrap">
+        <div>
+          <h2 id="try-title">Try a model I trained</h2>
+          <p>It reads messages for an invented delivery company, inside your browser. On 120 new messages it got 99 right.</p>
+          <a class="btn quiet" href="messages.html">See the mistakes and the full demo</a>
+        </div>
+        <form id="try-form" class="try-form" novalidate>
+          <label for="try-text">Message from a customer</label>
+          <textarea id="try-text" rows="3" maxlength="300">my couch showed up with a ripped cushion, what now</textarea>
+          <button class="btn" type="submit">Read this message</button>
+          <div id="try-out" class="try-out"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="about" id="experience" aria-labelledby="about-title">
+      <div class="wrap">
+        <h2 id="about-title">Where I’ve worked</h2>
+        <dl class="jobs">
+          <div>
+            <dt>Stingray<span>2022 to now</span></dt>
+            <dd>AI solutions specialist. I started in client onboarding, began building AI tools on the job, and moved into the AI role in 2026. I still take partner launches live.</dd>
+          </div>
+          <div>
+            <dt>Wazihealth<span>2025 to now</span></dt>
+            <dd>Co-founder. I built the product: symptom checks, booking and insurance approval, with a screen for the patient, the clinic and the insurer.</dd>
+          </div>
+          <div>
+            <dt>ANSIE, Djibouti<span>2020 to 2021</span></dt>
+            <dd>Junior project manager at the national e-government agency. I helped draft the Digital Code, which became law in 2025, and designed the experience of the national COVID-19 vaccination passport. I also ran UX audits of public services. One was a health appointment system serving more than 400,000 people.</dd>
+          </div>
+          <div>
+            <dt>Bio-24, Dakar<span>2019 to 2020</span></dt>
+            <dd>Junior process analyst in a medical lab. I brought in a new information system and trained more than 10 people on it in three weeks.</dd>
+          </div>
+          <div>
+            <dt>Studies</dt>
+            <dd>A master’s in UX design at HEC Montréal, in progress. A bachelor’s in business technology from Concordia, 2020.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
     <section class="skills-section" id="skills" aria-labelledby="skills-title">
       <div class="wrap">
         <div class="how-head">
@@ -136,40 +227,13 @@
       </div>
     </section>
 
-    <section class="work-section enterprise" id="enterprise" aria-labelledby="ent-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="ent-title">Enterprise work</h2>
-          <p>Four tools I designed and built at Stingray, each around one question. The screens are real, with names and data changed.</p>
-        </div>
-        <div class="cards two-up">
-          <a class="card p-desk" href="desk.html">
-            <span class="card-text"><strong>Dispatch Desk</strong><span>For coordinators: what needs my answer?</span></span>
-            <span class="shot"><img src="shots/desk-1.webp" width="2880" height="1800" alt="" loading="lazy" decoding="async"></span>
-          </a>
-          <a class="card p-ready" href="ready.html">
-            <span class="card-text"><strong>Ready Check</strong><span>For project managers: what’s still missing?</span></span>
-            <span class="shot"><img src="shots/ready-2.webp" width="2880" height="1800" alt="" loading="lazy" decoding="async"></span>
-          </a>
-          <a class="card p-board" href="board.html">
-            <span class="card-text"><strong>Morning Board</strong><span>For leaders: what changed?</span></span>
-            <span class="shot"><img src="shots/board-2.webp" width="2880" height="1800" alt="" loading="lazy" decoding="async"></span>
-          </a>
-          <a class="card p-guide" href="guide.html">
-            <span class="card-text"><strong>Dot</strong><span>For new staff: where do I click?</span></span>
-            <span class="shot"><img src="shots/guide-2.webp" width="2880" height="1800" alt="" loading="lazy" decoding="async"></span>
-          </a>
-        </div>
-      </div>
-    </section>
-
     <section class="work-section personal" id="personal" aria-labelledby="per-title">
       <div class="wrap">
         <div class="section-head">
           <h2 id="per-title">Personal projects</h2>
-          <p>Products I took from an idea to a working app, on my own or with a co-founder.</p>
+          <p>Two products I built on my own.</p>
         </div>
-        <div class="cards">
+        <div class="cards two-up">
           <a class="card tall p-keeps" href="keeps.html">
             <span class="card-text"><strong>Keeps</strong><span>A café stamp card for the wallet in your phone</span></span>
             <span class="peek"><img src="shots/keeps-phone.webp" width="1020" height="1500" alt="" loading="lazy" decoding="async"></span>
@@ -177,10 +241,6 @@
           <a class="card tall p-meta" href="metacheck.html">
             <span class="card-text"><strong>MetaCheck</strong><span>Finds the gaps that cost musicians their royalties</span></span>
             <span class="peek"><img src="shots/meta-phone.webp" width="1170" height="1500" alt="" loading="lazy" decoding="async"></span>
-          </a>
-          <a class="card tall p-waz" href="wazihealth.html">
-            <span class="card-text"><strong>Wazihealth</strong><span>Takes a patient from symptoms to an insurer’s answer</span></span>
-            <span class="peek"><img src="shots/waz-phone.webp" width="1020" height="1500" alt="" loading="lazy" decoding="async"></span>
           </a>
         </div>
       </div>
@@ -190,98 +250,46 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="tem-title">Templates</h2>
-          <p>Starting points for four kinds of business. The companies are invented, and each one works from the first click.</p>
+          <p>Working starting points for four kinds of business. The companies are invented.</p>
         </div>
         <div class="cards two-up">
           <a class="card p-freight" href="logistics.html">
-            <span class="card-text"><strong>Logistics</strong><span>A truck is late. Who does it hurt?</span></span>
+            <span class="card-text"><strong>Logistics</strong><span>Reroute a truck, then drive it turn by turn</span></span>
             <span class="shot"><img src="shots/logistics.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></span>
           </a>
           <a class="card p-clinic" href="healthcare.html">
-            <span class="card-text"><strong>Healthcare</strong><span>A full waiting room. Who’s next?</span></span>
+            <span class="card-text"><strong>Healthcare</strong><span>Call the next patient, and see it from their phone</span></span>
             <span class="shot"><img src="shots/healthcare.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></span>
           </a>
           <a class="card p-homes" href="real-estate.html">
-            <span class="card-text"><strong>Real estate</strong><span>The phone rings while you’re out. Who answers?</span></span>
+            <span class="card-text"><strong>Real estate</strong><span>Take over a call, then check that the sofa fits</span></span>
             <span class="shot"><img src="shots/real-estate.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></span>
           </a>
           <a class="card p-commons" href="internal-platform.html">
-            <span class="card-text"><strong>Internal platform</strong><span>An agent did the work. Can you trust it?</span></span>
+            <span class="card-text"><strong>Internal platform</strong><span>Decide what each AI agent may touch</span></span>
             <span class="shot"><img src="shots/internal-platform.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></span>
           </a>
         </div>
+        <a class="btn" href="widgets.html">Try twenty small widgets</a>
       </div>
     </section>
 
-    <section class="widgets-section" id="widgets" aria-labelledby="wid-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="wid-title">Widgets</h2>
-          <p>Smaller pieces I can put in an app. These three work, and there are seventeen more.</p>
-        </div>
-        <div class="w-grid">
-          <article class="w fill w-whatif" data-widget="whatif">
-            <h3>What if?</h3>
-            <p>See the cost of a price before you change it.</p>
-            <div class="w-body"></div>
-          </article>
-          <article class="w w-pink w-rule" data-widget="rule">
-            <h3>Teach it a rule</h3>
-            <p>Try it on last week before you save it.</p>
-            <div class="w-body"></div>
-          </article>
-          <article class="w  w-stuck" data-widget="stuck">
-            <h3>Where work waits</h3>
-            <p>Forty requests, and the step holding them up.</p>
-            <div class="w-body"></div>
-          </article>
-        </div>
-        <a class="btn" href="widgets.html">Try all twenty</a>
-      </div>
-    </section>
-
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div class="wrap">
-        <h2 id="about-title">Where I’ve worked</h2>
-        <dl class="jobs">
-          <div>
-            <dt>Stingray<span>2022 to now</span></dt>
-            <dd>AI solutions specialist. I started in client onboarding, began building AI tools on the job, and moved into the AI role in 2026. I still take partner launches live.</dd>
-          </div>
-          <div>
-            <dt>Wazihealth<span>2025 to now</span></dt>
-            <dd>Co-founder. I built the product: symptom checks, booking and insurance approval, with a screen for each person involved. More than 50 people tried it in a pilot in Djibouti.</dd>
-          </div>
-          <div>
-            <dt>ANSIE, Djibouti<span>2020 to 2021</span></dt>
-            <dd>Junior project manager at the national e-government agency. I helped draft the Digital Code, which became law in 2025, and designed the experience of the national COVID-19 vaccination passport. I also ran UX audits of public services. One was a health appointment system serving more than 400,000 people.</dd>
-          </div>
-          <div>
-            <dt>Bio-24, Dakar<span>2019 to 2020</span></dt>
-            <dd>Junior process analyst in a medical lab. I helped bring in a new information system and trained the staff on it.</dd>
-          </div>
-          <div>
-            <dt>Studies</dt>
-            <dd>A master’s in UX design at HEC Montréal, in progress. A bachelor’s in business technology from Concordia, 2020.</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
   </main>
 
   <footer class="close" id="contact">
     <div class="wrap">
-      <h2>Tell me what’s stuck.</h2>
-      <a class="btn light" href="https://www.linkedin.com/in/osman-mahdi" rel="noopener">Message me on LinkedIn</a>
-      <p>Osman Mahdi, Montréal. I work in English and French, and get by in Spanish.</p>
+      <h2>Email me</h2>
+      <a class="mail" href="mailto:osman.mahdi@outlook.com">osman.mahdi@outlook.com</a>
+      <p>I work in English and French, and get by in Spanish. You can also find me on <a href="https://www.linkedin.com/in/osman-mahdi" rel="noopener">LinkedIn</a>.</p>
+      <p><a href="privacy.html">Privacy and terms</a></p>
     </div>
   </footer>
 
   <div class="sr-only" id="live" role="status" aria-live="polite"></div>
   <script src="js/kit.js" defer></script>
-  <script src="js/widgets.js" defer></script>
   <script src="js/dial.js" defer></script>
   <script src="js/hello.js" defer></script>
+  <script src="js/try.js" defer></script>
   <script src="js/home.js" defer></script>
   <script src="js/morph.js" defer></script>
 </body>

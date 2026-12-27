@@ -50,7 +50,7 @@ button.mb-task { cursor: pointer; } li:not(.open) > button.mb-task:hover { backg
 .mb-none { margin-top: .75rem; color: var(--soft); }
 
 /* The blue panel */
-.mb-sky { min-width: 0; padding: 1rem 1.2rem 1.2rem; border-radius: 16px; background: linear-gradient(178deg, #f1f5fd 0%, #d5e1f8 55%, #b7caf3 100%); box-shadow: var(--rim); color: #14213f; }
+.mb-sky { min-width: 0; padding: 1rem 1.2rem 1.2rem; border-radius: 16px; background: #d5e1f8; box-shadow: var(--rim); color: #14213f; }
 .mb-ask { position: relative; }
 .mb-ask input { width: 100%; min-height: 48px; padding: .5rem 3.4rem .5rem 1.1rem; border: 0; border-radius: 99px; background: rgb(255 255 255 / .86) !important; color: #14213f; box-shadow: 0 0 0 1px rgb(20 40 90 / .28); }
 .mb-ask input::placeholder { color: #4b5b80 !important; }

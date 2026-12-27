@@ -5,7 +5,7 @@
   --bad: #ffa48c; --bad-bg: rgb(255 122 90 / .17); --warn: #f7cf7a; --warn-bg: rgb(247 190 80 / .16); --good: #7fdcae; --good-bg: rgb(80 210 150 / .15);
   --a: #7fdcae; --a-ink: #111815; --deal: #f0b84e; --content: #74abf6; --visit: #4fd0bb; --opening: #f08fb4;
   grid-template-columns: 15.5rem minmax(0, 1fr); min-height: 48rem;
-  background: radial-gradient(60rem 34rem at 88% -8%, #2c5138 0%, rgb(44 81 56 / 0) 70%), radial-gradient(44rem 40rem at -6% 104%, #1c3a3b 0%, rgb(28 58 59 / 0) 70%), var(--win);
+  background: var(--win);
 }
 .t-high { --ring: #7fdcae; } .t-mid { --ring: #f0b84e; } .t-low { --ring: #ff8a6b; }
 .g-deal { --g: var(--deal); } .g-content { --g: var(--content); } .g-visit { --g: var(--visit); } .g-opening { --g: var(--opening); }
