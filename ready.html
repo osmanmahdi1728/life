@@ -7,7 +7,7 @@
   <!-- Remove this line when the site is ready to be found. -->
   <meta name="robots" content="noindex">
   <title>Ready Check: readiness check for new projects · Osman Mahdi</title>
-  <meta name="description" content="Projects slip when work starts before the basics are agreed. Ready Check shows what is missing and who has the answer. Get this one ready to start.">
+  <meta name="description" content="Projects slip when work starts before the basics are agreed. Ready Check shows what is missing and who has the answer. Write to Marc and get this one ready.">
   <meta name="theme-color" content="#0f5a42">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,12 +29,12 @@
   <main id="main" tabindex="-1">
     <div class="head p-ready"><div class="wrap head-in">
       <h1>Ready Check</h1>
-      <p class="lead">Projects slip when work starts before the basics are agreed. Ready Check shows what is missing and who has the answer. Get this one ready to start.</p>
+      <p class="lead">Projects slip when work starts before the basics are agreed. Ready Check shows what is missing and who has the answer. Write to Marc and get this one ready.</p>
     </div></div>
     <section class="wrap demo" aria-label="Working demo">
       <div class="split ready">
         <div class="panel pad">
-          <h2>Audio guide for a city museum</h2>
+          <div class="title-row"><h2>Audio guide for a city museum</h2><button class="btn quiet" id="rules" type="button" aria-pressed="false">Change the rules</button></div>
           <div id="questions"></div>
         </div>
         <div class="panel pad gate">
@@ -47,11 +47,29 @@
             <button class="btn quiet wide" type="submit">Start anyway and record why</button>
           </form>
           <p class="result" id="result" hidden></p>
+          <div class="reply" id="reply" hidden></div>
           <h3>Who has the answers</h3>
           <ul class="owes" id="owes"></ul>
         </div>
       </div>
       <p class="fine">Rebuilt for this site with an invented project.</p>
+    </section>
+    <section class="story p-ready" aria-labelledby="story-title">
+      <div class="wrap">
+        <h2 id="story-title">The problem</h2>
+        <p class="problem">Projects started with answers missing, and the gaps came back later as delays. Nobody could see who was holding which answer.</p>
+        <h2>How it works</h2>
+        <ol class="flow">
+          <li><h3>Ask</h3><p>Only the questions this kind of project needs.</p></li>
+          <li><h3>Score</h3><p>The answers needed to start count the most.</p></li>
+          <li><h3>Chase</h3><p>Gaps are grouped by the person who can close them.</p></li>
+          <li><h3>Open</h3><p>Work starts when the needed answers are in, or with a reason on record.</p></li>
+        </ol>
+        <div class="limits">
+          <div><h2>Where AI fits</h2><p>The score is plain arithmetic, so anyone can check it. A model only helps answer questions about a project, using the team’s own notes.</p></div>
+          <div><h2>What it can’t do</h2><p>It can tell that an answer is there, but not that it’s right. A person still has to read it.</p></div>
+        </div>
+      </div>
     </section>
     <section class="wrap notes" aria-labelledby="notes-title">
       <h2 id="notes-title">Three decisions behind it</h2>

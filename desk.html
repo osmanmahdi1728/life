@@ -7,7 +7,7 @@
   <!-- Remove this line when the site is ready to be found. -->
   <meta name="robots" content="noindex">
   <title>Dispatch Desk: order tracker for a print shop · Osman Mahdi</title>
-  <meta name="description" content="People open stuck orders one by one and solve the same problem again and again. Dispatch Desk groups the ones that need the same answer, then waits for your yes. Press the button to start.">
+  <meta name="description" content="People open stuck orders one by one and solve the same problem again and again. Dispatch Desk groups the ones that need the same answer, then waits for your yes. Check the orders, then add one of your own.">
   <meta name="theme-color" content="#f4b63f">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,7 +29,7 @@
   <main id="main" tabindex="-1">
     <div class="head p-desk"><div class="wrap head-in">
       <h1>Dispatch Desk</h1>
-      <p class="lead">People open stuck orders one by one and solve the same problem again and again. Dispatch Desk groups the ones that need the same answer, then waits for your yes. Press the button to start.</p>
+      <p class="lead">People open stuck orders one by one and solve the same problem again and again. Dispatch Desk groups the ones that need the same answer, then waits for your yes. Check the orders, then add one of your own.</p>
     </div></div>
     <section class="wrap demo" aria-label="Working demo">
       <div class="desk panel">
@@ -41,7 +41,32 @@
         <div class="floor" id="floor" role="img"></div>
       </div>
       <ul class="decisions" id="decisions"></ul>
+      <form class="panel pad own" id="own" hidden>
+        <div>
+          <h2>Add a stuck order of your own</h2>
+          <label class="field"><span id="own-label"></span><input id="own-text" maxlength="80" autocomplete="off"></label>
+          <button class="btn" id="own-go" type="submit">Check this order</button>
+        </div>
+        <div><div id="own-answer"></div><div id="own-rules" hidden></div></div>
+      </form>
       <p class="fine">Rebuilt for this site with an invented print shop.</p>
+    </section>
+    <section class="story p-desk" aria-labelledby="story-title">
+      <div class="wrap">
+        <h2 id="story-title">The problem</h2>
+        <p class="problem">A coordinator opened each stuck ticket, followed its error through several systems, then worked out who could fix it. Many tickets needed the same answer, but you can’t see that one ticket at a time.</p>
+        <h2>How it works</h2>
+        <ol class="flow">
+          <li><h3>Read</h3><p>Every open ticket, its files and its due date.</p></li>
+          <li><h3>Trace</h3><p>Follow each error back to the system it came from.</p></li>
+          <li><h3>Group</h3><p>Put the tickets that need the same answer together.</p></li>
+          <li><h3>Wait</h3><p>Messages and fixes are ready, and nothing changes until a person says yes.</p></li>
+        </ol>
+        <div class="limits">
+          <div><h2>Where AI fits</h2><p>Rules decide who owns an error, so the same error always goes to the same place. A model is only asked when no rule fits.</p></div>
+          <div><h2>What it can’t do</h2><p>It can send a problem to the wrong team. Each correction is recorded, and one that keeps coming back can be saved as a rule.</p></div>
+        </div>
+      </div>
     </section>
     <section class="wrap notes" aria-labelledby="notes-title">
       <h2 id="notes-title">Three decisions behind it</h2>

@@ -7,7 +7,7 @@
   <!-- Remove this line when the site is ready to be found. -->
   <meta name="robots" content="noindex">
   <title>Dot: on-screen guide for new staff · Osman Mahdi</title>
-  <meta name="description" content="Help pages make people read, switch back and hunt for the button. Dot flies to the right control, circles it and waits for your click. Ask it something.">
+  <meta name="description" content="Help pages make people read, switch back and hunt for the button. Dot flies to the right control, circles it and waits for your click. Ask it something, then teach it an answer.">
   <meta name="theme-color" content="#f0623c">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,15 +29,17 @@
   <main id="main" tabindex="-1">
     <div class="head p-guide"><div class="wrap head-in">
       <h1>Dot</h1>
-      <p class="lead">Help pages make people read, switch back and hunt for the button. Dot flies to the right control, circles it and waits for your click. Ask it something.</p>
+      <p class="lead">Help pages make people read, switch back and hunt for the button. Dot flies to the right control, circles it and waits for your click. Ask it something, then teach it an answer.</p>
     </div></div>
     <section class="wrap demo" aria-label="Working demo">
       <div class="asks" id="asks" role="group" aria-label="Ask Dot"></div>
+      <form class="ask-line" id="ask-form"><input id="ask-text" maxlength="90" autocomplete="off" aria-label="Your question for Dot" placeholder="Or type your own question"><button class="btn" type="submit">Ask Dot</button></form>
       <div class="stage panel" id="stage">
         <div class="side" role="group" aria-label="Climbing gym app">
           <strong>Boulder Room</strong>
           <button type="button" data-view="today" aria-current="page">Today</button>
           <button type="button" data-view="classes">Classes</button>
+          <button type="button" data-view="members">Members</button>
         </div>
         <div class="view" id="view"></div>
         <div class="ring" id="ring" hidden></div>
@@ -46,7 +48,30 @@
         </div>
         <p class="bubble" id="bubble"></p>
       </div>
+      <form class="panel pad teach" id="teach" hidden>
+        <h2 id="teach-title"></h2>
+        <label class="field">What should Dot say?<input id="teach-say" maxlength="110" autocomplete="off" placeholder="The hours are here. Click to change them."></label>
+        <p id="teach-note" role="status"></p>
+        <div class="asks"><button class="btn" id="teach-go" type="submit">Pick what to point at</button><button class="btn quiet" id="teach-cancel" type="button">Cancel</button></div>
+      </form>
       <p class="fine">Rebuilt for this site with an invented climbing gym.</p>
+    </section>
+    <section class="story p-guide" aria-labelledby="story-title">
+      <div class="wrap">
+        <h2 id="story-title">The problem</h2>
+        <p class="problem">New tools come with help pages. People read a step, switch back, lose their place, and end up asking a colleague.</p>
+        <h2>How it works</h2>
+        <ol class="flow">
+          <li><h3>Listen</h3><p>You ask by typing or out loud.</p></li>
+          <li><h3>Look</h3><p>It reads the buttons on the screen and hides passwords.</p></li>
+          <li><h3>Point</h3><p>It flies to the right one and says why.</p></li>
+          <li><h3>Wait</h3><p>You click. Then it shows the next step.</p></li>
+        </ol>
+        <div class="limits">
+          <div><h2>Where AI fits</h2><p>What people taught it comes first, then a written guide for the app. A model answers only when neither one does.</p></div>
+          <div><h2>What it can’t do</h2><p>It only knows what it can read on the screen. If an app doesn’t name its buttons, the pointing is less exact.</p></div>
+        </div>
+      </div>
     </section>
     <section class="wrap notes" aria-labelledby="notes-title">
       <h2 id="notes-title">Three decisions behind it</h2>

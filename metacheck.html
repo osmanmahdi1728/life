@@ -7,7 +7,7 @@
   <!-- Remove this line when the site is ready to be found. -->
   <meta name="robots" content="noindex">
   <title>MetaCheck: release checker for musicians · Osman Mahdi</title>
-  <meta name="description" content="When a song comes out with a missing songwriter, some of its royalties can’t be collected. MetaCheck finds the gap first and shows what it could cost. Fix this track.">
+  <meta name="description" content="When a song comes out with a missing songwriter, some of its royalties can’t be collected. MetaCheck finds the gap first and shows what it could cost. Fix this album.">
   <meta name="theme-color" content="#17181c">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,12 +29,16 @@
   <main id="main" tabindex="-1">
     <div class="head p-meta"><div class="wrap head-in">
       <h1>MetaCheck</h1>
-      <p class="lead">When a song comes out with a missing songwriter, some of its royalties can’t be collected. MetaCheck finds the gap first and shows what it could cost. Fix this track.</p>
+      <p class="lead">When a song comes out with a missing songwriter, some of its royalties can’t be collected. MetaCheck finds the gap first and shows what it could cost. Fix this album.</p>
     </div></div>
     <section class="wrap demo" aria-label="Working demo">
+      <div class="panel pad album">
+        <div class="title-row"><h2 id="album-line"></h2><div class="asks"><button class="btn" id="fill" type="button"></button><button class="btn quiet" id="download" type="button">Download the album</button></div></div>
+        <ul class="songs" id="songs" aria-label="Songs on the album"></ul>
+      </div>
       <div class="split meta">
         <form class="panel pad" id="track" novalidate>
-          <h2>The track</h2>
+          <h2>The song you picked</h2>
           <label class="field">Title<input name="title" value="Harbour Lights" autocomplete="off"></label>
           <label class="field">Main artist<input name="artist" value="Nadia Okoro feat. Teo" autocomplete="off"></label>
           <label class="field">Recording code (ISRC)<input name="isrc" value="QZ-ES1-26-0001" autocomplete="off"></label>
@@ -46,10 +50,28 @@
           <div class="verdict"><span class="pill" id="verdict"></span></div>
           <p class="money" id="money"></p>
           <p class="money-note" id="money-note"></p>
+          <dl class="platforms" id="platforms"></dl>
           <ul class="issues" id="issues"></ul>
         </div>
       </div>
-      <p class="fine">Uses the same rules and estimated rates as the real app, on an invented track. The amount is an estimate.</p>
+      <p class="fine">Uses the same rules and estimated rates as the real app, on an invented album. The amount is an estimate.</p>
+    </section>
+    <section class="story p-meta" aria-labelledby="story-title">
+      <div class="wrap">
+        <h2 id="story-title">The problem</h2>
+        <p class="problem">An artist can release a song everywhere and still miss part of the money, because one empty field stops it from being matched to them.</p>
+        <h2>How it works</h2>
+        <ol class="flow">
+          <li><h3>Enter</h3><p>Upload a list, type a song in, or find it on Spotify.</p></li>
+          <li><h3>Check</h3><p>Compare every field with what music services require.</p></li>
+          <li><h3>Look up</h3><p>Search a public music database for the missing songwriter.</p></li>
+          <li><h3>Price</h3><p>Show what each gap could cost.</p></li>
+        </ol>
+        <div class="limits">
+          <div><h2>Where AI fits</h2><p>There is none. The rules are fixed, so the same song always gets the same result.</p></div>
+          <div><h2>What it can’t do</h2><p>The amount is an estimate from typical rates. It also can’t prove that a song isn’t registered, so it never says that.</p></div>
+        </div>
+      </div>
     </section>
     <section class="wrap notes" aria-labelledby="notes-title">
       <h2 id="notes-title">Three decisions behind it</h2>

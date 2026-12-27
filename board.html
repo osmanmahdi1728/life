@@ -7,7 +7,7 @@
   <!-- Remove this line when the site is ready to be found. -->
   <meta name="robots" content="noindex">
   <title>Morning Board: dashboard for a bakery chain · Osman Mahdi</title>
-  <meta name="description" content="Most dashboards show everything and leave you to work out what matters. This one opens with a sentence, then what needs you. Ask it a question or rearrange it.">
+  <meta name="description" content="Most dashboards show everything and leave you to work out what matters. This one opens with a sentence, then what needs you. Change the day and watch it rewrite itself.">
   <meta name="theme-color" content="#9ccaf5">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,18 +29,36 @@
   <main id="main" tabindex="-1">
     <div class="head p-board"><div class="wrap head-in">
       <h1>Morning Board</h1>
-      <p class="lead">Most dashboards show everything and leave you to work out what matters. This one opens with a sentence, then what needs you. Ask it a question or rearrange it.</p>
+      <p class="lead">Most dashboards show everything and leave you to work out what matters. This one opens with a sentence, then what needs you. Change the day and watch it rewrite itself.</p>
     </div></div>
     <section class="wrap demo" aria-label="Working demo">
       <div class="board-bar">
         <div class="segments two" id="layouts" role="group" aria-label="Layout"><button type="button" data-layout="morning" aria-pressed="true">Morning</button><button type="button" data-layout="ledger" aria-pressed="false">Ledger</button></div>
+        <fieldset class="segments days" id="days"><legend class="sr-only">Day</legend></fieldset>
         <div class="board-actions" id="board-actions"></div>
       </div>
       <p class="headline" id="headline"></p>
-      <div class="ask panel"><p>Ask about today</p><div class="asks" id="board-asks"></div><p class="answer" id="answer" hidden></p></div>
+      <div class="ask panel"><p>Ask about the day</p><div class="asks" id="board-asks"></div><form class="ask-line" id="board-ask"><input id="board-text" maxlength="80" autocomplete="off" aria-label="Your question about the day" placeholder="Or type your own"><button class="btn" type="submit">Ask</button></form><p class="answer" id="answer" hidden></p></div>
       <div class="board" id="board"></div>
       <div class="hidden-list" id="hidden-list" hidden></div>
       <p class="fine">Rebuilt for this site with an invented bakery chain.</p>
+    </section>
+    <section class="story p-board" aria-labelledby="story-title">
+      <div class="wrap">
+        <h2 id="story-title">The problem</h2>
+        <p class="problem">The numbers lived in several reports. Before anyone could act, someone had to open them all and work out what had changed.</p>
+        <h2>How it works</h2>
+        <ol class="flow">
+          <li><h3>Gather</h3><p>Bring the reports into one place.</p></li>
+          <li><h3>Compare</h3><p>Check each number against last time and its goal.</p></li>
+          <li><h3>Say it</h3><p>Put the answer in one sentence at the top.</p></li>
+          <li><h3>Arrange</h3><p>Each person keeps the cards they use.</p></li>
+        </ol>
+        <div class="limits">
+          <div><h2>Where AI fits</h2><p>There is none in the answers. Each question is matched to a fixed calculation, so the same question always gets the same number.</p></div>
+          <div><h2>What it can’t do</h2><p>It only answers what its data covers, and it’s only as fresh as the last update.</p></div>
+        </div>
+      </div>
     </section>
     <section class="wrap notes" aria-labelledby="notes-title">
       <h2 id="notes-title">Three decisions behind it</h2>
