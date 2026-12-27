@@ -1,6 +1,6 @@
 # Osman Mahdi: portfolio
 
-A portfolio with working demos of seven projects, split into enterprise and personal work. Plain HTML, CSS and JavaScript, with no build step, no dependencies and no tracking.
+A portfolio with working demos of seven projects, split into enterprise and personal work, plus four industry templates and twenty widgets. Plain HTML, CSS and JavaScript, with no build step, no dependencies and no tracking.
 
 ## Run it
 
@@ -14,16 +14,18 @@ Then open http://127.0.0.1:8900.
 
 | File | What it holds |
 | --- | --- |
-| `index.html` | Home: the project blocks, how I work, enterprise, personal, widgets, about |
+| `index.html` | Home: the project blocks, how I work, enterprise, personal, templates, widgets, about |
 | `desk.html`, `guide.html`, `ready.html`, `board.html` | Enterprise cases: a demo rebuilt for this site, then screens of the real app |
 | `keeps.html`, `metacheck.html`, `wazihealth.html` | Personal cases |
-| `widgets.html`, `widgets.css`, `js/widgets.js` | Twelve small tools. Any block with `data-widget` gets one, so the homepage shows three |
+| `logistics.html`, `healthcare.html`, `real-estate.html`, `internal-platform.html` | Industry templates with invented companies. Scripts are `js/freight.js`, `js/clinic.js`, `js/homes.js` and `js/commons.js`, each with a style file of the same name in `css/` |
+| `widgets.html`, `widgets.css`, `js/widgets.js` | Small tools. Any block with `data-widget` gets one, so the homepage shows three |
+| `js/widgets-more.js` | Eight more tools and the filter, loaded only on `widgets.html` |
 | `desk.css`, `js/desk.js`, `js/crew.js` | Dispatch Desk, and its crew of helpers |
 | `shots/`, `js/real.js` | Screens of the real enterprise apps, captured on invented data with names changed, and phone views of the personal demos for the homepage |
 | `styles.css` | Colors, type, header, buttons and the project page layout |
 | `home.css` | The homepage only |
-| `app.css`, `js/app.js` | The app frame the other six demos share: sidebar, icons, cards, menu, charts and the phone |
-| `css/`, `js/ready.js` and so on | One look and one script for each of those six |
+| `app.css`, `js/app.js` | The app frame the other demos and the templates share: sidebar, icons, cards, menu, charts, the phone and the 3D boxes (`App.iso`) |
+| `css/`, `js/ready.js` and so on | One look and one script for each of those |
 | `art/` | The forest in Ready Check and the scannable code in Keeps, both drawn |
 | `js/home.js`, `js/dial.js` | The five "How I work" steps |
 | `js/morph.js` | The block you click grows into the next page's header |

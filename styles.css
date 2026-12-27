@@ -40,6 +40,10 @@
 .p-keeps { --p: #f3bccb; --p-ink: #121211; }
 .p-meta { --p: #17181c; --p-ink: #ffffff; }
 .p-waz { --p: #a5dcc2; --p-ink: #121211; }
+.p-freight { --p: #d3ec58; --p-ink: #121211; }
+.p-clinic { --p: #174f57; --p-ink: #ffffff; }
+.p-homes { --p: #6b1f33; --p-ink: #ffffff; }
+.p-commons { --p: #1f3f8f; --p-ink: #ffffff; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -205,14 +209,15 @@ input[type=range] { display: block; width: 100%; margin: 0; height: 44px; accent
   .real-view a { width: 46rem; }
   .top { flex-wrap: wrap; gap: 0 1rem; }
   .top a { font-size: .97rem; }
-  .top nav { gap: .9rem; }
+  .top nav a { font-size: .9rem; }
+  .top nav { gap: .6rem; }
   .flow { grid-template-columns: minmax(0, 1fr); }
   .flow li { min-height: 0; }
   .flow h3 { margin-top: 1.5rem; }
   .flow p { min-height: 0; }
 }
-@media (max-width: 350px) {
-  .top nav { gap: .6rem; }
+@media (max-width: 370px) {
+  .top nav { flex-wrap: wrap; gap: 0 .9rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

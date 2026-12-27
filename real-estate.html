@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <!-- Remove this line when the site is ready to be found. -->
+  <meta name="robots" content="noindex">
+  <title>Real estate template · Osman Mahdi</title>
+  <meta name="description" content="A template for estate agents: AI answers the call, fills in the buyer’s wishes, and hands over when the price comes up.">
+  <meta name="theme-color" content="#6b1f33">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="css/homes.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bar p-homes">
+    <header class="top wrap">
+      <a class="name" href="index.html">Osman Mahdi</a>
+      <nav aria-label="Main">
+        <a href="index.html#enterprise">Enterprise</a>
+        <a href="index.html#personal">Personal</a>
+        <a href="index.html#templates" aria-current="true">Templates</a>
+        <a href="widgets.html">Widgets</a>
+        <a href="index.html#about">About</a>
+      </nav>
+    </header>
+  </div>
+  <main id="main" tabindex="-1">
+    <div class="head p-homes"><div class="wrap head-in">
+      <h1>Real estate</h1>
+      <p class="lead">An assistant answers the phone while you’re showing a home. Listen to a call, decide when it has to hand over to you, then take it from there.</p>
+    </div></div>
+    <section class="wrap demo" aria-label="Working template">
+      <div class="app rail ho" id="ho">
+        <aside class="app-side">
+          <p class="app-brand"><i aria-hidden="true">D</i><span><strong>Doorstep</strong>Pine &amp; Co</span></p>
+          <nav aria-label="Doorstep"><ul class="app-nav" id="ho-nav"></ul></nav>
+        </aside>
+        <div class="app-main"><div class="app-view" id="ho-view"></div></div>
+      </div>
+      <p class="fine">A template I made with an invented company. It isn’t client work, and nothing you do leaves this page.</p>
+    </section>
+    <section class="story p-homes" aria-labelledby="story-title">
+      <div class="wrap">
+        <h2 id="story-title">The problem</h2>
+        <p class="problem">Buyers call while agents are out at viewings. They leave a message, then call the next agency on the list.</p>
+        <h2>How I’d fit it to your business</h2>
+        <ol class="flow">
+          <li><span class="who">Person</span><h3>Listen</h3><p>Twenty real calls, to learn what buyers ask and what agents promise.</p></li>
+          <li><span class="who">AI</span><h3>Answer</h3><p>It asks about budget, date and must-haves, and writes down each answer.</p></li>
+          <li><span class="who">Software</span><h3>Match</h3><p>Homes that miss a must-have drop out. Nobody has to guess.</p></li>
+          <li><span class="who">Person</span><h3>Take over</h3><p>Price, complaints and anything you choose come to you.</p></li>
+        </ol>
+        <div class="limits">
+          <div><h2>Where AI fits</h2><p>It talks and takes notes. Matching homes is a plain filter, and price is always a person’s job.</p></div>
+          <div><h2>How I’d test it</h2><p>Run it on recorded calls and compare its notes with what the agent wrote.</p></div>
+          <div><h2>What it can’t do</h2><p>It can’t promise a price or read a room. It should always say that it’s an assistant.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Three decisions behind it</h2>
+      <ul>
+        <li><h3>You choose when it hands over</h3><p>Turn off “Price comes up” and the same call ends another way.</p></li>
+        <li><h3>Every note points to the words</h3><p>Click a detail about the buyer to see the sentence it came from.</p></li>
+        <li><h3>Taking over comes with a line to say</h3><p>The facts you need for the price are already on the screen.</p></li>
+      </ul>
+    </section>
+    <a class="next p-commons" href="internal-platform.html"><span class="wrap"><span>Next template</span><strong>Internal platform</strong></span></a>
+  </main>
+  <div class="sr-only" id="live" role="status" aria-live="polite"></div>
+  <script src="js/kit.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/homes.js" defer></script>
+  <script src="js/morph.js" defer></script>
+</body>
+</html>

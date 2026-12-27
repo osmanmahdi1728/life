@@ -146,6 +146,9 @@
 .card:hover .peek img { transform: translateY(-4%); }
 .p-meta .peek { border-radius: 18px 18px 0 0; box-shadow: 0 0 0 1px rgb(255 255 255 / .16); }
 
+.templates { background: var(--surface); }
+.templates .shot img { width: 124%; }
+
 /* About */
 .about { padding-block: clamp(4rem, 9vh, 7rem); background: var(--surface); }
 .jobs { margin-top: clamp(1.75rem, 4vw, 3rem); }

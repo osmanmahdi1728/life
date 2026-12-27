@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <!-- Remove this line when the site is ready to be found. -->
+  <meta name="robots" content="noindex">
+  <title>Internal platform template · Osman Mahdi</title>
+  <meta name="description" content="A template for a company’s own AI workspace: ask for work, see how it was done, and build an agent you can trust.">
+  <meta name="theme-color" content="#1f3f8f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="css/commons.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bar p-commons">
+    <header class="top wrap">
+      <a class="name" href="index.html">Osman Mahdi</a>
+      <nav aria-label="Main">
+        <a href="index.html#enterprise">Enterprise</a>
+        <a href="index.html#personal">Personal</a>
+        <a href="index.html#templates" aria-current="true">Templates</a>
+        <a href="widgets.html">Widgets</a>
+        <a href="index.html#about">About</a>
+      </nav>
+    </header>
+  </div>
+  <main id="main" tabindex="-1">
+    <div class="head p-commons"><div class="wrap head-in">
+      <h1>Internal platform</h1>
+      <p class="lead">One place where a company asks for work, checks how it was done and builds its own agents. Approve something, open a run, then make an agent and test it.</p>
+    </div></div>
+    <section class="wrap demo" aria-label="Working template">
+      <div class="app co" id="co">
+        <aside class="app-side">
+          <p class="app-brand"><i aria-hidden="true">C</i><span><strong>Commons</strong>Larch Outdoor</span></p>
+          <nav aria-label="Commons"><ul class="app-nav" id="co-nav"></ul></nav>
+        </aside>
+        <div class="app-main"><div class="app-view" id="co-view"></div></div>
+      </div>
+      <p class="fine">A template I made with an invented company. It isn’t client work, and nothing you do leaves this page.</p>
+    </section>
+    <section class="story p-commons" aria-labelledby="story-title">
+      <div class="wrap">
+        <h2 id="story-title">The problem</h2>
+        <p class="problem">Companies give everyone an AI tool, and most people open it once. They can’t tell what it’s for, what it touched, or whether to believe it.</p>
+        <h2>How I’d fit it to your business</h2>
+        <ol class="flow">
+          <li><span class="who">Person</span><h3>Find the work</h3><p>Sit with one team and pick a task they repeat every week.</p></li>
+          <li><span class="who">AI</span><h3>Do the draft</h3><p>An agent prepares the work and shows where each part came from.</p></li>
+          <li><span class="who">Person</span><h3>Say yes</h3><p>Anything that leaves the company waits for a person.</p></li>
+          <li><span class="who">Software</span><h3>Keep score</h3><p>Each agent has an owner, a test score and a count of who uses it.</p></li>
+        </ol>
+        <div class="limits">
+          <div><h2>Where AI fits</h2><p>Reading, drafting and sorting. Permissions, limits and approvals are ordinary code, so an agent can’t talk its way past them.</p></div>
+          <div><h2>How I’d test it</h2><p>Each agent has past cases with known answers. If it gets too many wrong, it can’t be shared.</p></div>
+          <div><h2>What it can’t do</h2><p>It won’t fix a process nobody agrees on. That has to be settled first.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Three decisions behind it</h2>
+      <ul>
+        <li><h3>The home page is what needs you</h3><p>Not a blank chat box. New people start by approving something real.</p></li>
+        <li><h3>Every run can be replayed</h3><p>You see which agent did what, how long it took and what it read.</p></li>
+        <li><h3>An agent has to pass before it’s shared</h3><p>Try publishing the refund agent with too much freedom.</p></li>
+      </ul>
+    </section>
+    <a class="next p-widgets" href="widgets.html"><span class="wrap"><span>Smaller pieces</span><strong>Widgets</strong></span></a>
+  </main>
+  <div class="sr-only" id="live" role="status" aria-live="polite"></div>
+  <script src="js/kit.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/commons.js" defer></script>
+  <script src="js/morph.js" defer></script>
+</body>
+</html>

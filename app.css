@@ -81,10 +81,26 @@
 .phone-bar::before { content: ""; position: absolute; left: 50%; top: .65rem; width: 5.4rem; height: 1.5rem; border-radius: 99px; background: #1b1b1a; transform: translateX(-50%); }
 .phone-bar i { width: 1.5rem; height: .72rem; border-radius: 4px; box-shadow: inset 0 0 0 1.5px currentColor; background: linear-gradient(currentColor, currentColor) 3px 50% / 62% 42% no-repeat; }
 
+/* Boxes drawn by App.iso. Set --c, and the three sides shade themselves. */
+.iso { --c: #e9e9e4; stroke: rgb(18 18 17 / .28); stroke-width: .8; stroke-linejoin: round; }
+.iso-t { fill: color-mix(in srgb, var(--c) 72%, #fff); }
+.iso-l { fill: var(--c); }
+.iso-r { fill: color-mix(in srgb, var(--c) 84%, #1b1b1a); }
+
+/* A narrow sidebar of icons with their names under them */
+.app.rail { grid-template-columns: 6.2rem minmax(0, 1fr); }
+.rail .app-side { padding-inline: .5rem; }
+.rail .app-brand { flex-direction: column; gap: .4rem; padding: 0; text-align: center; }
+.rail .app-brand span { font-size: .94rem; }
+.rail .app-nav { gap: .35rem; }
+.rail .app-nav button { position: relative; flex-direction: column; gap: .3rem; min-height: 64px; padding: .55rem .2rem; font-size: .94rem; text-align: center; }
+.rail .app-nav em { position: absolute; top: .3rem; left: calc(50% + .45rem); min-width: 1.35rem; padding: 0 .3rem; font-size: .82rem; }
+
 @media (prefers-reduced-transparency: reduce) { .glass { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 .tile-in { scroll-margin-top: 1rem; }
 @media (max-width: 1000px) {
-  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .app, .app.rail { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .rail .app-brand { flex-direction: row; gap: .7rem; padding: 0 .5rem; text-align: left; } .rail .app-brand span { font-size: 1rem; }
   .app-side { gap: .75rem; border-right: 0; border-bottom: 1px solid var(--rule); }
   .app-nav { grid-template-columns: repeat(var(--tabs, 4), minmax(0, 1fr)); gap: .25rem; }
   .app-nav button { position: relative; flex-direction: column; justify-content: flex-start; gap: .25rem; height: 100%; min-height: 60px; padding: .45rem .1rem; text-align: center; line-height: 1.15; }

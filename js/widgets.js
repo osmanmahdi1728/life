@@ -1,4 +1,4 @@
-// Twelve small working tools. Each one fills the .w-body of its [data-widget] block.
+// Small working tools. Each one fills the .w-body of its [data-widget] block.
 // All data is invented and everything runs on fixed rules in the browser.
 const { el, button, say, money } = Kit;
 
@@ -200,7 +200,7 @@ const WIDGETS = {
       marks.forEach(([span]) => span.classList.remove('on'));
     });
     const left = add(el('div'), mail, go);
-    ticket.append(el('p', 'w-empty', 'The ticket appears here.'));
+    ticket.append(...['Customer', 'Item', 'Problem', 'Needed by', 'Order number'].map((name) => add(el('div', 'blank'), el('dt', '', name), add(el('dd'), el('i')))));
     add(box, left, ticket);
   },
 
@@ -285,6 +285,7 @@ const WIDGETS = {
         if (i === words.length - 1) { play.disabled = false; play.textContent = 'Play it again'; say('Three tasks found. One has no owner.'); }
       }, i * 150));
     }, 'btn wide');
+    list.append(...tasks.map(() => { const slot = el('li', 'blank'); slot.setAttribute('aria-hidden', 'true'); return slot; }));
     add(box, wave, said, list, play);
   },
 
@@ -321,4 +322,5 @@ const WIDGETS = {
   },
 };
 
-document.querySelectorAll('[data-widget]').forEach((block) => WIDGETS[block.dataset.widget](block.querySelector('.w-body')));
+// Waits for every script, because widgets.html adds eight more.
+document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('[data-widget]').forEach((block) => WIDGETS[block.dataset.widget](block.querySelector('.w-body'))));

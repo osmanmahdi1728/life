@@ -57,6 +57,17 @@ const App = (() => {
     plus: 'M12 5v14M5 12h14',
     close: 'M6 6l12 12M18 6L6 18',
     pause: 'M8 5v14M16 5v14',
+    map: 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14',
+    truck: 'M2 7h12v10H2zM14 10h4l4 4v3h-8M7 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17.5 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+    yard: 'M3 20h18M4 20v-6h7v6M13 20v-6h7v6M8 14V8h8v6',
+    phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1C11 20 4 13 4 5a1 1 0 0 1 1-1z',
+    door: 'M6 21V3h12v18M3 21h18M14 12v.5',
+    screen: 'M3 5h18v12H3zM8 21h8M12 17v4',
+    agent: 'M12 3v4M5 8h14v11H5zM9 13v1M15 13v1M2 12v4M22 12v4',
+    lock: 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3',
+    pin: 'M12 21c5-5.5 7-8.5 7-11.5a7 7 0 1 0-14 0c0 3 2 6 7 11.5zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+    mic: 'M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zM6 11.5a6 6 0 0 0 12 0M12 18v3',
+    up: 'M12 19V6M6 11l6-6 6 6',
   };
   function icon(name) {
     return svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', class: 'ico' }, svg('path', { d: PATHS[name] }));
@@ -128,5 +139,27 @@ const App = (() => {
     node.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' });
   }
 
-  return { $, h, svg, icon, ring, columns, nav, menu, list, count, reveal, still };
+  // Names a control, so it can get the focus back after a redraw.
+  const key = (node, name) => { node.dataset.key = name; return node; };
+  // Redraws an app, puts the focus back and tells a screen reader what changed.
+  const updater = (root, render) => (focus, message) => {
+    render();
+    if (focus) root.querySelector(`[data-key="${focus}"]`)?.focus({ preventScroll: true });
+    if (message) Kit.say(message);
+  };
+
+  // Boxes drawn in three dimensions, seen from the front right. One unit is `size` pixels.
+  // Draw them in order of x, then y, then z, so the near ones cover the far ones.
+  function iso(size) {
+    const at = (x, y, z = 0) => [((x - y) * .866 * size).toFixed(1), ((x + y) * .5 * size - z * size).toFixed(1)];
+    const face = (className, ...points) => svg('polygon', { class: className, points: points.map((p) => at(...p).join(',')).join(' ') });
+    const line = (className, ...points) => svg('polyline', { class: className, points: points.map((p) => at(...p).join(',')).join(' ') });
+    const box = (x, y, z, w, d, t, className = '') => svg('g', { class: `iso ${className}` },
+      face('iso-l', [x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + t], [x, y + d, z + t]),
+      face('iso-r', [x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + t], [x + w, y, z + t]),
+      face('iso-t', [x, y, z + t], [x + w, y, z + t], [x + w, y + d, z + t], [x, y + d, z + t]));
+    return { at, face, line, box };
+  }
+
+  return { $, h, svg, icon, ring, columns, nav, menu, list, count, reveal, still, key, updater, iso };
 })();

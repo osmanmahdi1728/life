@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <!-- Remove this line when the site is ready to be found. -->
+  <meta name="robots" content="noindex">
+  <title>Logistics template · Osman Mahdi</title>
+  <meta name="description" content="A delivery template: trucks on a live map, what each one carries, and what to do when a bridge closes.">
+  <meta name="theme-color" content="#d3ec58">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="css/freight.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bar p-freight">
+    <header class="top wrap">
+      <a class="name" href="index.html">Osman Mahdi</a>
+      <nav aria-label="Main">
+        <a href="index.html#enterprise">Enterprise</a>
+        <a href="index.html#personal">Personal</a>
+        <a href="index.html#templates" aria-current="true">Templates</a>
+        <a href="widgets.html">Widgets</a>
+        <a href="index.html#about">About</a>
+      </nav>
+    </header>
+  </div>
+  <main id="main" tabindex="-1">
+    <div class="head p-freight"><div class="wrap head-in">
+      <h1>Logistics</h1>
+      <p class="lead">A bridge closes and cold medicine is on the wrong side of it. Pick a route, then move the time and watch where every truck ends up.</p>
+    </div></div>
+    <section class="wrap demo" aria-label="Working template">
+      <div class="app rail fr" id="fr">
+        <aside class="app-side">
+          <p class="app-brand"><i aria-hidden="true">W</i><span><strong>Waybill</strong>Northline</span></p>
+          <nav aria-label="Waybill"><ul class="app-nav" id="fr-nav"></ul></nav>
+        </aside>
+        <div class="app-main" id="fr-view"></div>
+      </div>
+      <p class="fine">A template I made with an invented company. It isn’t client work, and nothing you do leaves this page.</p>
+    </section>
+    <section class="story p-freight" aria-labelledby="story-title">
+      <div class="wrap">
+        <h2 id="story-title">The problem</h2>
+        <p class="problem">A late truck is easy to see. Which customer it hurts, and what to do in the next five minutes, usually sits in one dispatcher’s head.</p>
+        <h2>How I’d fit it to your business</h2>
+        <ol class="flow">
+          <li><span class="who">Person</span><h3>Ride along</h3><p>A day with dispatch, to see what really makes a truck late.</p></li>
+          <li><span class="who">Software</span><h3>Connect</h3><p>Truck positions, orders and road closures, from the tools you already have.</p></li>
+          <li><span class="who">Person</span><h3>Set limits</h3><p>What must arrive on time, and who may change a route.</p></li>
+          <li><span class="who">Person</span><h3>Compare</h3><p>Two weeks beside the old way, then count late deliveries in both.</p></li>
+        </ol>
+        <div class="limits">
+          <div><h2>Where AI fits</h2><p>Reading messages from drivers and customers. Routes and times are calculated, so they can be checked.</p></div>
+          <div><h2>How I’d test it</h2><p>Replay old days with known closures, and see if it finds the same late stops and a better answer.</p></div>
+          <div><h2>What it can’t do</h2><p>It can’t know about a closure nobody reported. A driver needs one button to say so.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Three decisions behind it</h2>
+      <ul>
+        <li><h3>The cost of waiting comes first</h3><p>Both choices show the time the medicine arrives, so nobody has to work it out.</p></li>
+        <li><h3>The load is drawn the way it’s packed</h3><p>The last stop sits against the cab. A new order of stops can mean unloading twice.</p></li>
+        <li><h3>The yard counts moves</h3><p>A container under two others takes three lifts. The screen says so before the crane starts.</p></li>
+      </ul>
+    </section>
+    <a class="next p-clinic" href="healthcare.html"><span class="wrap"><span>Next template</span><strong>Healthcare</strong></span></a>
+  </main>
+  <div class="sr-only" id="live" role="status" aria-live="polite"></div>
+  <script src="js/kit.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/freight.js" defer></script>
+  <script src="js/morph.js" defer></script>
+</body>
+</html>

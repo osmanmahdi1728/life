@@ -6,8 +6,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <!-- Remove this line when the site is ready to be found. -->
   <meta name="robots" content="noindex">
-  <title>Widgets: twelve small tools you can try · Osman Mahdi</title>
-  <meta name="description" content="Twelve small working tools: charts that answer in words, approvals, rules you can teach, and a board you can drag.">
+  <title>Widgets: twenty small tools you can try · Osman Mahdi</title>
+  <meta name="description" content="Twenty small working tools: agents at work, dates in your own words, receipts that find their charge, and approvals.">
   <meta name="theme-color" content="#dcdcd7">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,6 +22,7 @@
       <nav aria-label="Main">
         <a href="index.html#enterprise">Enterprise</a>
         <a href="index.html#personal">Personal</a>
+        <a href="index.html#templates">Templates</a>
         <a href="widgets.html" aria-current="page">Widgets</a>
         <a href="index.html#about">About</a>
       </nav>
@@ -30,68 +31,115 @@
   <main id="main" tabindex="-1">
     <div class="head p-widgets"><div class="wrap head-in">
       <h1>Widgets</h1>
-      <p class="lead">Twelve pieces I can put in an app. They all work, so try them.</p>
+      <p class="lead">Twenty pieces I can put in an app. Drag them, type in them, try to break them.</p>
     </div></div>
-    <section class="wrap w-page" aria-label="Twelve widgets">
-      <div class="w-grid">
-        <article class="w big fill w-blue w-trend" data-widget="trend">
+    <section class="wrap w-page" aria-label="Twenty widgets">
+      <div class="w-filter" role="group" aria-label="Show">
+        <button type="button" data-group="all" aria-pressed="true">All</button>
+        <button type="button" data-group="agents" aria-pressed="false">Agents</button>
+        <button type="button" data-group="decisions" aria-pressed="false">Decisions</button>
+        <button type="button" data-group="time" aria-pressed="false">Time</button>
+        <button type="button" data-group="everyday" aria-pressed="false">Everyday</button>
+      </div>
+      <div class="w-grid" data-group="all">
+        <article class="w big fill w-navy w-lanes" data-widget="lanes" data-in="agents">
+          <h2>Agents at work</h2>
+          <p>Four of them, one job. Move the time to see who has it.</p>
+          <div class="w-body"></div>
+        </article>
+        <article class="w fill w-box" data-widget="box" data-in="everyday">
+          <h2>A box of six</h2>
+          <p>The order looks like what you’ll carry home.</p>
+          <div class="w-body"></div>
+        </article>
+        <article class="w half w-source" data-widget="source" data-in="agents">
+          <h2>Where did you get that?</h2>
+          <p>Pick a sentence to see the line behind it.</p>
+          <div class="w-body"></div>
+        </article>
+        <article class="w half w-range" data-widget="range" data-in="time">
+          <h2>Pick the nights</h2>
+          <p>Drag across the days. The price follows.</p>
+          <div class="w-body"></div>
+        </article>
+        <article class="w big fill w-blue w-trend" data-widget="trend" data-in="time">
           <h2>Read any day</h2>
           <p>Drag to a day and it compares itself.</p>
           <div class="w-body"></div>
         </article>
-        <article class="w w-green w-language" data-widget="language">
+        <article class="w w-green w-language" data-widget="language" data-in="time">
           <h2>Two languages</h2>
           <p>Words, dates and money all change.</p>
           <div class="w-body"></div>
         </article>
-        <article class="w  w-hours" data-widget="hours">
+        <article class="w half fill w-sand w-pin" data-widget="pin" data-in="everyday">
+          <h2>The right door</h2>
+          <p>Drag the pin, so the driver doesn’t have to call.</p>
+          <div class="w-body"></div>
+        </article>
+        <article class="w half w-receipt" data-widget="receipt" data-in="everyday">
+          <h2>Receipts to charges</h2>
+          <p>Put each receipt on its charge. It tells you what’s different.</p>
+          <div class="w-body"></div>
+        </article>
+        <article class="w w-hours" data-widget="hours" data-in="time">
           <h2>Busiest hours</h2>
           <p>Pick a day and get the answer in words.</p>
           <div class="w-body"></div>
         </article>
-        <article class="w  w-stuck" data-widget="stuck">
+        <article class="w w-stuck" data-widget="stuck" data-in="decisions">
           <h2>Where work waits</h2>
           <p>Forty requests, and the step holding them up.</p>
           <div class="w-body"></div>
         </article>
-        <article class="w fill w-whatif" data-widget="whatif">
+        <article class="w fill w-whatif" data-widget="whatif" data-in="decisions">
           <h2>What if?</h2>
           <p>See the cost of a price before you change it.</p>
           <div class="w-body"></div>
         </article>
-        <article class="w big w-email" data-widget="email">
+        <article class="w big w-email" data-widget="email" data-in="agents">
           <h2>Email to ticket</h2>
           <p>It shows where each answer came from, and what’s missing.</p>
           <div class="w-body"></div>
         </article>
-        <article class="w fill w-red w-approval" data-widget="approval">
+        <article class="w fill w-red w-approval" data-widget="approval" data-in="decisions">
           <h2>Who has to say yes</h2>
           <p>The bigger the refund, the more people it needs.</p>
           <div class="w-body"></div>
         </article>
-        <article class="w w-pink w-rule" data-widget="rule">
-          <h2>Teach it a rule</h2>
-          <p>Try it on last week before you save it.</p>
+        <article class="w fill w-green w-dates" data-widget="dates" data-in="time">
+          <h2>Dates in your words</h2>
+          <p>Type it the way you’d say it.</p>
           <div class="w-body"></div>
         </article>
-        <article class="w w-green w-takedown" data-widget="takedown">
+        <article class="w big w-zones" data-widget="zones" data-in="time">
+          <h2>One call, four clocks</h2>
+          <p>Dark is night. It tells you who’d be asleep.</p>
+          <div class="w-body"></div>
+        </article>
+        <article class="w w-green w-takedown" data-widget="takedown" data-in="agents">
           <h2>Take it down everywhere</h2>
           <p>One request, five places, each one checked.</p>
           <div class="w-body"></div>
         </article>
-        <article class="w  w-split" data-widget="split">
+        <article class="w w-split" data-widget="split" data-in="decisions">
           <h2>Who gets what</h2>
           <p>Nobody can sign until it adds up.</p>
           <div class="w-body"></div>
         </article>
-        <article class="w fill w-pink w-voice" data-widget="voice">
+        <article class="w fill w-pink w-voice" data-widget="voice" data-in="agents">
           <h2>Voice note to tasks</h2>
           <p>It finds the names and dates, and asks when there’s none.</p>
           <div class="w-body"></div>
         </article>
-        <article class="w big w-blue w-board" data-widget="board">
+        <article class="w big w-blue w-board" data-widget="board" data-in="decisions">
           <h2>A board you can move</h2>
           <p>Drag a card, or use its arrow.</p>
+          <div class="w-body"></div>
+        </article>
+        <article class="w w-pink w-rule" data-widget="rule" data-in="agents">
+          <h2>Teach it a rule</h2>
+          <p>Try it on last week before you save it.</p>
           <div class="w-body"></div>
         </article>
       </div>
@@ -102,6 +150,7 @@
   <div class="sr-only" id="live" role="status" aria-live="polite"></div>
   <script src="js/kit.js" defer></script>
   <script src="js/widgets.js" defer></script>
+  <script src="js/widgets-more.js" defer></script>
   <script src="js/morph.js" defer></script>
 </body>
 </html>
