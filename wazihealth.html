@@ -7,12 +7,13 @@
   <!-- Remove this line when the site is ready to be found. -->
   <meta name="robots" content="noindex">
   <title>Wazihealth: health booking app with insurance approval · Osman Mahdi</title>
-  <meta name="description" content="Patients often wait to learn whether insurance will cover a visit. Wazihealth connects the symptom check, the booking and the insurer’s decision. Start as the patient, in the app or on WhatsApp, then switch people.">
+  <meta name="description" content="Patients often wait to learn whether insurance will cover a visit. Wazihealth connects the symptom check, the booking and the insurer’s decision. Book as Amina on the phone, then answer as her insurer.">
   <meta name="theme-color" content="#a5dcc2">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="demos.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="css/waz.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -30,21 +31,22 @@
   <main id="main" tabindex="-1">
     <div class="head p-waz"><div class="wrap head-in">
       <h1>Wazihealth</h1>
-      <p class="lead">Patients often wait to learn whether insurance will cover a visit. Wazihealth connects the symptom check, the booking and the insurer’s decision. Start as the patient, in the app or on WhatsApp, then switch people.</p>
+      <p class="lead">Patients often wait to learn whether insurance will cover a visit. Wazihealth connects the symptom check, the booking and the insurer’s decision. Book as Amina on the phone, then answer as her insurer.</p>
     </div></div>
     <section class="wrap demo" aria-label="Working demo">
-      <div class="case">
-        <div class="tabs" role="tablist" aria-label="Whose screen">
-          <button type="button" role="tab" id="tab-patient" aria-controls="screen" data-role="patient">Patient<span class="turn" hidden>Your turn</span></button>
-          <button type="button" role="tab" id="tab-insurer" aria-controls="screen" data-role="insurer">Insurer<span class="turn" hidden>Your turn</span></button>
-          <button type="button" role="tab" id="tab-doctor" aria-controls="screen" data-role="doctor">Doctor<span class="turn" hidden>Your turn</span></button>
+      <div class="app wz" id="wz">
+        <div class="wz-patient">
+          <div class="wz-toggles"><div class="w-switch" id="wz-where" role="group"></div><div class="w-switch" id="wz-lang" role="group"></div></div>
+          <div class="phone" id="wz-phone"></div>
+          <div id="wz-jump" hidden></div>
         </div>
-        <div class="case-body">
-          <div class="screen" id="screen" role="tabpanel" tabindex="0"></div>
-          <div class="trail"><h2>What has happened</h2><ol id="trail"></ol><button class="btn quiet" id="restart" type="button">Start over</button></div>
+        <div class="wz-desk" id="wz-desk">
+          <ol class="w-steps" id="wz-steps"></ol>
+          <div class="wz-top"><div class="w-tabs" id="wz-tabs" role="group" aria-label="Whose screen"></div><button class="link" id="restart" type="button">Start over</button></div>
+          <div id="wz-view"></div>
         </div>
       </div>
-      <p class="fine">A simplified version with an invented patient. Its rules are for show and are not medical advice.</p>
+      <p class="fine">A simplified version with invented people. Its rules are for show and are not medical advice.</p>
     </section>
     <section class="story p-waz" aria-labelledby="story-title">
       <div class="wrap">
@@ -76,6 +78,7 @@
   </main>
   <div class="sr-only" id="live" role="status" aria-live="polite"></div>
   <script src="js/kit.js" defer></script>
+  <script src="js/app.js" defer></script>
   <script src="js/wazihealth.js" defer></script>
   <script src="js/morph.js" defer></script>
 </body>

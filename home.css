@@ -140,30 +140,11 @@
 .shot img { display: block; width: 118%; max-width: none; height: auto; transition: transform .5s var(--ease); }
 .p-guide .shot img { width: 215%; margin: -21% 0 0 -84%; }
 .card:hover .shot img { transform: translateX(-4%); }
-.art i, .art b, .art u { font-style: normal; text-decoration: none; }
-.art .small { display: block; font-size: 1.15rem; line-height: 1.3; }
-
-
-
-
-
-.art-keeps .pass-mini { display: block; padding: 1.35rem; border-radius: 20px; background: #214d3a; color: #f3eadc; }
-.pass-mini b { font-size: 1.25rem; font-weight: 600; }
-.pass-mini i { display: grid; grid-template-columns: repeat(5, 1fr); gap: .55rem; margin-top: 1.25rem; }
-.pass-mini u { aspect-ratio: 1; border-radius: 50%; border: 2px dashed rgb(243 234 220 / .5); }
-.pass-mini u:nth-child(-n+7) { border: 0; background: #f0623c; }
-.card:hover .pass-mini u:nth-child(7) { animation: stamp .5s var(--ease); }
-@keyframes stamp { from { transform: scale(1.7); opacity: 0; } }
-
-.art-meta i:first-child { display: block; font-size: clamp(3.2rem, 6vw, 5.4rem); font-weight: 600; line-height: 1; letter-spacing: -.035em; }
-.art-meta .small { margin-top: .6rem; }
-.card:hover .art-meta i:first-child { animation: rise .5s var(--ease); }
-
-.art-waz { display: grid; gap: .6rem; }
-.art-waz i { display: flex; justify-content: space-between; padding: 1rem 1.15rem; border-radius: 13px; background: #fff; font-size: 1.1rem; }
-.art-waz b { font-weight: 600; }
-.card:hover .art-waz i { animation: rise .45s var(--ease) both; }
-.card:hover .art-waz i:nth-child(2) { animation-delay: .1s; } .card:hover .art-waz i:nth-child(3) { animation-delay: .2s; }
+.personal .card { min-height: 0; padding-bottom: 0; }
+.peek { display: block; aspect-ratio: 1 / 1.16; width: min(100%, 21rem); margin-inline: auto; overflow: hidden; }
+.peek img { display: block; width: 100%; height: auto; transition: transform .5s var(--ease); }
+.card:hover .peek img { transform: translateY(-4%); }
+.p-meta .peek { border-radius: 18px 18px 0 0; box-shadow: 0 0 0 1px rgb(255 255 255 / .16); }
 
 /* About */
 .about { padding-block: clamp(4rem, 9vh, 7rem); background: var(--surface); }

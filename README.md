@@ -19,10 +19,12 @@ Then open http://127.0.0.1:8900.
 | `keeps.html`, `metacheck.html`, `wazihealth.html` | Personal cases |
 | `widgets.html`, `widgets.css`, `js/widgets.js` | Twelve small tools. Any block with `data-widget` gets one, so the homepage shows three |
 | `desk.css`, `js/desk.js`, `js/crew.js` | Dispatch Desk, and its crew of helpers |
-| `shots/`, `js/real.js` | Screens of the real apps, captured on invented data with names changed |
+| `shots/`, `js/real.js` | Screens of the real enterprise apps, captured on invented data with names changed, and phone views of the personal demos for the homepage |
 | `styles.css` | Colors, type, header, buttons and the project page layout |
 | `home.css` | The homepage only |
-| `demos.css` | The other six demos |
+| `app.css`, `js/app.js` | The app frame the other six demos share: sidebar, icons, cards, menu, charts and the phone |
+| `css/`, `js/ready.js` and so on | One look and one script for each of those six |
+| `art/` | The forest in Ready Check and the scannable code in Keeps, both drawn |
 | `js/home.js`, `js/dial.js` | The five "How I work" steps |
 | `js/morph.js` | The block you click grows into the next page's header |
 | `js/kit.js` | Helpers shared by the project demos |

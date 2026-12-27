@@ -1,0 +1,132 @@
+// Shared parts for the project apps: icons, small charts, the sidebar and the pop-over menu.
+const App = (() => {
+  const { $, el } = Kit;
+  const list = (items) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`);
+  const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Builds an element around text and other elements.
+  function h(tag, className, ...kids) {
+    const node = el(tag, className);
+    node.append(...kids.filter((kid) => kid !== null && kid !== undefined && kid !== false));
+    return node;
+  }
+
+  function svg(tag, attributes, ...kids) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, value));
+    node.append(...kids);
+    return node;
+  }
+
+  const PATHS = {
+    today: 'M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z',
+    crew: 'M8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20c0-3.5 2.5-6 6-6s6 2.5 6 6M16 11a3 3 0 1 0 0-6M17 14c3 .4 5 2.7 5 6',
+    orders: 'M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9',
+    owes: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.5 2.5-6 6-6 1.5 0 2.8.4 3.8 1.2M15 18h7M19 15l3 3-3 3',
+    activity: 'M2 12h5l3-8 4 16 3-8h5',
+    search: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5L20 20',
+    play: 'M7 4l13 8-13 8z',
+    check: 'M4 12.5l5 5L20 6.5',
+    down: 'M6 9l6 6 6-6',
+    next: 'M9 6l6 6-6 6',
+    back: 'M15 6l-6 6 6 6',
+    file: 'M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6',
+    jam: 'M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z',
+    date: 'M4 6h16v15H4zM4 11h16M8 3v5M16 3v5',
+    retry: 'M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5',
+    ready: 'M4 12.5l5 5L20 6.5',
+    call: 'M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M12 18v.5',
+    home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z',
+    timeline: 'M4 6h9M8 12h10M12 18h8',
+    alert: 'M12 4l9 16H3zM12 10v4M12 17v.5',
+    clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+    send: 'M4 12l16-8-5 16-4-6zM11 14l9-10',
+    shop: 'M4 10h16v10H4zM3 10l2-6h14l2 6M10 20v-6h4v6',
+    layout: 'M4 5h16v14H4zM4 10h16M10 10v9',
+    hide: 'M4 4l16 16M9.5 5.4C15 4 19 8 21 12c-.7 1.4-1.6 2.7-2.7 3.8M6 7.5C4.6 8.8 3.7 10.4 3 12c2.3 4.8 7.5 8 12.5 5.9',
+    member: 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.5-7 8-7s8 3 8 7',
+    gear: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1',
+    card: 'M3 6h18v13H3zM3 11h18M7 15h4',
+    stamp: 'M9 13c0-2-2-3-2-6a5 5 0 0 1 10 0c0 3-2 4-2 6M5 13h14v4H5zM5 21h14',
+    message: 'M4 5h16v11H10l-5 4v-4H4z',
+    music: 'M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zM20 16a3 3 0 1 1-3-3 3 3 0 0 1 3 3z',
+    download: 'M12 4v11M7 11l5 5 5-5M4 20h16',
+    shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
+    pulse: 'M3 12h4l2-6 4 12 3-8 1 2h4',
+    plus: 'M12 5v14M5 12h14',
+    close: 'M6 6l12 12M18 6L6 18',
+    pause: 'M8 5v14M16 5v14',
+  };
+  function icon(name) {
+    return svg('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', class: 'ico' }, svg('path', { d: PATHS[name] }));
+  }
+
+  // A score drawn as a ring. The number itself is always written next to it or inside.
+  function ring(value, className = 'ring-chart') {
+    const circle = (name, share) => svg('circle', { class: name, cx: 24, cy: 24, r: 21, pathLength: 100, 'stroke-dasharray': `${share} 100` });
+    return h('div', className, svg('svg', { viewBox: '0 0 48 48', 'aria-hidden': 'true' }, circle('ring-back', 100), circle('ring-front', value)), el('strong', '', String(value)));
+  }
+
+  // Small columns. The last one is the current one.
+  function columns(values, className = 'cols', current = values.length - 1) {
+    const most = Math.max(...values);
+    const box = el('div', className);
+    box.setAttribute('aria-hidden', 'true');
+    values.forEach((value, i) => {
+      const bar = el('i', i === current ? 'now' : '');
+      bar.style.height = `${Math.max(3, (value / most) * 100)}%`;
+      box.append(bar);
+    });
+    return box;
+  }
+
+  // The sidebar menu. `items` are { id, label, icon, badge, hot }.
+  function nav(host, items, current, go) {
+    host.replaceChildren(...items.map((item) => {
+      const b = Kit.button('', () => { go(item.id); host.querySelector(`[data-go="${item.id}"]`)?.focus({ preventScroll: true }); }, '');
+      b.dataset.go = item.id;
+      b.append(icon(item.icon), el('span', '', item.label));
+      if (item.badge) b.append(el('em', item.hot ? 'hot' : '', String(item.badge)));
+      if (item.id === current) b.setAttribute('aria-current', 'page');
+      return h('li', '', b);
+    }));
+  }
+
+  // A pop-over list under a button. Escape, a click outside or a choice closes it.
+  function menu(trigger, panel, fill) {
+    const shut = (focus) => {
+      if (panel.hidden) return;
+      panel.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      if (focus) trigger.focus({ preventScroll: true });
+    };
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.addEventListener('click', () => {
+      if (!panel.hidden) { shut(); return; }
+      fill(shut);
+      panel.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      (panel.querySelector('[aria-current]') || panel.querySelector('button'))?.focus({ preventScroll: true });
+    });
+    panel.addEventListener('keydown', (event) => {
+      const items = [...panel.querySelectorAll('button')];
+      const by = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+      if (event.key === 'Escape') shut(true);
+      if (by) { event.preventDefault(); items[(items.indexOf(document.activeElement) + by + items.length) % items.length].focus(); }
+    });
+    document.addEventListener('click', (event) => { if (!panel.contains(event.target) && !trigger.contains(event.target)) shut(); });
+    return shut;
+  }
+
+  // On a small screen a choice can change something further down the page. This brings it into view, and does nothing if it's already there.
+  function reveal(selector) {
+    const node = document.querySelector(selector);
+    if (!node) return;
+    const box = node.getBoundingClientRect();
+    if (box.top >= 0 && box.top < innerHeight * .6) return;
+    node.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  return { $, h, svg, icon, ring, columns, nav, menu, list, count, reveal, still };
+})();

@@ -4,45 +4,8 @@ const Desk = (() => {
   const { $, el, button, say } = Kit;
   const STAGES = ['Ordered', 'Files in', 'Printed', 'Packed', 'Sent'];
   const MOST_ORDERS = 26;
-  const list = (items) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`);
-  const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const { h, icon, list, count, still } = App;
   const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, still.matches ? 0 : ms); });
-
-  // Builds an element around text and other elements.
-  function h(tag, className, ...kids) {
-    const node = el(tag, className);
-    node.append(...kids.filter((kid) => kid !== null && kid !== undefined && kid !== false));
-    return node;
-  }
-
-  const PATHS = {
-    today: 'M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z',
-    crew: 'M8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20c0-3.5 2.5-6 6-6s6 2.5 6 6M16 11a3 3 0 1 0 0-6M17 14c3 .4 5 2.7 5 6',
-    orders: 'M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9',
-    owes: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.5 2.5-6 6-6 1.5 0 2.8.4 3.8 1.2M15 18h7M19 15l3 3-3 3',
-    activity: 'M2 12h5l3-8 4 16 3-8h5',
-    search: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5L20 20',
-    play: 'M7 4l13 8-13 8z',
-    check: 'M4 12.5l5 5L20 6.5',
-    down: 'M6 9l6 6 6-6',
-    file: 'M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6',
-    jam: 'M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z',
-    date: 'M4 6h16v15H4zM4 11h16M8 3v5M16 3v5',
-    retry: 'M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5',
-    ready: 'M4 12.5l5 5L20 6.5',
-    call: 'M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M12 18v.5',
-  };
-  function icon(name) {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('class', 'ico');
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', PATHS[name]);
-    svg.append(path);
-    return svg;
-  }
 
   const START = [
     [201, 'Spring catalogue', 'Juniper Books', 'date', 0, 2], [202, 'Event posters', 'Harbor Museum', 'date', 0, 3],
@@ -171,8 +134,8 @@ const Desk = (() => {
 
   function undo(kind) {
     const decision = byKind(kind);
-    decision.last.forEach((o) => { o.done = false; o.stage = o.was; delete o.owner; });
     record(`Undone: ${decision.did(decision.last.length, decision.last)}`);
+    decision.last.forEach((o) => { o.done = false; o.stage = o.was; delete o.owner; });
     decision.last = null;
     paint();
     say('Undone.');

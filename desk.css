@@ -4,7 +4,6 @@
   --good: #2f9e6b; --blue: #5b9fe0; --wait: #f0b83f; --bad: #d9532c;
   display: grid; grid-template-columns: 14.5rem minmax(0, 1fr); min-height: 54rem; overflow: hidden; background: #f3f3f0; font-size: 1rem; line-height: 1.4;
 }
-.ico { flex: none; width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .dk h2 { font-size: 1.5rem; line-height: 1.15; letter-spacing: -.02em; }
 .dk h3 { font-size: 1.0625rem; line-height: 1.3; }
 .dk .calm, .dk-dialog .calm { color: var(--fg-muted); }

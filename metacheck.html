@@ -12,7 +12,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="demos.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="css/meta.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -33,29 +34,14 @@
       <p class="lead">When a song comes out with a missing songwriter, some of its royalties can’t be collected. MetaCheck finds the gap first and shows what it could cost. Fix this album.</p>
     </div></div>
     <section class="wrap demo" aria-label="Working demo">
-      <div class="panel pad album">
-        <div class="title-row"><h2 id="album-line"></h2><div class="asks"><button class="btn" id="fill" type="button"></button><button class="btn quiet" id="download" type="button">Download the album</button></div></div>
-        <ul class="songs" id="songs" aria-label="Songs on the album"></ul>
+      <div class="app mc" id="mc">
+        <aside class="app-side">
+          <p class="app-brand"><i aria-hidden="true">M</i><span><strong>MetaCheck</strong>Nadia Okoro</span></p>
+          <div><p class="app-label" id="mc-label">Releases</p><ul class="mc-list" id="mc-list" aria-labelledby="mc-label"></ul></div>
+        </aside>
+        <div class="app-main"><div class="app-view"><div class="mc-head" id="mc-head"></div><div class="mc-body" id="mc-body"></div></div></div>
       </div>
-      <div class="split meta">
-        <form class="panel pad" id="track" novalidate>
-          <h2>The song you picked</h2>
-          <label class="field">Title<input name="title" value="Harbour Lights" autocomplete="off"></label>
-          <label class="field">Main artist<input name="artist" value="Nadia Okoro feat. Teo" autocomplete="off"></label>
-          <label class="field">Recording code (ISRC)<input name="isrc" value="QZ-ES1-26-0001" autocomplete="off"></label>
-          <label class="field">Songwriter<input name="composer" value="" autocomplete="off"></label>
-          <label class="field">Publisher<input name="publisher" value="" autocomplete="off"></label>
-          <label for="streams-range" class="field">Expected streams <output id="streams-out"></output><input id="streams-range" name="streams" type="range" min="10000" max="1000000" step="10000" value="340000"></label>
-        </form>
-        <div class="panel pad report">
-          <div class="verdict"><span class="pill" id="verdict"></span></div>
-          <p class="money" id="money"></p>
-          <p class="money-note" id="money-note"></p>
-          <dl class="platforms" id="platforms"></dl>
-          <ul class="issues" id="issues"></ul>
-        </div>
-      </div>
-      <p class="fine">Uses the same rules and estimated rates as the real app, on an invented album. The amount is an estimate.</p>
+      <p class="fine">Uses the same rules and estimated rates as the real app, on an invented artist. The amounts are estimates.</p>
     </section>
     <section class="story p-meta" aria-labelledby="story-title">
       <div class="wrap">
@@ -88,6 +74,7 @@
   </main>
   <div class="sr-only" id="live" role="status" aria-live="polite"></div>
   <script src="js/kit.js" defer></script>
+  <script src="js/app.js" defer></script>
   <script src="js/metacheck.js" defer></script>
   <script src="js/morph.js" defer></script>
 </body>

@@ -12,7 +12,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="demos.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="css/ready.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -33,27 +34,15 @@
       <p class="lead">Projects slip when work starts before the basics are agreed. Ready Check shows what is missing and who has the answer. Write to Marc and get this one ready.</p>
     </div></div>
     <section class="wrap demo" aria-label="Working demo">
-      <div class="split ready">
-        <div class="panel pad">
-          <div class="title-row"><h2>Audio guide for a city museum</h2><button class="btn quiet" id="rules" type="button" aria-pressed="false">Change the rules</button></div>
-          <div id="questions"></div>
-        </div>
-        <div class="panel pad gate">
-          <p class="score"><strong id="score"></strong> of 100 ready</p>
-          <div class="meter"><span id="meter"></span></div>
-          <p id="gate-note"></p>
-          <button class="btn wide" id="start" type="button">Start the project</button>
-          <form id="risk" hidden>
-            <label class="field">Why start with gaps?<input id="reason" maxlength="80" autocomplete="off"></label>
-            <button class="btn quiet wide" type="submit">Start anyway and record why</button>
-          </form>
-          <p class="result" id="result" hidden></p>
-          <div class="reply" id="reply" hidden></div>
-          <h3>Who has the answers</h3>
-          <ul class="owes" id="owes"></ul>
-        </div>
+      <div class="app rc" id="rc">
+        <aside class="app-side">
+          <p class="app-brand"><i aria-hidden="true">R</i><span><strong>Ready Check</strong>Museum guides</span></p>
+          <nav aria-label="Ready Check"><ul class="app-nav" id="rc-nav"></ul></nav>
+          <div><p class="app-label" id="rc-label">Projects</p><ul class="app-list" id="rc-projects" aria-labelledby="rc-label"></ul></div>
+        </aside>
+        <div class="app-main rc-main"><div class="app-view" id="rc-view"></div></div>
       </div>
-      <p class="fine">Rebuilt for this site with an invented project.</p>
+      <p class="fine">Rebuilt for this site with an invented studio. Nothing is sent.</p>
     </section>
     <section class="real p-ready" aria-labelledby="real-title">
       <div class="wrap">
@@ -103,6 +92,7 @@
   </main>
   <div class="sr-only" id="live" role="status" aria-live="polite"></div>
   <script src="js/kit.js" defer></script>
+  <script src="js/app.js" defer></script>
   <script src="js/ready.js" defer></script>
   <script src="js/real.js" defer></script>
   <script src="js/morph.js" defer></script>

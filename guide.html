@@ -12,7 +12,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="demos.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="css/guide.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -33,28 +34,33 @@
       <p class="lead">Help pages make people read, switch back and hunt for the button. Dot flies to the right control, circles it and waits for your click. Ask it something, then teach it an answer.</p>
     </div></div>
     <section class="wrap demo" aria-label="Working demo">
-      <div class="asks" id="asks" role="group" aria-label="Ask Dot"></div>
-      <form class="ask-line" id="ask-form"><input id="ask-text" maxlength="90" autocomplete="off" aria-label="Your question for Dot" placeholder="Or type your own question"><button class="btn" type="submit">Ask Dot</button></form>
-      <div class="stage panel" id="stage">
-        <div class="side" role="group" aria-label="Climbing gym app">
-          <strong>Boulder Room</strong>
-          <button type="button" data-view="today" aria-current="page">Today</button>
-          <button type="button" data-view="classes">Classes</button>
-          <button type="button" data-view="members">Members</button>
+      <div class="app gy" id="stage">
+        <div class="app-side">
+          <p class="app-brand"><i aria-hidden="true">B</i><span><strong>Boulder Room</strong>Climbing gym</span></p>
+          <nav aria-label="Climbing gym app"><ul class="app-nav">
+            <li><button type="button" data-view="today" aria-current="page"><span>Today</span></button></li>
+            <li><button type="button" data-view="classes"><span>Classes</span></button></li>
+            <li><button type="button" data-view="members"><span>Members</span></button></li>
+            <li><button type="button" data-view="gym"><span>The gym</span></button></li>
+          </ul></nav>
         </div>
-        <div class="view" id="view"></div>
+        <div class="app-main"><div class="app-view" id="view"></div></div>
         <div class="ring" id="ring" hidden></div>
+        <div class="g-dock" id="dock">
+          <div id="ask-box">
+            <div class="asks" id="asks" role="group" aria-label="Ask Dot"></div>
+            <form class="g-ask" id="ask-form"><input id="ask-text" maxlength="90" autocomplete="off" aria-label="Your question for Dot" placeholder="Ask Dot how to do something"><button id="ask-go" type="submit" aria-label="Ask Dot"></button></form>
+          </div>
+          <form class="g-teach" id="teach" hidden>
+            <strong id="teach-title"></strong>
+            <div class="g-teach-row"><input id="teach-say" maxlength="110" autocomplete="off" aria-label="What should Dot say?" placeholder="What should Dot say?"><button class="btn" id="teach-go" type="submit">Pick what to point at</button><button class="btn quiet" id="teach-cancel" type="button">Cancel</button></div>
+          </form>
+        </div>
         <div class="dot" id="dot" aria-hidden="true">
           <svg viewBox="0 0 48 48" width="44" height="44"><path d="M5 5 L27 9 A17 17 0 1 1 9 27 Z"/><circle class="eye" cx="22" cy="25" r="3"/><circle class="eye" cx="32" cy="25" r="3"/></svg>
         </div>
         <p class="bubble" id="bubble"></p>
       </div>
-      <form class="panel pad teach" id="teach" hidden>
-        <h2 id="teach-title"></h2>
-        <label class="field">What should Dot say?<input id="teach-say" maxlength="110" autocomplete="off" placeholder="The hours are here. Click to change them."></label>
-        <p id="teach-note" role="status"></p>
-        <div class="asks"><button class="btn" id="teach-go" type="submit">Pick what to point at</button><button class="btn quiet" id="teach-cancel" type="button">Cancel</button></div>
-      </form>
       <p class="fine">Rebuilt for this site with an invented climbing gym.</p>
     </section>
     <section class="real p-guide" aria-labelledby="real-title">
@@ -103,6 +109,7 @@
   </main>
   <div class="sr-only" id="live" role="status" aria-live="polite"></div>
   <script src="js/kit.js" defer></script>
+  <script src="js/app.js" defer></script>
   <script src="js/guide.js" defer></script>
   <script src="js/real.js" defer></script>
   <script src="js/morph.js" defer></script>

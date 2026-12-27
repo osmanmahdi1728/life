@@ -12,7 +12,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="demos.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="css/board.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -33,15 +34,18 @@
       <p class="lead">Most dashboards show everything and leave you to work out what matters. This one opens with a sentence, then what needs you. Change the day and watch it rewrite itself.</p>
     </div></div>
     <section class="wrap demo" aria-label="Working demo">
-      <div class="board-bar">
-        <div class="segments two" id="layouts" role="group" aria-label="Layout"><button type="button" data-layout="morning" aria-pressed="true">Morning</button><button type="button" data-layout="ledger" aria-pressed="false">Ledger</button></div>
-        <fieldset class="segments days" id="days"><legend class="sr-only">Day</legend></fieldset>
-        <div class="board-actions" id="board-actions"></div>
+      <div class="app mb" id="mb">
+        <aside class="app-side">
+          <p class="app-brand"><i aria-hidden="true">M</i><span><strong>Morning Board</strong>Four bakeries</span></p>
+          <nav aria-label="Morning Board"><ul class="app-nav" id="mb-nav"></ul></nav>
+          <div><p class="app-label" id="mb-label">Shops</p><ul class="app-list" id="mb-shops" aria-labelledby="mb-label"></ul></div>
+          <div class="app-foot">
+            <div class="mb-pick" id="mb-days" role="group" aria-label="Day"></div>
+            <div class="mb-pick two" id="mb-layouts" role="group" aria-label="Layout"></div>
+          </div>
+        </aside>
+        <div class="app-main"><div class="app-view" id="mb-view"></div></div>
       </div>
-      <p class="headline" id="headline"></p>
-      <div class="ask panel"><p>Ask about the day</p><div class="asks" id="board-asks"></div><form class="ask-line" id="board-ask"><input id="board-text" maxlength="80" autocomplete="off" aria-label="Your question about the day" placeholder="Or type your own"><button class="btn" type="submit">Ask</button></form><p class="answer" id="answer" hidden></p></div>
-      <div class="board" id="board"></div>
-      <div class="hidden-list" id="hidden-list" hidden></div>
       <p class="fine">Rebuilt for this site with an invented bakery chain.</p>
     </section>
     <section class="real p-board" aria-labelledby="real-title">
@@ -85,13 +89,14 @@
       <ul>
         <li><h3>Locked until you ask</h3><p>Cards can’t move by accident, and Cancel puts everything back.</p></li>
         <li><h3>Two layouts, same numbers</h3><p>Some people want a summary and others want rows.</p></li>
-        <li><h3>Answers show their source</h3><p>Each answer points at the card it came from.</p></li>
+        <li><h3>Answers show their source</h3><p>Each answer opens the chart it came from.</p></li>
       </ul>
     </section>
     <a class="next p-keeps" href="keeps.html"><span class="wrap"><span>Next project</span><strong>Keeps</strong></span></a>
   </main>
   <div class="sr-only" id="live" role="status" aria-live="polite"></div>
   <script src="js/kit.js" defer></script>
+  <script src="js/app.js" defer></script>
   <script src="js/board.js" defer></script>
   <script src="js/real.js" defer></script>
   <script src="js/morph.js" defer></script>
