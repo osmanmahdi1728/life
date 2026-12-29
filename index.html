@@ -30,6 +30,7 @@
   <header class="top wrap">
     <a class="name" href="#main">Osman Mahdi</a>
     <nav aria-label="Main">
+        <a class="roomy" href="#legal">Legal</a>
         <a href="#work">Work</a>
         <a href="#experience">Experience</a>
         <a href="#templates">Templates</a>
@@ -47,7 +48,14 @@
         <div class="hero-acts"><a class="btn" href="mailto:osman.mahdi@outlook.com">Email Osman</a><a class="btn quiet" href="resume.html">Read my resume</a></div>
       </div>
       <nav class="index" aria-label="Projects">
-        <div class="group">
+        <div class="group g-legal">
+          <p id="g-law">Legal</p>
+          <ul aria-labelledby="g-law">
+            <li><a class="chip p-read" href="second-read.html"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M2 4h52v7H2zM2 45h34v7H2z"/><path d="M2 18h52v20H2z" fill="#fff"/><path d="M8 24.5h40v7H8z"/></svg><span>Second Read</span></a></li>
+            <li><a class="chip p-sync" href="matter-sync.html"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M2 12h34V3l18 14-18 14v-9H2zM54 34H20v-9L2 39l18 14v-9h34z"/></svg><span>Matter Sync</span></a></li>
+          </ul>
+        </div>
+        <div class="group g-ent">
           <p id="g-ent">Enterprise</p>
           <ul aria-labelledby="g-ent">
             <li><a class="chip p-desk" href="desk.html"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M2 2h14v14H2zM20 2h14v14H20zM38 2h14v14H38zM2 21h14v14H2zM20 21h14v14H20zM2 40h14v14H2z"/></svg><span>Dispatch Desk</span></a></li>
@@ -56,7 +64,7 @@
             <li><a class="chip p-board" href="board.html"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M2 30h14v24H2zM21 4h14v50H21zM40 18h14v36H40z"/></svg><span>Morning Board</span></a></li>
           </ul>
         </div>
-        <div class="group">
+        <div class="group g-per">
           <p id="g-per">Personal</p>
           <ul aria-labelledby="g-per">
             <li><a class="chip p-keeps" href="keeps.html"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="14" cy="14" r="11"/><circle cx="42" cy="14" r="11"/><circle cx="14" cy="42" r="11"/><circle cx="42" cy="42" r="9.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4"/></svg><span>Keeps</span></a></li>
@@ -67,12 +75,91 @@
       </nav>
     </section>
 
+    <section class="work-section legal" id="legal" aria-labelledby="legal-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="legal-title">Legal</h2>
+          <p>Two tools for law firms that use AI, designed around Legora. One checks the answers. The other gets the firm’s clients and matters in, and keeps them right.</p>
+        </div>
+
+        <article class="law p-read" aria-labelledby="law-read">
+          <div class="law-top">
+            <div class="law-text">
+              <h3 id="law-read">Second Read</h3>
+              <p>AI fills a review table in minutes, then a lawyer has to trust it. Second Read compares every answer with the contract and shows only the ones that need a look.</p>
+              <ul>
+                <li>Invented quotes and changed words</li>
+                <li>Wrong numbers, places and clauses</li>
+                <li>Exceptions that were left out</li>
+                <li>A “No” when the clause is there</li>
+              </ul>
+              <div class="law-acts"><a class="btn" href="second-read.html">See how it works</a><a class="btn quiet" href="second-read-demo.html">Open the demo</a></div>
+              <p class="ask">Real design and full product available on inquiry. <a href="mailto:osman.mahdi@outlook.com?subject=Second%20Read">Email me</a></p>
+            </div>
+            <a class="law-shot" href="second-read.html" aria-label="See how Second Read works"><img src="shots/read-1.webp" width="2880" height="1800" alt="A table of 14 contracts and 8 questions with some answers in yellow, beside the contract with the matching sentence in yellow." loading="lazy" decoding="async"></a>
+          </div>
+          <dl class="law-facts">
+            <div><dt>answers to read, out of 112</dt><dd>28</dd></div>
+            <div><dt>of the mistakes I planted were caught</dt><dd>95%</dd></div>
+            <div><dt>test contracts it had never seen</dt><dd>103</dd></div>
+            <div><dt>missed clauses still gets through</dt><dd>1 in 7</dd></div>
+          </dl>
+        </article>
+
+        <div class="law-try">
+          <div>
+            <h3>Try to fool it</h3>
+            <p>Here’s one sentence from a real contract, and the quote an AI might give you. Change the quote and see if it’s caught. This runs two of the five checks.</p>
+            <blockquote id="law-passage">This Agreement will for all purposes be governed by and interpreted in accordance with the laws of the State of California without giving effect to any conflict of laws principles that require the application of the laws of a different state.</blockquote>
+          </div>
+          <div>
+            <label for="law-quote">The AI’s quote</label>
+            <textarea id="law-quote" rows="6" maxlength="600" spellcheck="false" autocomplete="off"></textarea>
+            <div class="tricks">
+              <button type="button" class="btn quiet" data-trick="word">Change a word</button>
+              <button type="button" class="btn quiet" data-trick="place">Change the state</button>
+              <button type="button" class="btn quiet" data-trick="cut">Cut the ending</button>
+              <button type="button" class="btn quiet" data-trick="invent">Make one up</button>
+              <button type="button" class="link" data-trick="back">Put it back</button>
+            </div>
+            <p class="law-out" id="law-out" role="status"></p>
+          </div>
+        </div>
+
+        <article class="law flip p-sync" aria-labelledby="law-sync">
+          <div class="law-top">
+            <div class="law-text">
+              <h3 id="law-sync">Matter Sync</h3>
+              <p>Every night it compares the firm’s file with Legora. Clear changes go through after one approval. The ones that could hurt a firm wait for a person.</p>
+              <ul>
+                <li>Matters that moved to another client</li>
+                <li>Restricted names that must stay private</li>
+                <li>Files that were cut short</li>
+                <li>A setup plan for each IT team</li>
+              </ul>
+              <div class="law-acts"><a class="btn light" href="matter-sync.html">See how it works</a><a class="btn quiet" href="matter-sync-demo.html">Open the demo</a></div>
+              <p class="ask">Real design and full product available on inquiry. <a href="mailto:osman.mahdi@outlook.com?subject=Matter%20Sync">Email me</a></p>
+            </div>
+            <a class="law-shot" href="matter-sync.html" aria-label="See how Matter Sync works"><img src="shots/sync-1.webp" width="2880" height="1800" alt="A list of 14 matters waiting for a decision, beside one that changed client, with the firm’s record and Legora’s." loading="lazy" decoding="async"></a>
+          </div>
+          <dl class="law-facts">
+            <div><dt>matters compared in one run</dt><dd>2,412</dd></div>
+            <div><dt>stopped for a person to decide</dt><dd>14</dd></div>
+            <div><dt>hard situations passed in tests</dt><dd>14 of 14</dd></div>
+            <div><dt>matters deleted, ever</dt><dd>0</dd></div>
+          </dl>
+        </article>
+        <p class="law-note">The contracts are public filings from <a href="https://www.atticusprojectai.org/cuad" rel="noopener">CUAD</a>, and the law firm is invented. Legora wasn’t involved, and neither tool has been connected to a Legora account.</p>
+      </div>
+    </section>
+
     <section class="case p-waz" id="deployment" aria-labelledby="dep-title">
       <div class="wrap">
         <div class="case-text">
           <h2 id="dep-title">Wazihealth, from an idea to a pilot</h2>
           <p>I co-founded Wazihealth so patients can ask for insurance approval by WhatsApp or voice. I built it, then more than 50 people tried it in a lab in Djibouti.</p>
           <a class="btn" href="wazihealth.html#deployment">See what broke and how I fixed it</a>
+          <p class="ask">Real design and full product available on inquiry. <a href="mailto:osman.mahdi@outlook.com?subject=Wazihealth">Email me</a></p>
         </div>
         <a class="case-shot" href="wazihealth.html" aria-label="Try the Wazihealth demo"><img src="shots/waz.webp" width="1920" height="1200" alt="A patient’s phone beside the insurer’s screen, where a visit waits for a yes or a no."></a>
       </div>
@@ -231,7 +318,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="per-title">Personal projects</h2>
-          <p>Two products I built on my own.</p>
+          <p>Two products I built on my own. Real design and full product available on inquiry.</p>
         </div>
         <div class="cards two-up">
           <a class="card tall p-keeps" href="keeps.html">
@@ -250,7 +337,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="tem-title">Templates</h2>
-          <p>Working starting points for four kinds of business. The companies are invented.</p>
+          <p>Working starting points for four kinds of business. The companies are invented. Real design and full product available on inquiry.</p>
         </div>
         <div class="cards two-up">
           <a class="card p-freight" href="logistics.html">
@@ -271,6 +358,7 @@
           </a>
         </div>
         <a class="btn" href="widgets.html">Try twenty small widgets</a>
+        <p class="ask">Want one fitted to your business? <a href="mailto:osman.mahdi@outlook.com?subject=Templates">Email me</a></p>
       </div>
     </section>
 
@@ -280,6 +368,7 @@
     <div class="wrap">
       <h2>Email me</h2>
       <a class="mail" href="mailto:osman.mahdi@outlook.com">osman.mahdi@outlook.com</a>
+      <p class="offer">For the legal tools, personal projects and templates, the real design and full product are available on inquiry.</p>
       <p>I work in English and French, and get by in Spanish. You can also find me on <a href="https://www.linkedin.com/in/osman-mahdi" rel="noopener">LinkedIn</a>.</p>
       <p><a href="privacy.html">Privacy and terms</a></p>
     </div>
@@ -291,6 +380,7 @@
   <script src="js/hello.js" defer></script>
   <script src="js/try.js" defer></script>
   <script src="js/home.js" defer></script>
+  <script src="js/legal.js" defer></script>
   <script src="js/morph.js" defer></script>
 </body>
 </html>

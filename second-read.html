@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <!-- Remove this line when the site is ready to be found. -->
+  <meta name="robots" content="noindex">
+  <title>Second Read: checks AI answers against the contract, by Osman Mahdi</title>
+  <meta name="description" content="Second Read checks every answer in a contract review table against the contract, and shows the lawyer only the ones that need a look. Try to fool it.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Osman Mahdi">
+  <meta property="og:title" content="Second Read: checks AI answers against the contract, by Osman Mahdi">
+  <meta property="og:description" content="Second Read checks every answer in a contract review table against the contract, and shows the lawyer only the ones that need a look. Try to fool it.">
+  <meta property="og:url" content="https://osmanmahdi-portfolio.vercel.app/second-read.html">
+  <meta property="og:image" content="https://osmanmahdi-portfolio.vercel.app/share/second-read.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffe14f">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/legal.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bar p-read">
+    <header class="top wrap">
+      <a class="name" href="index.html">Osman Mahdi</a>
+      <nav aria-label="Main">
+        <a class="roomy" href="index.html#legal" aria-current="true">Legal</a>
+        <a href="index.html#work">Work</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#templates">Templates</a>
+        <a href="widgets.html">Widgets</a>
+        <a href="resume.html">Resume</a>
+      </nav>
+    </header>
+  </div>
+  <main id="main" tabindex="-1">
+    <div class="head p-read"><div class="wrap head-in">
+      <h1>Second Read</h1>
+      <div>
+        <p class="lead">AI can fill a contract review table in minutes, then a lawyer has to check it. Second Read compares every answer with the contract and shows only the ones that need a look. I built it with Legora’s review tables in mind.</p>
+        <div class="links"><a class="btn" href="second-read-demo.html">Open the demo</a><a class="btn quiet" href="second-read-demo.html#try">Try to fool it</a></div>
+        <p class="ask">Real design and full product available on inquiry. <a href="mailto:osman.mahdi@outlook.com?subject=Second%20Read">Email me</a></p>
+      </div>
+    </div></div>
+    <section class="real p-read" aria-labelledby="real-title">
+      <div class="wrap">
+        <div class="real-head"><h2 id="real-title">Which answers can I trust?</h2><p>Yellow means “read this”, in the table and in the contract. The contracts are real public filings. I wrote the answers and planted the mistakes.</p></div>
+        <div class="real-body">
+          <div class="real-tabs" role="tablist" aria-orientation="vertical" aria-labelledby="real-title">
+            <button type="button" role="tab" id="real-t1" aria-controls="real-1" aria-selected="true"><strong>Read 28, not 112</strong><span>The answer, its quote and the matching passage sit side by side.</span></button>
+            <button type="button" role="tab" id="real-t2" aria-controls="real-2" aria-selected="false" tabindex="-1"><strong>Try to fool it</strong><span>Change any answer or quote. The check runs again as you type.</span></button>
+            <button type="button" role="tab" id="real-t3" aria-controls="real-3" aria-selected="false" tabindex="-1"><strong>See what it missed</strong><span>The score lists the planted mistakes it caught and the ones that got through.</span></button>
+          </div>
+          <div class="real-views">
+            <div class="real-view" role="tabpanel" id="real-1" aria-labelledby="real-t1"><a href="shots/read-1.webp" aria-label="Open full size: Read 28, not 112"><img src="shots/read-1.webp" width="2880" height="1800" alt="A table of 14 contracts and 8 questions with some answers in yellow, beside a contract with the matching sentence in yellow."></a></div>
+            <div class="real-view" role="tabpanel" id="real-2" aria-labelledby="real-t2" hidden><a href="shots/read-2.webp" aria-label="Open full size: Try to fool it"><img src="shots/read-2.webp" width="2880" height="1800" alt="An edited quote marked “Needs a look” because it no longer matches the contract." loading="lazy" decoding="async"></a></div>
+            <div class="real-view" role="tabpanel" id="real-3" aria-labelledby="real-t3" hidden><a href="shots/read-3.webp" aria-label="Open full size: See what it missed"><img src="shots/read-3.webp" width="2880" height="1800" alt="The score panel, with the planted mistakes it found and the ones it missed." loading="lazy" decoding="async"></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="story p-read" aria-labelledby="story-title">
+      <div class="wrap">
+        <h2 id="story-title">The problem</h2>
+        <p class="problem">A wrong answer in a review table looks exactly like a right one. If the lawyer rereads every contract to be safe, the time saved is gone.</p>
+        <h2>How it works</h2>
+        <ol class="flow">
+          <li><h3>Find the quote</h3><p>Is the quoted sentence really in the contract, word for word?</p><span class="who">Software</span></li>
+          <li><h3>Match the question</h3><p>Is the quote about what was asked? For a “No”, does any passage look like the clause?</p><span class="who">Small trained model</span></li>
+          <li><h3>Check the details</h3><p>Are the numbers and places in the quote? Does the contract go on with an exception?</p><span class="who">Software</span></li>
+          <li><h3>Decide</h3><p>The lawyer reads the passage and says if the answer is right.</p><span class="who">Person</span></li>
+        </ol>
+        <h2 class="big-h">It caught 95% of the mistakes I planted</h2>
+        <p class="after">I tested it on 103 contracts it had never seen, with 2,480 mistakes planted over 20 runs.</p>
+        <div class="table-wrap"><table class="access scores">
+          <thead><tr><th scope="col">The mistake</th><th scope="col">Caught</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Quotes a clause from another contract</th><td>100%</td></tr>
+            <tr><th scope="row">Changes a word in the quote</th><td>100%</td></tr>
+            <tr><th scope="row">Gets a number or place wrong</th><td>99%</td></tr>
+            <tr><th scope="row">Leaves out the exception</th><td>97%</td></tr>
+            <tr><th scope="row">Quotes the wrong clause</th><td>88%</td></tr>
+            <tr><th scope="row">Says no when the clause is there</th><td>85%</td></tr>
+          </tbody>
+        </table></div>
+        <div class="limits">
+          <div><h2>What a lawyer would see</h2><p>It cleared 77% of the table. Before the check, 15% of the answers were wrong. Among those it cleared, 1% were. It also stopped 10% of the right answers.</p></div>
+          <div><h2>What it can’t do</h2><p>About 1 in 7 missed clauses still gets through, so a cleared “No” isn’t proof. It isn’t legal advice.</p></div>
+          <div><h2>What’s next</h2><p>A real model’s mistakes may be harder to catch than mine. The next test is on real answers, judged by a lawyer.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Three decisions behind it</h2>
+      <ul>
+        <li><h3>No language model checks the answers</h3><p>It’s rules and a small model I trained on 388 other contracts. It runs in the browser and sends nothing.</p></li>
+        <li><h3>The checker never sees the answer key</h3><p>It only gets the contract’s text. One of the tests makes sure of it.</p></li>
+        <li><h3>It shows where it’s weak</h3><p>The demo lists the mistakes it missed, so nobody trusts it more than they should.</p></li>
+      </ul>
+    </section>
+    <section class="sync" id="matter-sync" aria-labelledby="sync-title">
+      <div class="wrap">
+        <div class="sync-text">
+          <h2 id="sync-title">Matter Sync gets the firm ready</h2>
+          <p>Before lawyers can use a tool like Legora, the firm’s clients and matters have to be in it. Matter Sync sends the clear changes and stops on the risky ones, like a matter that moved to another client. It never deletes anything.</p>
+          <p>The firm is invented. The sync runs against a stand-in I wrote from Legora’s public API docs.</p>
+          <a class="btn light" href="matter-sync.html">See Matter Sync</a>
+        </div>
+        <a class="sync-shot" href="matter-sync.html" aria-label="See Matter Sync"><img src="shots/sync-1.webp" width="2880" height="1800" alt="A list of 14 matters waiting for a decision, beside one that changed client, with the firm’s record and Legora’s." loading="lazy" decoding="async"></a>
+      </div>
+    </section>
+    <section class="wrap credits" aria-labelledby="credits-title">
+      <h2 id="credits-title">Sources</h2>
+      <p>The contracts and labels come from <a href="https://www.atticusprojectai.org/cuad" rel="noopener">CUAD</a> by The Atticus Project, under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. I removed signature pages, email addresses and phone numbers, and tidied the spacing. The answers and mistakes shown are mine and say nothing about the companies named.</p>
+      <p>Legora wasn’t involved in either project, and neither has been connected to a Legora account.</p>
+    </section>
+    <section class="inquire" aria-labelledby="inquire-title">
+      <div class="wrap">
+        <h2 id="inquire-title">Real design and full product available on inquiry</h2>
+        <div><p>What you see here is a demo. Tell me what your team needs and I’ll show you the complete version.</p><a class="btn light" href="mailto:osman.mahdi@outlook.com?subject=Second%20Read">Ask about Second Read</a></div>
+      </div>
+    </section>
+    <a class="next p-sync" href="matter-sync.html"><span class="wrap"><span>Next project</span><strong>Matter Sync</strong></span></a>
+  </main>
+  <footer class="foot"><div class="wrap">
+    <p>Osman Mahdi, Montréal</p>
+    <a href="mailto:osman.mahdi@outlook.com">osman.mahdi@outlook.com</a>
+    <a href="https://www.linkedin.com/in/osman-mahdi" rel="noopener">LinkedIn</a>
+    <a href="privacy.html">Privacy and terms</a>
+  </div></footer>
+  <div class="sr-only" id="live" role="status" aria-live="polite"></div>
+  <script src="js/kit.js" defer></script>
+  <script src="js/real.js" defer></script>
+  <script src="js/morph.js" defer></script>
+</body>
+</html>

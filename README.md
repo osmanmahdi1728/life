@@ -1,6 +1,6 @@
 # Osman Mahdi: portfolio
 
-A portfolio with working demos of seven projects, split into enterprise and personal work, plus a small trained model, four industry templates and twenty widgets. Plain HTML, CSS and JavaScript, with no build step, no dependencies and no tracking.
+A portfolio with working demos of nine projects, split into legal, enterprise and personal work, plus a small trained model, four industry templates and twenty widgets. Plain HTML, CSS and JavaScript, with no build step, no dependencies and no tracking.
 
 ## Run it
 
@@ -14,7 +14,7 @@ Then open http://127.0.0.1:8900.
 
 | File | What it holds |
 | --- | --- |
-| `index.html` | Home: the Wazihealth story, enterprise work, the model, experience, how I work, personal projects, templates, contact |
+| `index.html` | Home: legal tools, the Wazihealth story, enterprise work, the model, experience, how I work, personal projects, templates, contact |
 | `desk.html`, `guide.html`, `ready.html`, `board.html` | Enterprise cases: a demo rebuilt for this site, then screens of the real app |
 | `desk-system.html`, `js/system.js` | How Dispatch Desk is built: one order step by step, with systems you can switch off |
 | `messages.html`, `js/messages.js`, `js/reader*.js` | Message Desk, a small model that reads customer messages in the browser |
@@ -22,6 +22,9 @@ Then open http://127.0.0.1:8900.
 | `resume.html`, `Osman-Mahdi-Resume.pdf` | The resume. The PDF is this page, printed |
 | `privacy.html`, `404.html`, `robots.txt`, `sitemap.xml`, `vercel.json`, `share/` | Privacy and terms, the missing page, search files, security headers, link previews |
 | `keeps.html`, `metacheck.html`, `wazihealth.html` | Personal cases |
+| `second-read.html`, `matter-sync.html`, `css/legal.css` | The two legal projects, designed around Legora |
+| `js/legal.js` | The quote check in the Legal section of the homepage |
+| `second-read-demo.html`, `matter-sync-demo.html` | Those two demos, one self-contained file each. They are built elsewhere and copied here with a link back added, so add it again after a rebuild |
 | `logistics.html`, `healthcare.html`, `real-estate.html`, `internal-platform.html` | Industry templates with invented companies. Scripts are `js/freight.js`, `js/clinic.js`, `js/homes.js` and `js/commons.js`, each with a style file of the same name in `css/`. `js/city.js` and `js/driver.js` are the streets and the driver’s view, and `js/floor.js` is the floor plan |
 | `widgets.html`, `widgets.css`, `js/widgets.js` | Small tools. Any block with `data-widget` gets one |
 | `js/widgets-more.js` | Eight more tools and the filter, loaded only on `widgets.html` |
@@ -42,7 +45,7 @@ Every case page has the same parts: the demo (then the real screens, for enterpr
 
 Each project has one color, set in `styles.css` and used on its block, its card and its page.
 
-All names, orders and requests in the demos are invented.
+All names, orders and requests in the demos are invented, except the contracts in Second Read: real public filings from CUAD v1 by The Atticus Project, CC BY 4.0.
 
 Tabs, filters and open pages are kept in the address, so a link or a refresh comes back to them (`App.recall`, `App.remember`).
 

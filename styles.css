@@ -40,6 +40,8 @@
 .p-keeps { --p: #f3bccb; --p-ink: #121211; }
 .p-meta { --p: #17181c; --p-ink: #ffffff; }
 .p-waz { --p: #a5dcc2; --p-ink: #121211; }
+.p-read { --p: #ffe14f; --p-ink: #121211; }
+.p-sync { --p: #14513f; --p-ink: #ffffff; }
 .p-freight { --p: #d3ec58; --p-ink: #121211; }
 .p-clinic { --p: #174f57; --p-ink: #ffffff; }
 .p-homes { --p: #6b1f33; --p-ink: #ffffff; }
@@ -76,6 +78,8 @@ main:focus { outline: none; }
 .top .name { font-weight: 600; }
 .top a[aria-current] { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 2px; }
 .top nav { display: flex; gap: 2rem; }
+
+@media (max-width: 760px) { .top nav .roomy { display: none; } }
 
 /* Buttons */
 .btn {
@@ -175,6 +179,14 @@ input[type=range] { display: block; width: 100%; margin: 0; height: 44px; accent
 .next:hover strong { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .14em; }
 .next:focus-visible { outline-color: var(--p-ink); outline-offset: -10px; }
 
+/* What a visitor can ask for: one line where it fits, and one block near the end of each project. */
+.ask { margin-top: 1.25rem; font-weight: 500; line-height: 1.45; }
+.ask a { white-space: nowrap; color: inherit; font-weight: 600; text-underline-offset: .25em; }
+.inquire { padding-block: clamp(3rem, 6vw, 5rem); background: var(--dark); color: var(--on-dark); }
+.inquire .wrap { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 5vw, 5rem); align-items: end; }
+.inquire h2 { font-size: clamp(2rem, 4vw, 3.6rem); font-stretch: 112%; line-height: 1.03; letter-spacing: -.042em; }
+.inquire p { margin-bottom: 1.25rem; color: var(--on-dark-muted); font-size: 1.15rem; line-height: 1.45; }
+
 /* The last lines of every page */
 .foot .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2rem; padding-block: 1.25rem; } .foot p { margin-right: auto; } .foot a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-underline-offset: .25em; }
 
@@ -203,7 +215,7 @@ input[type=range] { display: block; width: 100%; margin: 0; height: 44px; accent
   ::view-transition-group(project) { animation-duration: .45s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
 }
 @media (max-width: 900px) {
-  .head-in, .notes ul, .real-head, .real-body { grid-template-columns: minmax(0, 1fr); }
+  .head-in, .notes ul, .real-head, .real-body, .inquire .wrap { grid-template-columns: minmax(0, 1fr); }
   .flow li, .pairs > div { grid-template-columns: minmax(0, 1fr); }
   .limits { grid-template-columns: minmax(0, 1fr); }
 }

@@ -1,0 +1,37 @@
+/* Second Read and Matter Sync: the two project pages. Both demos carry their own styles. */
+.head .links { margin-top: 1.5rem; }
+.p-read .btn.quiet:hover { background: rgb(18 18 17 / .08); }
+.head.p-sync .btn.quiet { color: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .55); }
+.head.p-sync .btn.quiet:hover { background: rgb(255 255 255 / .12); }
+.p-sync .btn:focus-visible { outline-color: #fff; }
+.real .wrap { width: min(100% - 3rem, 80rem); }
+.real { margin-top: 0; padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+
+.scores { max-width: 44rem; }
+.scores th:last-child, .scores td { padding-right: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.scores td { font-weight: 600; }
+.scores tbody th { font-weight: 400; }
+
+/* The way from Second Read to Matter Sync */
+.sync { background: #14513f; color: #fff; overflow: hidden; }
+.sync .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.sync-text { padding-block: clamp(3rem, 7vw, 6rem); }
+.sync h2 { font-size: clamp(1.9rem, 3.3vw, 3rem); line-height: 1.05; letter-spacing: -.035em; }
+.sync p { margin-top: 1.1rem; font-size: 1.15rem; line-height: 1.45; }
+.sync .btn { margin-top: 1.6rem; }
+.sync-shot { align-self: end; display: block; margin-right: calc((100vw - min(100vw - 3rem, 80rem)) / -2); border-radius: 18px 0 0 0; overflow: hidden; }
+.sync-shot:focus-visible { outline-offset: -4px; outline-color: #121211; }
+.sync-shot img { display: block; width: 100%; height: auto; }
+
+.credits { padding-block: clamp(2.5rem, 5vw, 4rem); }
+.credits h2 { font-size: 1.0625rem; }
+.credits p { max-width: 48rem; margin-top: .6rem; color: var(--fg-muted); }
+.credits a { color: var(--fg); text-underline-offset: .25em; }
+
+@media (max-width: 900px) {
+  .sync .wrap { grid-template-columns: minmax(0, 1fr); }
+  .sync-text { padding-bottom: 0; }
+}
+@media (max-width: 560px) {
+  .real .wrap { width: calc(100% - 2.5rem); }
+}
