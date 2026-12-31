@@ -206,7 +206,7 @@ const City = (() => {
     }
     const near = (x, y, far) => Math.abs(x - view.x) < far && Math.abs(y - view.y) < far;
     function words(text, x, y, options = {}) {
-      g.font = `${options.bold ? 600 : 500} ${options.size || 14}px "Mona Sans", system-ui, sans-serif`;
+      g.font = `${options.bold ? 600 : 500} ${options.size || 14}px "Bricolage Grotesque", system-ui, sans-serif`;
       g.textAlign = options.align || 'center'; g.textBaseline = 'middle';
       g.lineWidth = 4; g.lineJoin = 'round'; g.strokeStyle = '#fff'; g.fillStyle = options.color || COLORS.ink;
       g.strokeText(text, x, y); g.fillText(text, x, y);

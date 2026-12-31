@@ -44,7 +44,7 @@ Then open http://127.0.0.1:8900.
 | `js/morph.js` | The block you click grows into the next page's header |
 | `js/kit.js` | Helpers shared by the project demos |
 | `js/hello.js` | Personal links: `?hi=Sam` greets Sam |
-| `fonts/` | Mona Sans, and Geist for Executive Dashboard. Both are under the SIL Open Font License |
+| `fonts/` | Bricolage Grotesque, and Geist for Executive Dashboard. Both are under the SIL Open Font License |
 
 Every case page has the same parts: the demo (then the real screens, for enterprise), the problem, how it works and who does each step, where AI fits, how it’s tested, what it can’t do, and three decisions. The four templates have only the demo, the problem and how I’d fit it to a business. Message Sorter runs a trained model, and the other demos run on fixed rules, all in the browser. Nothing typed is sent or saved.
 

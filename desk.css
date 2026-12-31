@@ -3,7 +3,7 @@
 .dk, .dk-dialog {
   --canvas: oklch(.958 .003 80); --card: #fff; --well: oklch(.965 .003 80); --on: oklch(.945 .003 80); --line: rgb(20 20 30 / .085); --edge: rgb(20 20 30 / .16); --ink: oklch(.2 .006 270); --ink-2: oklch(.36 .008 270); --soft: oklch(.46 .008 270);
   --teal: oklch(.39 .066 188); --mint: oklch(.94 .032 185); --empty: oklch(.915 .004 80);
-  --good: oklch(.62 .14 155); --blue: oklch(.6 .13 250); --wait: oklch(.76 .15 72); --bad: oklch(.6 .2 25); --violet: oklch(.58 .16 295);
+  --good: oklch(.62 .14 155); --blue: oklch(.6 .13 250); --wait: oklch(.76 .15 72); --bad: oklch(.6 .2 25);
   --good-bg: oklch(.95 .045 160); --good-ink: oklch(.41 .1 157); --warn-bg: oklch(.955 .065 90); --warn-ink: oklch(.44 .09 70); --bad-bg: oklch(.95 .03 20); --bad-ink: oklch(.48 .18 25);
   --lift: 0 0 0 1px rgb(20 20 30 / .075), 0 1px 2px rgb(20 20 30 / .04), 0 8px 20px -14px rgb(20 20 30 / .16);
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;

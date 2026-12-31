@@ -1,9 +1,9 @@
 /* Shared by every page: tokens, header, buttons, small parts, project page shell. */
 @font-face {
-  font-family: "Mona Sans";
-  src: url("fonts/mona-sans.woff2") format("woff2");
-  font-weight: 300 800;
-  font-stretch: 75% 125%;
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
   font-display: swap;
 }
 
@@ -46,7 +46,7 @@
 .p-clinic { --p: #174f57; --p-ink: #ffffff; }
 .p-homes { --p: #6b1f33; --p-ink: #ffffff; }
 .p-mail { --p: #ffc49b; --p-ink: #121211; }
-.p-platform { --p: #c9bdf4; --p-ink: #121211; }
+.p-platform { --p: #e8dcc3; --p-ink: #121211; }
 .p-commons { --p: #1f3f8f; --p-ink: #ffffff; }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -55,7 +55,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font: 400 1.0625rem/1.5 "Mona Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 400 1.0625rem/1.5 "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, p, ul, ol, dl, dd, fieldset, blockquote { margin: 0; padding: 0; }
@@ -156,7 +156,7 @@ input[type=range] { display: block; width: 100%; margin: 0; height: 44px; accent
 .bar { background: var(--p); color: var(--p-ink); }
 .head { background: var(--p); color: var(--p-ink); padding-bottom: clamp(2rem, 3.5vw, 3rem); view-transition-name: project; }
 .head-in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem clamp(1.5rem, 5vw, 5rem); align-items: end; padding-top: clamp(1.5rem, 3vw, 2.75rem); }
-.head h1 { font-size: clamp(2.9rem, 7vw, 6.25rem); line-height: .95; letter-spacing: -.045em; font-stretch: 112%; margin-left: -.04em; }
+.head h1 { font-size: clamp(2.9rem, 7vw, 6.25rem); line-height: .95; letter-spacing: -.028em; margin-left: -.04em; }
 .head .lead { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.45; }
 .demo { padding-block: clamp(1.5rem, 3vw, 2.5rem) 0; }
 .stage h2, .trail h2 { font-size: 1.2rem; line-height: 1.3; }
@@ -171,14 +171,14 @@ input[type=range] { display: block; width: 100%; margin: 0; height: 44px; accent
 .flow p, .pairs dd { font-size: 1.15rem; line-height: 1.45; }
 .who { color: var(--fg-muted); }
 .pairs { margin-top: 1rem; } .pairs > div { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); }
-.story .big-h { font-size: clamp(1.9rem, 3.3vw, 3rem); line-height: 1.05; letter-spacing: -.035em; } .story * + .big-h { margin-top: clamp(3.5rem, 7vw, 6rem); }
+.story .big-h { font-size: clamp(1.9rem, 3.3vw, 3rem); line-height: 1.05; letter-spacing: -.028em; } .story * + .big-h { margin-top: clamp(3.5rem, 7vw, 6rem); }
 .table-wrap { margin-top: 1.25rem; overflow-x: auto; }
 .access { width: 100%; border-collapse: collapse; font-size: 1.15rem; line-height: 1.4; text-align: left; } .access th, .access td { padding: .9rem 2rem .9rem 0; vertical-align: top; } .access thead th { color: var(--fg-muted); font-size: 1.0625rem; font-weight: 400; } .access tbody th { font-weight: 600; } .access tbody tr { border-top: 1px solid var(--line); }
 .after { margin-top: 1rem; font-size: 1.15rem; }
 .limits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem clamp(1.5rem, 4vw, 4rem); margin-top: clamp(3rem, 6vw, 5rem); }
 .limits p { margin-top: .75rem; max-width: 36rem; font-size: 1.15rem; line-height: 1.45; }
 .notes { padding-block: clamp(4rem, 8vw, 7rem); }
-.notes h2 { font-size: clamp(1.9rem, 3.3vw, 3rem); line-height: 1.05; letter-spacing: -.035em; }
+.notes h2 { font-size: clamp(1.9rem, 3.3vw, 3rem); line-height: 1.05; letter-spacing: -.028em; }
 .notes ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 4vw, 4rem); margin-top: 2.25rem; }
 .notes h3 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -.015em; }
 .notes li p { margin-top: .5rem; color: var(--fg-muted); }
@@ -186,7 +186,7 @@ input[type=range] { display: block; width: 100%; margin: 0; height: 44px; accent
 .next { display: block; padding-block: clamp(2rem, 4vw, 3.25rem); background: var(--p); color: var(--p-ink); text-decoration: none; }
 .next .wrap { display: block; }
 .next span span { display: block; }
-.next strong { display: block; font-size: clamp(2.2rem, 5vw, 4.25rem); font-weight: 600; font-stretch: 112%; line-height: 1.05; letter-spacing: -.04em; }
+.next strong { display: block; font-size: clamp(2.2rem, 5vw, 4.25rem); font-weight: 600; line-height: 1.05; letter-spacing: -.028em; }
 .next:hover strong { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .14em; }
 .next:focus-visible { outline-color: var(--p-ink); outline-offset: -10px; }
 
@@ -195,7 +195,7 @@ input[type=range] { display: block; width: 100%; margin: 0; height: 44px; accent
 .ask a { white-space: nowrap; color: inherit; font-weight: 600; text-underline-offset: .25em; }
 .inquire { padding-block: clamp(3rem, 6vw, 5rem); background: var(--dark); color: var(--on-dark); }
 .inquire .wrap { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 5vw, 5rem); align-items: end; }
-.inquire h2 { font-size: clamp(2rem, 4vw, 3.6rem); font-stretch: 112%; line-height: 1.03; letter-spacing: -.042em; }
+.inquire h2 { font-size: clamp(2rem, 4vw, 3.6rem); line-height: 1.03; letter-spacing: -.028em; }
 .inquire p { margin-bottom: 1.25rem; color: var(--on-dark-muted); font-size: 1.15rem; line-height: 1.45; }
 
 /* The last lines of every page */
@@ -212,7 +212,7 @@ input[type=range] { display: block; width: 100%; margin: 0; height: 44px; accent
 .real .wrap { width: min(100% - 3rem, 92rem); }
 .real + .story { margin-top: 0; }
 .real-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem clamp(1.5rem, 5vw, 5rem); align-items: end; margin-top: .6rem; }
-.real-head h2 { font-size: clamp(2.4rem, 5.4vw, 4.75rem); font-stretch: 112%; line-height: 1; letter-spacing: -.045em; }
+.real-head h2 { font-size: clamp(2.4rem, 5.4vw, 4.75rem); line-height: 1; letter-spacing: -.028em; }
 .real-head p { max-width: 38rem; font-size: 1.15rem; line-height: 1.45; }
 .real-body { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: clamp(1.25rem, 2.5vw, 2.5rem); margin-top: clamp(2rem, 4vw, 3.25rem); }
 .real-tabs { display: flex; flex-direction: column; gap: .5rem; }
