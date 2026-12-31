@@ -1,4 +1,4 @@
-/* Next Up: calm teal, one big number. Red only for urgent, amber only for a room being cleaned. */
+/* Patient Queue: calm teal, one big number. Red only for urgent, amber only for a room being cleaned. */
 .cl { --win: #edf2f1; --rule: #d9e2e0; --hover: #eef4f3; --on: #dbe8e6; --soft: #4b5f60; --edge-in: #728a8b; --ink: #0f2427; --go: #174f57; --go-hover: #22666f; --a: #174f57; --a-ink: #fff; --tabs: 4; min-height: 50rem; }
 .cl-top { display: grid; grid-template-columns: minmax(0, 1fr) 11.5rem 15rem; gap: 1rem; }
 .cl-next { display: grid; align-items: center; min-height: 10.5rem; padding: 1.3rem 1.5rem; border-radius: 18px; background: #174f57; color: #fff; }

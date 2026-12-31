@@ -1,4 +1,4 @@
-/* Keeps: warm paper and forest green, like the real one. The phone on the right is the customer's. */
+/* Loyalty Cards: warm paper and forest green, like the real one. The phone on the right is the customer's. */
 .kp { --win: #f3eadc; --side: #fbf6ec; --card: #fffaf2; --raise: #fff; --ink: #1c1914; --soft: #635b50; --rule: #e6dac8; --hover: #f3eadc; --on: #ecdfcb; --edge-in: #8f8576; --a: #2f463c; --a-ink: #fffaf2; --go: #2f463c; --go-hover: #3f5b4f; --col: #dccdb6;
   grid-template-columns: 13.5rem minmax(0, 1fr) 23.5rem; min-height: 50rem; }
 .kp-customer { display: grid; justify-items: center; align-content: start; gap: .9rem; padding: 1.25rem 1.5rem 1.75rem; background: #2b4439; color: #f3eadc; }

@@ -6,12 +6,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <!-- Remove this line when the site is ready to be found. -->
   <meta name="robots" content="noindex">
-  <title>Dot: on-screen guide for new staff, by Osman Mahdi</title>
-  <meta name="description" content="Help pages make people read, switch back and hunt for the button. Dot flies to the right control, circles it and waits for your click. Ask it something, then teach it an answer.">
+  <title>Desktop Assistant: shows you where to click, or does it for you, by Osman Mahdi</title>
+  <meta name="description" content="A small stingray that lives on your desktop. It points at the right button and waits for your click, or does the job while you watch. It asks before anything you can’t undo.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Osman Mahdi">
-  <meta property="og:title" content="Dot: on-screen guide for new staff, by Osman Mahdi">
-  <meta property="og:description" content="Help pages make people read, switch back and hunt for the button. Dot flies to the right control, circles it and waits for your click. Ask it something, then teach it an answer.">
+  <meta property="og:title" content="Desktop Assistant: shows you where to click, or does it for you, by Osman Mahdi">
+  <meta property="og:description" content="A small stingray that lives on your desktop. It points at the right button and waits for your click, or does the job while you watch. It asks before anything you can’t undo.">
   <meta property="og:url" content="https://osmanmahdi-portfolio.vercel.app/guide.html">
   <meta property="og:image" content="https://osmanmahdi-portfolio.vercel.app/share/guide.jpg">
   <meta property="og:image:width" content="1200">
@@ -23,8 +23,7 @@
   <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="app.css">
-  <link rel="stylesheet" href="desk.css">
-  <link rel="stylesheet" href="css/guide.css">
+  <link rel="stylesheet" href="css/assistant.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -34,82 +33,45 @@
       <nav aria-label="Main">
         <a href="index.html#work" aria-current="true">Work</a>
         <a href="index.html#experience">Experience</a>
-        <a class="roomy" href="index.html#personal">Personal</a>
+        <a href="index.html#personal">Personal</a>
         <a href="index.html#templates">Templates</a>
         <a href="widgets.html">Widgets</a>
         <a href="resume.html">Resume</a>
       </nav>
+      <a class="top-mail" href="index.html#contact">Contact me</a>
     </header>
   </div>
   <main id="main" tabindex="-1">
     <div class="head p-guide"><div class="wrap head-in">
-      <h1>Dot</h1>
-      <div><p class="lead">Dot flies to the right place, circles it and waits for your click. Ask it something, then teach it an answer. Here it sits on Dispatch Desk, with invented data.</p><p class="ask">Walkthrough of the design available on inquiry. <a href="mailto:osman.mahdi@outlook.com?subject=Dot">Email me</a></p></div>
+      <h1>Desktop Assistant</h1>
+      <div><p class="lead">It lives on your computer, shows you where to click, or does the job while you watch. Touch anything and it stops. Try it on this pretend desktop. The people and emails are invented.</p><p class="ask">Walkthrough of the design available on inquiry. <a href="mailto:osman.mahdi@outlook.com?subject=Desktop%20Assistant">Email me</a></p></div>
     </div></div>
-    <section class="wrap demo" aria-label="Working demo">
-      <div class="gy" id="stage">
-        <div class="dk panel" data-closed>
-          <aside class="dk-side">
-            <p class="dk-brand"><i aria-hidden="true"></i><span><strong>Dispatch Desk</strong>Coordinator</span></p>
-            <nav aria-label="Dispatch Desk"><ul id="dk-nav"></ul></nav>
-            <div>
-              <p class="dk-label">Workflows</p>
-              <div class="dk-flow">
-                <div class="dk-flow-top"><p><strong>Check deliveries</strong><span id="check-note">12 min ago</span></p><button id="check" type="button" aria-label="Check all deliveries now"></button></div>
-                <ol id="chain"><li>Tickets</li><li>Orders</li><li>Media</li><li>Client</li></ol>
-                <button id="chase" type="button"><span><strong>Chase content</strong><span id="chase-note"></span></span></button>
-              </div>
-            </div>
-            <div class="dk-end">
-              <div class="dk-health"><p>On track <strong id="dk-ready"></strong></p><div id="dk-runs" aria-hidden="true"></div></div>
-              <p class="dk-user"><i aria-hidden="true">AM</i><span><strong>Alex Morgan</strong>Invented data</span></p>
-              <button class="link" id="restart" type="button">Start over</button>
-            </div>
-          </aside>
-          <div class="dk-main">
-            <div class="dk-search">
-              <span id="dk-search-icon"></span>
-              <input id="find" type="search" maxlength="40" autocomplete="off" placeholder="Search deliveries, clients, decisions" aria-label="Search deliveries, clients and decisions" aria-controls="found">
-              <kbd aria-hidden="true">⌘K</kbd>
-              <ul id="found" hidden></ul>
-            </div>
-            <div class="dk-view v-today" id="dk-view"></div>
-          </div>
+    <section class="demo" aria-label="Working demo">
+      <div class="as" id="as">
+        <div class="as-bar"><strong id="as-app">Mail</strong><button id="as-restart" type="button">Start over</button><time>Tue 12 Jan, 9:41 AM</time></div>
+        <div class="as-tabs" role="group" aria-label="Apps"><button type="button" data-at="tab-mail">Mail</button><button type="button" data-at="tab-calendar">Calendar</button><button type="button" data-at="tab-notes">Notes</button></div>
+        <section class="win w-notes" id="w-notes" aria-labelledby="t-notes"><header><i></i><i></i><i></i><h3 id="t-notes">Notes</h3></header><div class="as-notes"><p data-at="note-desk">Printer is by the stairs</p><p data-at="note-wifi">Wi-Fi password: <span class="as-secret">blue-lantern-42</span></p></div></section>
+        <section class="win w-calendar" id="w-calendar" aria-labelledby="t-calendar"><header><i></i><i></i><i></i><h3 id="t-calendar">Calendar</h3></header><div id="calendar"></div></section>
+        <section class="win w-mail" id="w-mail" aria-labelledby="t-mail"><header><i></i><i></i><i></i><h3 id="t-mail">Mail</h3></header><div id="mail"></div></section>
+        <aside class="as-rail" id="as-rail" aria-label="Jobs in the background" hidden><ul id="as-jobs"></ul></aside>
+        <section class="as-result" id="as-result" aria-label="Result" hidden></section>
+        <div class="as-dock">
+          <p class="as-heard" id="as-heard"></p>
+          <div class="as-panel" id="as-panel"></div>
+          <form class="as-form" id="as-form"><input id="as-text" maxlength="90" autocomplete="off" aria-label="Ask the assistant" placeholder="Ask, or give it a job"><button id="as-voice" type="button" aria-label="Read answers out loud" aria-pressed="false" hidden></button><button id="as-go" type="submit" aria-label="Send"></button></form>
         </div>
-        <div class="ring" id="ring" hidden></div>
-        <div class="ray-fly home" id="dot" aria-hidden="true"><svg class="ray" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-38 24 24)"><path class="tail" d="M24 36C24 43 28 44 26 51"/><path class="tail" d="M24 36C24 43 28 44 26 51"/><path class="body" d="M24 6C29 6 32 11 36 14C40 17 46 18 49 24C41 24 33 27 28 36C26 39 22 39 20 36C15 27 7 24 -1 24C2 18 8 17 12 14C16 11 19 6 24 6Z"/><path class="wing" d="M34 16C38 18 42 19 45 22C39 22 34 24 30 28C33 24 34 20 34 16Z"/><circle class="spot" cx="9" cy="20.5" r="1.3"/><circle class="spot" cx="13.5" cy="22.5" r="1.1"/><circle class="eye" cx="20" cy="15" r="2.4"/><circle class="eye" cx="28" cy="15" r="2.4"/><path class="smile" d="M21 21C22.5 23 25.5 23 27 21"/></g></svg></div>
-        <p class="bubble" id="bubble" hidden></p>
-        <div class="g-dock">
-          <div class="g-panel" id="panel">
-            <p id="dot-says"></p>
-            <div id="ask-box">
-              <div class="asks" id="asks" role="group" aria-label="Ask Dot"></div>
-              <form class="g-ask" id="ask-form"><input id="ask-text" maxlength="90" autocomplete="off" aria-label="Your question for Dot" placeholder="Ask Dot"><button id="ask-go" type="submit" aria-label="Send"></button></form>
-            </div>
-            <form class="g-teach" id="teach" hidden>
-              <strong id="teach-title"></strong>
-              <div class="g-teach-row"><input id="teach-say" maxlength="110" autocomplete="off" aria-label="What should Dot say?" placeholder="What should Dot say?"><button class="btn" id="teach-go" type="submit">Pick what to point at</button><button class="btn quiet" id="teach-cancel" type="button">Cancel</button></div>
-            </form>
-          </div>
-          <button id="launch" type="button" aria-label="Ask Dot" aria-expanded="true" aria-controls="panel"><svg class="ray" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-38 24 24)"><path class="tail" d="M24 36C24 43 28 44 26 51"/><path class="tail" d="M24 36C24 43 28 44 26 51"/><path class="body" d="M24 6C29 6 32 11 36 14C40 17 46 18 49 24C41 24 33 27 28 36C26 39 22 39 20 36C15 27 7 24 -1 24C2 18 8 17 12 14C16 11 19 6 24 6Z"/><path class="wing" d="M34 16C38 18 42 19 45 22C39 22 34 24 30 28C33 24 34 20 34 16Z"/><circle class="spot" cx="9" cy="20.5" r="1.3"/><circle class="spot" cx="13.5" cy="22.5" r="1.1"/><circle class="eye" cx="20" cy="15" r="2.4"/><circle class="eye" cx="28" cy="15" r="2.4"/><path class="smile" d="M21 21C22.5 23 25.5 23 27 21"/></g></svg></button>
-        </div>
+        <div class="as-ring" id="as-ring" hidden></div>
+        <p class="as-bubble" id="as-bubble" hidden></p>
+        <svg class="as-ray" id="as-ray" viewBox="-60 -50 120 110" aria-hidden="true"><defs><linearGradient id="as-silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9bac2"/></linearGradient></defs><path d="M0-26C-4-36-12-38-20-35C-38-28-50-12-57 0C-38-1-18 6-5 20L-1.500 55L1.500 55L5 20C18 6 38-1 57 0C50-12 38-28 20-35C12-38 4-36 0-26Z"/></svg>
       </div>
-      <dialog id="approve" class="dk-dialog" aria-labelledby="approve-title"></dialog>
-      <dialog id="sheet" class="dk-dialog" aria-labelledby="sheet-title"></dialog>
-    </section>
-    <section class="real p-guide" aria-labelledby="real-title">
-      <div class="wrap">
-        <div class="real-head"><h2 id="real-title">Where do I click?</h2><p>Dot has no screen of its own. It sits on top of an app people already use, so nobody has to leave their work to get help. Here it’s on Dispatch Desk.</p></div>
-        <div class="real-body">
-          <div class="real-tabs" role="tablist" aria-orientation="vertical" aria-labelledby="real-title">
-            <button type="button" role="tab" id="real-t1" aria-controls="real-1" aria-selected="true"><strong>Ask where to start</strong><span>It flies to the right place and says why, in one line.</span></button>
-            <button type="button" role="tab" id="real-t2" aria-controls="real-2" aria-selected="false" tabindex="-1"><strong>Ask who you’re waiting on</strong><span>It scrolls there itself, then points.</span></button>
-          </div>
-          <div class="real-views">
-            <div class="real-view" role="tabpanel" id="real-1" aria-labelledby="real-t1"><a href="shots/guide-2.webp" aria-label="Open full size: Ask where to start"><img src="shots/guide-2.webp" width="2880" height="1800" alt="Dot, a small stingray, points at the first decision in Dispatch Desk and says to start there." loading="lazy" decoding="async"></a></div>
-            <div class="real-view" role="tabpanel" id="real-2" aria-labelledby="real-t2" hidden><a href="shots/guide-1.webp" aria-label="Open full size: Ask who you’re waiting on"><img src="shots/guide-1.webp" width="2880" height="1800" alt="Dot points at the Who owes what card, which lists four people and what each one owes." loading="lazy" decoding="async"></a></div>
-          </div>
-        </div>
+      <div class="show-me" role="group" aria-labelledby="show-title">
+        <h2 id="show-title">Try it</h2>
+        <button type="button" data-show="show" aria-pressed="false"><strong>Show me where to click</strong><span>It points and waits for you.</span></button>
+        <button type="button" data-show="do" aria-pressed="false"><strong>Do it for me</strong><span>It moves a meeting and writes the email.</span></button>
+        <button type="button" data-show="risky" aria-pressed="false"><strong>Ask before it deletes</strong><span>Anything you can’t undo needs a yes.</span></button>
+        <button type="button" data-show="back" aria-pressed="false"><strong>Work in the background</strong><span>Two jobs at once while you carry on.</span></button>
+        <button type="button" data-show="see" aria-pressed="false"><strong>What can it see?</strong><span>It reads the screen and hides passwords.</span></button>
+        <button type="button" data-show="teach" aria-pressed="false"><strong>Teach it an answer</strong><span>For what it doesn’t know yet.</span></button>
       </div>
     </section>
     <section class="story p-guide" aria-labelledby="story-title">
@@ -120,8 +82,8 @@
         <ol class="flow">
           <li><h3>Listen</h3><p>You ask by typing or out loud.</p><span class="who">AI</span></li>
           <li><h3>Look</h3><p>It reads the buttons on the screen and hides passwords.</p><span class="who">Software</span></li>
-          <li><h3>Point</h3><p>It flies to the right one and says why.</p><span class="who">Software, then AI</span></li>
-          <li><h3>Wait</h3><p>You click. Then it shows the next step.</p><span class="who">Person</span></li>
+          <li><h3>Show or do</h3><p>It points and waits for your click. Or it shows a plan, then clicks and types itself.</p><span class="who">Software, then AI</span></li>
+          <li><h3>Say yes</h3><p>Sending, deleting and paying always wait for you.</p><span class="who">Person</span></li>
         </ol>
         <div class="limits">
           <div><h2>Where AI fits</h2><p>What people taught it comes first, then a written guide for the app. A model answers only when neither one does.</p></div>
@@ -133,32 +95,31 @@
     <section class="wrap notes" aria-labelledby="notes-title">
       <h2 id="notes-title">Three decisions behind it</h2>
       <ul>
-        <li><h3>You do the clicking</h3><p>People remember what they did themselves.</p></li>
-        <li><h3>It moves when you move</h3><p>Each step waits for your action. There is no timer.</p></li>
-        <li><h3>It says when it doesn’t know</h3><p>A wrong guess sends people to the wrong button, so Dot stops there.</p></li>
+        <li><h3>Touch anything and it stops</h3><p>Your mouse and keyboard always win. It remembers the step, so it can carry on.</p></li>
+        <li><h3>Code decides what’s risky</h3><p>The rule that asks before a send or a delete isn’t left to the AI.</p></li>
+        <li><h3>It says when it doesn’t know</h3><p>A wrong guess sends people to the wrong button, so it stops and offers to learn.</p></li>
       </ul>
     </section>
     <section class="inquire" aria-labelledby="inquire-title">
       <div class="wrap">
         <h2 id="inquire-title">Want to see how it was designed?</h2>
-        <div><p>This page shows a rebuilt demo and screens with names and data changed. I can walk you through the decisions behind it.</p><a class="btn light" href="mailto:osman.mahdi@outlook.com?subject=Dot">Ask about Dot</a></div>
+        <div><p>This page shows a rebuilt demo. I can walk you through the decisions behind it.</p><a class="btn light" href="mailto:osman.mahdi@outlook.com?subject=Desktop%20Assistant">Ask about it</a></div>
       </div>
     </section>
-    <a class="next p-ready" href="ready.html"><span class="wrap"><span>Next project</span><strong>Ready Check</strong></span></a>
+    <a class="next p-ready" href="ready.html"><span class="wrap"><span>Next project</span><strong>Launch Checklist</strong></span></a>
   </main>
   <footer class="foot"><div class="wrap">
     <p>Osman Mahdi, Montréal</p>
     <a href="mailto:osman.mahdi@outlook.com">osman.mahdi@outlook.com</a>
+    <a href="tel:+15799571728">579-957-1728</a>
     <a href="https://www.linkedin.com/in/osman-mahdi" rel="noopener">LinkedIn</a>
     <a href="privacy.html">Privacy and terms</a>
   </div></footer>
   <div class="sr-only" id="live" role="status" aria-live="polite"></div>
   <script src="js/kit.js" defer></script>
   <script src="js/app.js" defer></script>
-  <script src="js/desk.js" defer></script>
-  <script src="js/crew.js" defer></script>
-  <script src="js/guide.js" defer></script>
-  <script src="js/real.js" defer></script>
+  <script src="js/assistant.js" defer></script>
   <script src="js/morph.js" defer></script>
+  <script src="js/page.js" defer></script>
 </body>
 </html>

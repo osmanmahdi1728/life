@@ -1,4 +1,4 @@
-// Commons: a template for a company's own AI workspace. The company, the people and the agents are invented.
+// Agent Permissions: a template for a company's own AI workspace. The company, the people and the agents are invented.
 // Approvals, runs and tests share one state: say yes on Home and the run that was waiting moves on.
 (() => {
   const { $, el, button } = Kit;
@@ -126,7 +126,7 @@
     Object.assign(input, { type: 'text', id: 'co-ask', value: asked, placeholder: 'What do you need done?', autocomplete: 'off' });
     input.addEventListener('input', () => { asked = input.value; });
     const form = h('form', 'co-ask', input, (() => { const b = button('', () => {}, 'co-send'); b.type = 'submit'; b.setAttribute('aria-label', 'Ask'); b.append(icon('up')); return b; })());
-    form.addEventListener('submit', (event) => { event.preventDefault(); ask(input.value); });
+    form.addEventListener('submit', (event) => { event.preventDefault(); if (input.value.trim()) ask(input.value); else input.focus(); });
     const label = el('label', 'sr-only', 'What do you need done?'); label.htmlFor = 'co-ask';
     const a = plan?.who && AGENTS[plan.who];
     const under = !plan ? h('div', 'co-ideas', ...JOBS.filter((j) => j.text).map((j) => button(j.text, () => ask(j.text), '')))

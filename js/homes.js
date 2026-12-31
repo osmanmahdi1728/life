@@ -1,4 +1,4 @@
-// Doorstep: a template for estate agents. The agency, the homes and the callers are invented.
+// Property Manager: a template for estate agents. The agency, the homes and the callers are invented.
 // The call is written ahead, but who answers, when it hands over and which homes are left all follow from your choices.
 (() => {
   const { $, el, button } = Kit;

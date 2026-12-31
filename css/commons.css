@@ -1,4 +1,4 @@
-/* Commons: cool paper, one strong blue, and a colored mark for each agent. */
+/* Agent Permissions: cool paper, one strong blue, and a colored mark for each agent. */
 .co { --win: #eef1f7; --rule: #dde2ec; --hover: #f1f4fa; --on: #dfe6f5; --soft: #4d566b; --edge-in: #78829a; --ink: #111a33; --go: #1f3f8f; --go-hover: #2c51ad; --tabs: 5; --a: #1f3f8f; --a-ink: #fff; min-height: 48rem; }
 .co-mark { flex: none; width: 2.6rem; height: 2.6rem; } 
 .co-who { display: flex; align-items: center; gap: .8rem; }

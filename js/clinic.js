@@ -1,4 +1,4 @@
-// Next Up: a template for a clinic. The clinic, the staff and the patients are invented.
+// Patient Queue: a template for a clinic. The clinic, the staff and the patients are invented.
 // One rule picks who is next and says why. The same rule, run forward, gives the waiting times on the wall.
 (() => {
   const { $, el, button } = Kit;

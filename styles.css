@@ -46,10 +46,11 @@
 .p-clinic { --p: #174f57; --p-ink: #ffffff; }
 .p-homes { --p: #6b1f33; --p-ink: #ffffff; }
 .p-mail { --p: #ffc49b; --p-ink: #121211; }
+.p-platform { --p: #c9bdf4; --p-ink: #121211; }
 .p-commons { --p: #1f3f8f; --p-ink: #ffffff; }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
@@ -71,15 +72,24 @@ button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 main:focus { outline: none; }
 
-/* Header */
-.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 72px; }
-.top a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; font-weight: 500; }
-.top a:hover { text-decoration: underline; text-underline-offset: .35em; }
-.top .name { font-weight: 600; }
-.top a[aria-current] { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 2px; }
-.top nav { display: flex; gap: 2rem; }
-
-@media (max-width: 760px) { .top nav .roomy { display: none; } }
+/* The menu floats over every page. */
+.bar { min-height: 92px; }
+.top {
+  position: fixed; z-index: 30; top: .9rem; left: 50%; translate: -50%; display: flex; align-items: center; gap: 1.25rem; width: max-content; max-width: calc(100% - 1.5rem); min-height: 56px; padding: 0 .4rem 0 1.35rem;
+  border-radius: 99px; background: rgb(255 255 255 / .78); color: var(--fg); box-shadow: 0 0 0 1px rgb(18 18 17 / .08), 0 14px 38px -14px rgb(18 18 17 / .35); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6); view-transition-name: menu;
+}
+.top a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; font-weight: 500; white-space: nowrap; }
+.top .name { font-weight: 600; } .top .name:hover { text-decoration: underline; text-underline-offset: .35em; }
+.top nav { display: flex; } .top nav a { padding: 0 .85rem; border-radius: 99px; transition: background-color .2s; } .top nav a:hover { background: rgb(18 18 17 / .07); } .top nav a[aria-current] { background: rgb(18 18 17 / .1); }
+.top .top-mail { padding: 0 1.2rem; border-radius: 99px; background: var(--fg); color: #fff; transition: background-color .2s; } .top .top-mail:hover { background: #3a3a37; } .top .top-mail:focus-visible { outline-color: var(--fg); }
+.top-menu { display: none; min-height: 44px; padding: 0 1rem; border: 0; border-radius: 99px; background: none; font-weight: 500; cursor: pointer; } .top-menu:hover { background: rgb(18 18 17 / .07); }
+@media (max-width: 940px) {
+  .top { gap: .25rem; } .top nav a { padding-inline: .6rem; } .top:not(.js) nav { overflow-x: auto; }
+  .top.js .top-menu { display: block; margin-left: .75rem; }
+  .top.js nav { position: absolute; top: calc(100% + .5rem); left: 0; right: 0; display: grid; padding: .5rem; border-radius: 24px; background: #fff; box-shadow: var(--shadow); } .top.js:not(.open) nav { display: none; } .top.js nav a { min-height: 48px; padding-inline: 1rem; font-size: 1.15rem; } .top.open nav { animation: rise .25s var(--ease); }
+}
+@media (max-width: 460px) { .top { gap: 0; padding-left: 1.1rem; } .top.js .top-menu { margin-left: auto; padding-inline: .75rem; } .top .top-mail { padding-inline: 1rem; } }
+@media (max-width: 380px) { .top { padding: 0 .3rem 0 .75rem; max-width: calc(100% - 1rem); width: calc(100% - 1rem); font-size: .9375rem; } .top.js .top-menu { padding-inline: .5rem; } .top .top-mail { padding-inline: .75rem; } }
 
 /* Buttons */
 .btn {
@@ -90,6 +100,7 @@ main:focus { outline: none; }
   font-weight: 500; text-decoration: none; cursor: pointer;
   transition: background-color .15s, transform .15s var(--ease);
 }
+:is(.hero, .case, .try, .law, .law-try, .inquire, .templates, .show-me, .know) .btn { border-radius: 99px; }
 .btn:hover { background: #343431; transform: translateY(-1px); }
 .btn:active { transform: translateY(1px) scale(.985); }
 .btn:focus-visible { outline-color: var(--fg); }
@@ -190,6 +201,12 @@ input[type=range] { display: block; width: 100%; margin: 0; height: 44px; accent
 /* The last lines of every page */
 .foot .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2rem; padding-block: 1.25rem; } .foot p { margin-right: auto; } .foot a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-underline-offset: .25em; }
 
+/* Buttons beside a live demo that jump to one part of it */
+.show-me { display: grid; gap: .35rem; } .show-me h2 { margin-bottom: .35rem; font-size: 1.0625rem; } .show-me button[data-show] { padding: .7rem .85rem; border: 0; border-radius: 13px; background: none; color: inherit; text-align: left; line-height: 1.35; cursor: pointer; transition: background-color .2s; } .show-me button[data-show]:hover { background: rgb(255 255 255 / .6); } .show-me [aria-pressed=true] { background: #fff !important; box-shadow: var(--shadow); } .show-me strong, .show-me button span { display: block; } .show-me strong { font-weight: 600; } .show-me button span { color: var(--fg-muted); font-size: .94rem; } .show-me .btn { margin-top: .6rem; }
+@media (max-width: 1250px) {
+  .show-me { order: -1; display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; margin-inline: -.25rem; padding: .25rem; } .show-me h2, .show-me button span, .show-me .btn { display: none; } .show-me button[data-show] { flex: none; min-height: 44px; padding: .4rem 1rem; box-shadow: inset 0 0 0 1px var(--edge); }
+}
+
 /* The real app: its question, then its screens. */
 .real { margin-top: clamp(3.5rem, 7vw, 6rem); padding-block: clamp(3.5rem, 7vw, 6rem); background: var(--p); color: var(--p-ink); }
 .real .wrap { width: min(100% - 3rem, 92rem); }
@@ -224,14 +241,7 @@ input[type=range] { display: block; width: 100%; margin: 0; height: 44px; accent
   /* Small screens slide across the picture, so it stays readable. */
   .real-view { overflow-x: auto; }
   .real-view a { width: 46rem; }
-  .top { flex-wrap: wrap; gap: 0 1rem; }
-  .top a { font-size: .97rem; }
-  .top nav a { font-size: .9rem; }
-  .top nav { gap: .6rem; }
   .access { font-size: 1.0625rem; } .access th, .access td { padding-right: 1rem; }
-}
-@media (max-width: 370px) {
-  .top nav { flex-wrap: wrap; gap: 0 .9rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

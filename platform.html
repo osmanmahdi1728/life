@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <!-- Remove this line when the site is ready to be found. -->
+  <meta name="robots" content="noindex">
+  <title>Internal Platform: a company’s AI workspace, by Osman Mahdi</title>
+  <meta name="description" content="A concept for the place where a whole company works with its AI agents. They prepare the work, you decide, and you can watch or take over at any time.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Osman Mahdi">
+  <meta property="og:title" content="Internal Platform: a company’s AI workspace, by Osman Mahdi">
+  <meta property="og:description" content="A concept for the place where a whole company works with its AI agents. They prepare the work, you decide, and you can watch or take over at any time.">
+  <meta property="og:url" content="https://osmanmahdi-portfolio.vercel.app/platform.html">
+  <meta property="og:image" content="https://osmanmahdi-portfolio.vercel.app/share/platform.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f0623c">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="css/platform.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bar p-platform">
+    <header class="top wrap">
+      <a class="name" href="index.html">Osman Mahdi</a>
+      <nav aria-label="Main">
+        <a href="index.html#work" aria-current="true">Work</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#personal">Personal</a>
+        <a href="index.html#templates">Templates</a>
+        <a href="widgets.html">Widgets</a>
+        <a href="resume.html">Resume</a>
+      </nav>
+      <a class="top-mail" href="index.html#contact">Contact me</a>
+    </header>
+  </div>
+  <main id="main" tabindex="-1">
+    <div class="head p-platform"><div class="wrap head-in">
+      <h1>Internal Platform</h1>
+      <div><p class="lead">A concept for the place where a whole company works with its AI agents. Use it right here, or pick something to see. The hotels and numbers are invented.</p><p class="ask">Walkthrough of the design available on inquiry. <a href="mailto:osman.mahdi@outlook.com?subject=Internal%20Platform">Email me</a></p></div>
+    </div></div>
+    <section class="demo" aria-label="Working demo">
+      <div class="bt" id="bt">
+        <aside class="bt-side">
+          <p class="bt-brand"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M5 12h9M5 17h5"/></svg></i><span><strong>Internal Platform</strong>Tidewater Hotels</span></p>
+          <button id="bt-ask" type="button">Ask a question</button>
+          <nav aria-label="Internal Platform"><ul id="bt-nav"></ul></nav>
+          <p class="bt-user"><i class="bt-face p-am" aria-hidden="true">AM</i><span><strong>Alex Morgan</strong>Invented data</span></p>
+          <button class="bt-link" id="bt-restart" type="button">Start over</button>
+        </aside>
+        <div class="bt-view" id="bt-view"></div>
+        <dialog class="bt-watch" id="bt-watch" aria-labelledby="bt-watch-title"></dialog>
+        <dialog class="bt-asker" id="bt-asker" aria-labelledby="bt-asker-title"></dialog>
+      </div>
+      <div class="show-me" role="group" aria-labelledby="show-title">
+        <h2 id="show-title">Show me</h2>
+        <button type="button" data-show="today" aria-pressed="false"><strong>Decide from one page</strong><span>Agents prepare the work. You say yes.</span></button>
+        <button type="button" data-show="watch" aria-pressed="false"><strong>Watch an agent work</strong><span>Every step it takes, as it happens.</span></button>
+        <button type="button" data-show="take" aria-pressed="false"><strong>Take over</strong><span>Do one step yourself, then hand it back.</span></button>
+        <button type="button" data-show="inbox" aria-pressed="false"><strong>One inbox</strong><span>Approvals, reviews and warnings together.</span></button>
+        <button type="button" data-show="project" aria-pressed="false"><strong>People and agents together</strong><span>One thread and one list of tasks.</span></button>
+        <button type="button" data-show="budget" aria-pressed="false"><strong>Know what it costs</strong><span>Spend, limit and test score per agent.</span></button>
+        <button type="button" data-show="make" aria-pressed="false"><strong>Make an agent</strong><span>Four steps, then watch its first job.</span></button>
+        <button class="btn quiet" id="bt-full" type="button">Open full screen</button>
+      </div>
+    </section>
+    <section class="story p-platform" aria-labelledby="story-title">
+      <div class="wrap">
+        <h2 id="story-title">The problem</h2>
+        <p class="problem">Companies give everyone an AI tool, and most people open it once. They can’t tell what it’s for, what it touched, or whether to believe it.</p>
+        <h2>How it works</h2>
+        <ol class="flow">
+          <li><h3>Prepare</h3><p>Agents do the reading, comparing and drafting before you arrive.</p><span class="who">AI</span></li>
+          <li><h3>Explain</h3><p>Each card shows what changes, where it came from and if it can be undone.</p><span class="who">Software</span></li>
+          <li><h3>Decide</h3><p>You say yes, change it, or leave it for later.</p><span class="who">Person</span></li>
+          <li><h3>Record</h3><p>Every step is kept, with who did it: the agent or you.</p><span class="who">Software</span></li>
+        </ol>
+        <div class="limits">
+          <div><h2>Where AI fits</h2><p>Reading, matching and drafting. What an agent may touch, what it may spend and when it must ask are fixed settings.</p></div>
+          <div><h2>How I’d test it</h2><p>Each agent has past cases with known answers. If it gets too many wrong, it can’t be shared.</p></div>
+          <div><h2>What it can’t do</h2><p>It’s a concept, so nothing here is connected to a real system. It also won’t fix a process nobody agrees on.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Three decisions behind it</h2>
+      <ul>
+        <li><h3>The button says what happens</h3><p>“Send 3 replies” is clearer than “Approve”.</p></li>
+        <li><h3>Hard to undo looks different</h3><p>Those can’t be cleared from the inbox. You have to open them first.</p></li>
+        <li><h3>You can always step in</h3><p>Pause it, take one step yourself, then hand it back.</p></li>
+      </ul>
+    </section>
+    <section class="inquire" aria-labelledby="inquire-title">
+      <div class="wrap">
+        <h2 id="inquire-title">Want to see how it was designed?</h2>
+        <div><p>This page shows a rebuilt demo with names and data changed. I can walk you through the decisions behind it.</p><a class="btn light" href="mailto:osman.mahdi@outlook.com?subject=Internal%20Platform">Ask about it</a></div>
+      </div>
+    </section>
+    <a class="next p-guide" href="guide.html"><span class="wrap"><span>Next project</span><strong>Desktop Assistant</strong></span></a>
+  </main>
+  <footer class="foot"><div class="wrap">
+    <p>Osman Mahdi, Montréal</p>
+    <a href="mailto:osman.mahdi@outlook.com">osman.mahdi@outlook.com</a>
+    <a href="tel:+15799571728">579-957-1728</a>
+    <a href="https://www.linkedin.com/in/osman-mahdi" rel="noopener">LinkedIn</a>
+    <a href="privacy.html">Privacy and terms</a>
+  </div></footer>
+  <div class="sr-only" id="live" role="status" aria-live="polite"></div>
+  <script src="js/kit.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/platform.js" defer></script>
+  <script src="js/morph.js" defer></script>
+  <script src="js/page.js" defer></script>
+</body>
+</html>

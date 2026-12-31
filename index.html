@@ -32,81 +32,60 @@
     <nav aria-label="Main">
         <a href="#work">Work</a>
         <a href="#experience">Experience</a>
-        <a class="roomy" href="#personal">Personal</a>
+        <a href="#personal">Personal</a>
         <a href="#templates">Templates</a>
         <a href="widgets.html">Widgets</a>
         <a href="resume.html">Resume</a>
       </nav>
+      <a class="top-mail" href="#contact">Contact me</a>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div>
-        <p class="hello" id="hello" hidden></p>
-        <h1 id="hero-title"><span class="row">I build AI tools with</span> <span class="row">the people who use them</span></h1>
-        <p class="lead">I’m an AI solutions and forward deployed engineer in Montréal, with a background in UX design. I sit with a team, find the slow part of the work, then build, test and roll out the tool.</p>
-        <div class="hero-acts"><a class="btn" href="mailto:osman.mahdi@outlook.com">Email Osman</a><a class="btn quiet" href="resume.html">Read my resume</a></div>
+    <section class="hero p-platform" id="hero" aria-labelledby="hero-title">
+      <div class="hero-scene" aria-hidden="true"><div class="hero-window" id="hero-window"><img class="on" src="shots/platform.webp" width="1920" height="1200" alt=""></div></div>
+      <div class="wrap hero-in">
+        <div>
+          <p class="hello" id="hello" hidden></p>
+          <h1 id="hero-title"><span class="row"><span>I build AI tools with</span></span> <span class="row"><span>the people who use them</span></span></h1>
+        </div>
+        <div class="hero-side">
+          <p class="lead">I’m an AI solutions and forward deployed engineer in Montréal, with a background in UX design. I find the slow part of a team’s work, then build, test and roll out the tool.</p>
+          <div class="hero-acts"><a class="btn" href="#work">See my work</a><a class="btn quiet" href="#contact">Contact me</a></div>
+        </div>
+        <div class="hero-play" id="hero-play" hidden>
+          <a class="hero-now" id="hero-now" href="platform.html"><span id="hero-name">Internal Platform</span> <span class="hero-go">Try it</span></a>
+          <div class="hero-dots" id="hero-dots" role="group" aria-label="Choose a product"></div>
+          <button class="hero-pause" id="hero-pause" type="button">Pause</button>
+        </div>
       </div>
-      <nav class="index" aria-label="Projects">
-        <div class="group g-ent">
-          <p id="g-ent">Enterprise</p>
-          <ul aria-labelledby="g-ent">
-            <li><a class="chip p-desk" href="desk.html"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M2 2h14v14H2zM20 2h14v14H20zM38 2h14v14H38zM2 21h14v14H2zM20 21h14v14H20zM2 40h14v14H2z"/></svg><span>Dispatch Desk</span></a></li>
-            <li><a class="chip p-guide" href="guide.html"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M4 4 32 9A22 22 0 1 1 9 32Z"/></svg><span>Dot</span></a></li>
-            <li><a class="chip p-ready" href="ready.html"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="none" stroke="currentColor" stroke-width="9" opacity=".3"/><path d="M28 6a22 22 0 1 1-20.9 28.8" fill="none" stroke="currentColor" stroke-width="9"/></svg><span>Ready Check</span></a></li>
-            <li><a class="chip p-board" href="board.html"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M2 30h14v24H2zM21 4h14v50H21zM40 18h14v36H40z"/></svg><span>Morning Board</span></a></li>
-          </ul>
-        </div>
-        <div class="group g-per">
-          <p id="g-per">Personal</p>
-          <ul aria-labelledby="g-per">
-            <li><a class="chip p-read" href="second-read.html"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M2 4h52v7H2zM2 45h34v7H2z"/><path d="M2 18h52v20H2z" fill="#fff"/><path d="M8 24.5h40v7H8z"/></svg><span>Second Read</span></a></li>
-            <li><a class="chip p-sync" href="matter-sync.html"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M2 12h34V3l18 14-18 14v-9H2zM54 34H20v-9L2 39l18 14v-9h34z"/></svg><span>Matter Sync</span></a></li>
-            <li><a class="chip p-keeps" href="keeps.html"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="14" cy="14" r="11"/><circle cx="42" cy="14" r="11"/><circle cx="14" cy="42" r="11"/><circle cx="42" cy="42" r="9.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4"/></svg><span>Keeps</span></a></li>
-            <li><a class="chip p-meta" href="metacheck.html"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M2 4h52v9H2zM2 24h22v9H2zM2 44h52v9H2z"/><path d="M31 25.5h21.5v6H31z" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4"/></svg><span>MetaCheck</span></a></li>
-            <li><a class="chip p-waz" href="wazihealth.html"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M20 2h16v18h18v16H36v18H20V36H2V20h18z"/></svg><span>Wazihealth</span></a></li>
-          </ul>
-        </div>
-      </nav>
     </section>
 
     <section class="with" aria-labelledby="with-title">
       <div class="wrap">
         <h2 id="with-title">Who I’ve worked with</h2>
         <ul>
-          <li><strong>Stingray</strong><span>Media, Montréal</span></li>
-          <li><strong>Wazihealth</strong><span>Health, co-founder</span></li>
-          <li><strong>ANSIE</strong><span>Government, Djibouti</span></li>
-          <li><strong>World Bank</strong><span>Partner on ANSIE projects</span></li>
-          <li><strong>Six ministries</strong><span>Government, Djibouti</span></li>
-          <li><strong>Bio-24</strong><span>Medical lab, Dakar</span></li>
+          <li><span class="logo l-stingray"><img src="art/logos/stingray.svg" width="61" height="38" alt="Stingray"></span><span class="note">Media, Montréal</span></li>
+          <li><span class="logo l-wazihealth"><img src="art/logos/wazihealth.png" width="120" height="120" alt=""><strong>Wazihealth</strong></span><span class="note">Health, co-founder</span></li>
+          <li><span class="logo l-ansie"><img src="art/logos/ansie.png" width="480" height="242" alt="ANSIE"></span><span class="note">Government, Djibouti</span></li>
+          <li><span class="logo l-world-bank"><img src="art/logos/world-bank.svg" width="312" height="63" alt="The World Bank"></span><span class="note">Partner on ANSIE projects</span></li>
+          <li><span class="logo l-bio-24"><img src="art/logos/bio-24.png" width="420" height="103" alt="Bio-24"></span><span class="note">Medical lab, Dakar</span></li>
         </ul>
       </div>
     </section>
 
-    <section class="work-section know" id="know" aria-labelledby="know-title" hidden>
+    <section class="both" id="know" aria-labelledby="both-title" hidden>
       <div class="wrap">
         <div class="section-head">
-          <h2 id="know-title">What do you want to know?</h2>
-          <p>Pick a topic and see the projects that answer it.</p>
+          <h2 id="both-title">I know the business <span class="soft">and I write the software</span></h2>
+          <p>Pick a word to see where I’ve done it.</p>
         </div>
-        <div class="know-box">
-          <ul class="know-topics" id="know-topics"></ul>
-          <svg class="know-wheel" id="know-wheel" viewBox="-500 -500 1000 345" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
-          <ul class="know-answers" id="know-answers"></ul>
+        <div class="both-map" id="both-map">
+          <svg id="both-lines" aria-hidden="true"></svg>
+          <div class="side biz"><h3 id="both-biz">The business</h3><ul aria-labelledby="both-biz"></ul></div>
+          <span class="me"><img src="art/osman-mahdi.jpg" width="400" height="400" alt="Osman Mahdi"></span>
+          <div class="side tech"><h3 id="both-tech">The software</h3><ul aria-labelledby="both-tech"></ul></div>
         </div>
-      </div>
-    </section>
-
-    <section class="case p-waz" id="deployment" aria-labelledby="dep-title">
-      <div class="wrap">
-        <div class="case-text">
-          <h2 id="dep-title">Wazihealth, from an idea to a pilot</h2>
-          <p>I co-founded Wazihealth so patients can ask for insurance approval by WhatsApp or voice. I built it, then more than 50 people tried it in a lab in Djibouti.</p>
-          <a class="btn" href="wazihealth.html#deployment">See what broke and how I fixed it</a>
-          <p class="ask">Real design and full product available on inquiry. <a href="mailto:osman.mahdi@outlook.com?subject=Wazihealth">Email me</a></p>
-        </div>
-        <a class="case-shot" href="wazihealth.html" aria-label="Try the Wazihealth demo"><img src="shots/waz.webp" width="1920" height="1200" alt="A patient’s phone beside the insurer’s screen, where a visit waits for a yes or a no."></a>
+        <ul class="both-answers" id="both-answers"></ul>
       </div>
     </section>
 
@@ -114,75 +93,67 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="ent-title">Enterprise work</h2>
-          <p>Four tools I designed and built at Stingray. The screens are real, with names and data changed.</p>
+          <p>Four tools I designed and built at Stingray, and a concept for an internal AI platform. Names and data are changed.</p>
         </div>
-        <div class="cards two-up">
+        <div class="cards two-up five">
+          <a class="card p-platform" href="platform.html">
+            <span class="card-top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M2 5h15v46H2zM22 5h32v20H22zM22 30h32v21H22z"/></svg></span><span class="card-text"><strong>Internal Platform</strong><span>A company and its AI agents, in one place</span></span><span class="go" aria-hidden="true"></span></span>
+            <span class="shot"><img src="shots/platform.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></span>
+          </a>
+          <a class="card p-guide" href="guide.html">
+            <span class="card-top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M4 4 32 9A22 22 0 1 1 9 32Z"/></svg></span><span class="card-text"><strong>Desktop Assistant</strong><span>Shows you where to click, or does it for you</span></span><span class="go" aria-hidden="true"></span></span>
+            <span class="shot"><img src="shots/assistant.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></span>
+          </a>
           <a class="card p-desk" href="desk.html">
-            <span class="card-text"><strong>Dispatch Desk</strong><span>Coordinators answer five stuck deliveries at once</span></span>
+            <span class="card-top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M2 2h14v14H2zM20 2h14v14H20zM38 2h14v14H38zM2 21h14v14H2zM20 21h14v14H20zM2 40h14v14H2z"/></svg></span><span class="card-text"><strong>Delivery Tracker</strong><span>Coordinators answer five stuck deliveries at once</span></span><span class="go" aria-hidden="true"></span></span>
             <span class="shot"><img src="shots/desk-1.webp" width="2880" height="1800" alt="" loading="lazy" decoding="async"></span>
           </a>
           <a class="card p-ready" href="ready.html">
-            <span class="card-text"><strong>Ready Check</strong><span>Project managers see what a project is missing</span></span>
+            <span class="card-top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="none" stroke="currentColor" stroke-width="9" opacity=".3"/><path d="M28 6a22 22 0 1 1-20.9 28.8" fill="none" stroke="currentColor" stroke-width="9"/></svg></span><span class="card-text"><strong>Launch Checklist</strong><span>Project managers see what a project is missing</span></span><span class="go" aria-hidden="true"></span></span>
             <span class="shot"><img src="shots/ready-2.webp" width="2880" height="1800" alt="" loading="lazy" decoding="async"></span>
           </a>
           <a class="card p-board" href="board.html">
-            <span class="card-text"><strong>Morning Board</strong><span>Leaders read what changed this month</span></span>
+            <span class="card-top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M2 30h14v24H2zM21 4h14v50H21zM40 18h14v36H40z"/></svg></span><span class="card-text"><strong>Executive Dashboard</strong><span>Leaders read what changed this month</span></span><span class="go" aria-hidden="true"></span></span>
             <span class="shot"><img src="shots/board-2.webp" width="2880" height="1800" alt="" loading="lazy" decoding="async"></span>
           </a>
-          <a class="card p-guide" href="guide.html">
-            <span class="card-text"><strong>Dot</strong><span>New staff are shown where to click</span></span>
-            <span class="shot"><img src="shots/guide-2.webp" width="2880" height="1800" alt="" loading="lazy" decoding="async"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="work-section personal" id="personal" aria-labelledby="per-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="per-title">Personal projects</h2>
+          <p>Five products I built, including Wazihealth, a health company I co-founded. Real design and full product available on inquiry.</p>
+        </div>
+        <div class="cards two-up five">
+          <a class="card p-waz" href="wazihealth.html">
+            <span class="card-top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M20 2h16v18h18v16H36v18H20V36H2V20h18z"/></svg></span><span class="card-text"><strong>Wazihealth</strong><span>Patients ask for insurance approval before the visit</span></span><span class="go" aria-hidden="true"></span></span>
+            <span class="shot"><img src="shots/waz.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></span>
+          </a>
+          <a class="card p-read" href="second-read.html">
+            <span class="card-top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M2 4h52v7H2zM2 45h34v7H2z"/><path d="M2 18h52v20H2z" fill="#fff"/><path d="M8 24.5h40v7H8z"/></svg></span><span class="card-text"><strong>Contract Checker</strong><span>A lawyer reads 28 AI answers instead of 112</span></span><span class="go" aria-hidden="true"></span></span>
+            <span class="shot"><img src="shots/read-1.webp" width="2880" height="1800" alt="" loading="lazy" decoding="async"></span>
+          </a>
+          <a class="card p-sync" href="matter-sync.html">
+            <span class="card-top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M2 12h34V3l18 14-18 14v-9H2zM54 34H20v-9L2 39l18 14v-9h34z"/></svg></span><span class="card-text"><strong>Legal Data Sync</strong><span>Keeps a law firm’s records right in Legora</span></span><span class="go" aria-hidden="true"></span></span>
+            <span class="shot"><img src="shots/sync-1.webp" width="2880" height="1800" alt="" loading="lazy" decoding="async"></span>
+          </a>
+          <a class="card p-keeps" href="keeps.html">
+            <span class="card-top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="14" cy="14" r="11"/><circle cx="42" cy="14" r="11"/><circle cx="14" cy="42" r="11"/><circle cx="42" cy="42" r="9.5" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4"/></svg></span><span class="card-text"><strong>Loyalty Cards</strong><span>A café stamp card for the wallet in your phone</span></span><span class="go" aria-hidden="true"></span></span>
+            <span class="peek"><img src="shots/keeps-phone.webp" width="1020" height="1500" alt="" loading="lazy" decoding="async"></span>
+          </a>
+          <a class="card p-meta" href="metacheck.html">
+            <span class="card-top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M2 4h52v9H2zM2 24h22v9H2zM2 44h52v9H2z"/><path d="M31 25.5h21.5v6H31z" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4"/></svg></span><span class="card-text"><strong>Royalty Checker</strong><span>Finds the gaps that cost musicians their royalties</span></span><span class="go" aria-hidden="true"></span></span>
+            <span class="peek"><img src="shots/meta-phone.webp" width="1170" height="1500" alt="" loading="lazy" decoding="async"></span>
           </a>
         </div>
       </div>
     </section>
 
-    <section class="try p-mail" id="try" aria-labelledby="try-title">
-      <div class="wrap">
-        <div>
-          <h2 id="try-title">Try a model I trained</h2>
-          <p>It reads messages for an invented delivery company, inside your browser. On 120 new messages it got 99 right.</p>
-          <a class="btn quiet" href="messages.html">See the mistakes and the full demo</a>
-        </div>
-        <form id="try-form" class="try-form" novalidate>
-          <label for="try-text">Message from a customer</label>
-          <textarea id="try-text" rows="3" maxlength="300">my couch showed up with a ripped cushion, what now</textarea>
-          <button class="btn" type="submit">Read this message</button>
-          <div id="try-out" class="try-out"></div>
-        </form>
-      </div>
-    </section>
-
-    <section class="about" id="experience" aria-labelledby="about-title">
-      <div class="wrap">
-        <h2 id="about-title">Where I’ve worked</h2>
-        <dl class="jobs">
-          <div>
-            <dt>Stingray<span>2022 to now</span></dt>
-            <dd>AI solutions specialist. I started in client onboarding, where I took partner launches live and began building AI tools. I moved into the AI role in 2026.</dd>
-          </div>
-          <div>
-            <dt>Wazihealth<span>2025 to now</span></dt>
-            <dd>Co-founder. I built the product: symptom checks, booking and insurance approval, with a screen for the patient, the clinic and the insurer.</dd>
-          </div>
-          <div>
-            <dt>ANSIE, Djibouti<span>2020 to 2021</span></dt>
-            <dd>Junior project manager at the national e-government agency. I helped draft the Digital Code, which became law in 2025, and designed the experience of the national COVID-19 vaccination passport. I also ran UX audits of public services. One was a health appointment system serving more than 400,000 people.</dd>
-          </div>
-          <div>
-            <dt>Bio-24, Dakar<span>2019 to 2020</span></dt>
-            <dd>Junior process analyst in a medical lab. I brought in a new information system and trained more than 10 people on it in three weeks.</dd>
-          </div>
-          <div>
-            <dt>Studies</dt>
-            <dd>A master’s in UX design at HEC Montréal, in progress. A bachelor’s in business technology from Concordia, 2020.</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
     <section class="skills-section" id="skills" aria-labelledby="skills-title">
       <div class="wrap">
-        <div class="how-head">
+        <div class="section-head how-head">
           <h2 id="skills-title">How I work</h2>
           <p>Five steps on one problem: returns at a bike shop. The shop is invented.</p>
         </div>
@@ -259,92 +230,31 @@
       </div>
     </section>
 
-    <section class="work-section personal" id="personal" aria-labelledby="per-title">
+    <section class="about" id="experience" aria-labelledby="about-title">
       <div class="wrap">
-        <div class="section-head">
-          <h2 id="per-title">Personal projects</h2>
-          <p>Four products I built on my own. Second Read and Matter Sync are for law firms, and designed around Legora. Real design and full product available on inquiry.</p>
-        </div>
-
-        <article class="law p-read" aria-labelledby="law-read">
-          <div class="law-top">
-            <div class="law-text">
-              <h3 id="law-read">Second Read</h3>
-              <p>AI fills a review table in minutes, then a lawyer has to trust it. Second Read compares every answer with the contract and shows only the ones that need a look.</p>
-              <ul>
-                <li>Invented quotes and changed words</li>
-                <li>Wrong numbers, places and clauses</li>
-                <li>Exceptions that were left out</li>
-                <li>A “No” when the clause is there</li>
-              </ul>
-              <div class="law-acts"><a class="btn" href="second-read.html">See how it works</a><a class="btn quiet" href="second-read-demo.html">Open the demo</a></div>
-              <p class="ask">Real design and full product available on inquiry. <a href="mailto:osman.mahdi@outlook.com?subject=Second%20Read">Email me</a></p>
-            </div>
-            <a class="law-shot" href="second-read.html" aria-label="See how Second Read works"><img src="shots/read-1.webp" width="2880" height="1800" alt="A table of 14 contracts and 8 questions with some answers in yellow, beside the contract with the matching sentence in yellow." loading="lazy" decoding="async"></a>
-          </div>
-          <dl class="law-facts">
-            <div><dt>answers to read, out of 112</dt><dd>28</dd></div>
-            <div><dt>of the mistakes I planted were caught</dt><dd>95%</dd></div>
-            <div><dt>test contracts it had never seen</dt><dd>103</dd></div>
-            <div><dt>missed clauses still gets through</dt><dd>1 in 7</dd></div>
-          </dl>
-        </article>
-
-        <div class="law-try">
+        <div class="section-head"><h2 id="about-title">Where I’ve worked</h2></div>
+        <dl class="jobs">
           <div>
-            <h3>Try to fool it</h3>
-            <p>Here’s one sentence from a real contract, and the quote an AI might give you. Change the quote and see if it’s caught. This runs two of the five checks.</p>
-            <blockquote id="law-passage">This Agreement will for all purposes be governed by and interpreted in accordance with the laws of the State of California without giving effect to any conflict of laws principles that require the application of the laws of a different state.</blockquote>
+            <dt>Stingray<span>2022 to now</span></dt>
+            <dd>AI solutions specialist. I started in client onboarding, where I took partner launches live and began building AI tools. I moved into the AI role in 2026.</dd>
           </div>
           <div>
-            <label for="law-quote">The AI’s quote</label>
-            <textarea id="law-quote" rows="6" maxlength="600" spellcheck="false" autocomplete="off"></textarea>
-            <div class="tricks">
-              <button type="button" class="btn quiet" data-trick="word">Change a word</button>
-              <button type="button" class="btn quiet" data-trick="place">Change the state</button>
-              <button type="button" class="btn quiet" data-trick="cut">Cut the ending</button>
-              <button type="button" class="btn quiet" data-trick="invent">Make one up</button>
-              <button type="button" class="link" data-trick="back">Put it back</button>
-            </div>
-            <p class="law-out" id="law-out" role="status"></p>
+            <dt>Wazihealth<span>2025 to now</span></dt>
+            <dd>Co-founder. I built the product: symptom checks, booking and insurance approval, with a screen for the patient, the clinic and the insurer.</dd>
           </div>
-        </div>
-
-        <article class="law flip p-sync" aria-labelledby="law-sync">
-          <div class="law-top">
-            <div class="law-text">
-              <h3 id="law-sync">Matter Sync</h3>
-              <p>Every night it compares the firm’s file with Legora. Clear changes go through after one approval. The ones that could hurt a firm wait for a person.</p>
-              <ul>
-                <li>Matters that moved to another client</li>
-                <li>Restricted names that must stay private</li>
-                <li>Files that were cut short</li>
-                <li>A setup plan for each IT team</li>
-              </ul>
-              <div class="law-acts"><a class="btn light" href="matter-sync.html">See how it works</a><a class="btn quiet" href="matter-sync-demo.html">Open the demo</a></div>
-              <p class="ask">Real design and full product available on inquiry. <a href="mailto:osman.mahdi@outlook.com?subject=Matter%20Sync">Email me</a></p>
-            </div>
-            <a class="law-shot" href="matter-sync.html" aria-label="See how Matter Sync works"><img src="shots/sync-1.webp" width="2880" height="1800" alt="A list of 14 matters waiting for a decision, beside one that changed client, with the firm’s record and Legora’s." loading="lazy" decoding="async"></a>
+          <div>
+            <dt>ANSIE, Djibouti<span>2020 to 2021</span></dt>
+            <dd>Junior project manager at the national e-government agency. I helped draft the Digital Code, which became law in 2025, and designed the experience of the national COVID-19 vaccination passport. I also ran UX audits of public services. One was a health appointment system serving more than 400,000 people.</dd>
           </div>
-          <dl class="law-facts">
-            <div><dt>matters compared in one run</dt><dd>2,412</dd></div>
-            <div><dt>stopped for a person to decide</dt><dd>14</dd></div>
-            <div><dt>hard situations passed in tests</dt><dd>14 of 14</dd></div>
-            <div><dt>matters deleted, ever</dt><dd>0</dd></div>
-          </dl>
-        </article>
-        <p class="law-note">The contracts are public filings from <a href="https://www.atticusprojectai.org/cuad" rel="noopener">CUAD</a>, and the law firm is invented. Legora wasn’t involved, and neither tool has been connected to a Legora account.</p>
-
-        <div class="cards two-up">
-          <a class="card tall p-keeps" href="keeps.html">
-            <span class="card-text"><strong>Keeps</strong><span>A café stamp card for the wallet in your phone</span></span>
-            <span class="peek"><img src="shots/keeps-phone.webp" width="1020" height="1500" alt="" loading="lazy" decoding="async"></span>
-          </a>
-          <a class="card tall p-meta" href="metacheck.html">
-            <span class="card-text"><strong>MetaCheck</strong><span>Finds the gaps that cost musicians their royalties</span></span>
-            <span class="peek"><img src="shots/meta-phone.webp" width="1170" height="1500" alt="" loading="lazy" decoding="async"></span>
-          </a>
-        </div>
+          <div>
+            <dt>Bio-24, Dakar<span>2019 to 2020</span></dt>
+            <dd>Junior process analyst in a medical lab. I brought in a new information system and trained more than 10 people on it in three weeks.</dd>
+          </div>
+          <div>
+            <dt>Studies</dt>
+            <dd>A master’s in UX design at HEC Montréal, in progress. A bachelor’s in business technology from Concordia, 2020.</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
@@ -354,21 +264,21 @@
           <h2 id="tem-title">Templates</h2>
           <p>Working starting points for four kinds of business. The companies are invented. Real design and full product available on inquiry.</p>
         </div>
-        <div class="cards two-up">
+        <div class="cards four">
           <a class="card p-freight" href="logistics.html">
-            <span class="card-text"><strong>Logistics</strong><span>Reroute a truck, then drive it turn by turn</span></span>
+            <span class="card-top"><span class="card-text"><strong>Logistics</strong><span>Reroute a truck, then drive it turn by turn</span></span><span class="go" aria-hidden="true"></span></span>
             <span class="shot"><img src="shots/logistics.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></span>
           </a>
           <a class="card p-clinic" href="healthcare.html">
-            <span class="card-text"><strong>Healthcare</strong><span>Call the next patient, and see it from their phone</span></span>
+            <span class="card-top"><span class="card-text"><strong>Healthcare</strong><span>Call the next patient, and see it from their phone</span></span><span class="go" aria-hidden="true"></span></span>
             <span class="shot"><img src="shots/healthcare.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></span>
           </a>
           <a class="card p-homes" href="real-estate.html">
-            <span class="card-text"><strong>Real estate</strong><span>Take over a call, then check that the sofa fits</span></span>
+            <span class="card-top"><span class="card-text"><strong>Real estate</strong><span>Take over a call, then check that the sofa fits</span></span><span class="go" aria-hidden="true"></span></span>
             <span class="shot"><img src="shots/real-estate.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></span>
           </a>
           <a class="card p-commons" href="internal-platform.html">
-            <span class="card-text"><strong>Internal platform</strong><span>Decide what each AI agent may touch</span></span>
+            <span class="card-top"><span class="card-text"><strong>Agent permissions</strong><span>Decide what each AI agent may touch</span></span><span class="go" aria-hidden="true"></span></span>
             <span class="shot"><img src="shots/internal-platform.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></span>
           </a>
         </div>
@@ -381,8 +291,9 @@
 
   <footer class="close" id="contact">
     <div class="wrap">
-      <h2>Email me</h2>
+      <h2>Contact me</h2>
       <a class="mail" href="mailto:osman.mahdi@outlook.com">osman.mahdi@outlook.com</a>
+      <a class="mail" href="tel:+15799571728">579-957-1728</a>
       <p class="offer">For the personal projects and templates, the real design and full product are available on inquiry.</p>
       <p>I work in English and French, and get by in Spanish. You can also find me on <a href="https://www.linkedin.com/in/osman-mahdi" rel="noopener">LinkedIn</a>.</p>
       <p><a href="privacy.html">Privacy and terms</a></p>
@@ -391,12 +302,12 @@
 
   <div class="sr-only" id="live" role="status" aria-live="polite"></div>
   <script src="js/kit.js" defer></script>
+  <script src="js/hero.js" defer></script>
   <script src="js/dial.js" defer></script>
   <script src="js/hello.js" defer></script>
-  <script src="js/try.js" defer></script>
   <script src="js/home.js" defer></script>
-  <script src="js/know.js" defer></script>
-  <script src="js/legal.js" defer></script>
+  <script src="js/both.js" defer></script>
   <script src="js/morph.js" defer></script>
+  <script src="js/page.js" defer></script>
 </body>
 </html>

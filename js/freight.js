@@ -1,4 +1,4 @@
-// Waybill: a template for a delivery company. The city, the trucks and the customers are invented.
+// Route Planner: a template for a delivery company. The city, the trucks and the customers are invented.
 // Move the time and every truck moves with it. A closed bridge makes one late, unless you accept the detour.
 (() => {
   const { $, el, button } = Kit;

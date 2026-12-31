@@ -1,4 +1,4 @@
-// Morning Board: a leadership dashboard that opens with the answer. It follows the layout of the real one.
+// Executive Dashboard: a leadership dashboard that opens with the answer. It follows the layout of the real one.
 // The channels, platforms and every number are invented, and everything below is worked out from them.
 (() => {
   const { $, el, button, say } = Kit;
@@ -162,7 +162,7 @@
   }
   function askBox() {
     const input = key(el('input'), 'ask');
-    Object.assign(input, { maxLength: 80, autocomplete: 'off', placeholder: 'Ask Morning Board about TV…' });
+    Object.assign(input, { maxLength: 80, autocomplete: 'off', placeholder: 'Ask about TV…' });
     input.setAttribute('aria-label', 'Your question');
     const go = el('button', 'mb-send');
     go.type = 'submit';
@@ -226,7 +226,7 @@
     heard: { title: 'Channels heard', size: 4, draw: () => h('section', 'mb-card', top('target', 'Channels heard', `${LIVE} live`), h('p', 'mb-big', `${Math.round((m().heard / LIVE) * 100)}%`, el('span', '', `${m().heard} reporting`)), ticks(m().heard / LIVE, 32), foot(`${LIVE - m().heard} not reporting`, 'Channels', goChannels, 'go-heard')) },
     trend: { title: 'Listening trend', size: 8, draw: () => h('section', 'mb-card', h('div', 'mb-top', badge('wave'), el('h3', '', 'Listening trend'), el('span', 'mb-note', 'Last 60 days')), lineChart(until(TOTAL, 60)), split(),
       h('dl', 'mb-facts', h('div', '', el('dt', '', 'Big 3 share'), el('dd', '', `${Math.round((m().platforms.reduce((a, b) => a + b, 0) / m().total) * 100)}%`)), h('div', '', el('dt', '', 'Regions up'), el('dd', growing() > 2 ? 'good' : 'bad', `${growing()} of ${regions().length}`)), h('div', '', el('dt', '', 'Top channel'), el('dd', '', ranked()[0].name))), foot('', 'Open channels', goChannels, 'go-trend')) },
-    insight: { title: 'Insight', size: 4, draw: () => h('section', 'mb-card mb-insight', h('div', 'mb-orb-row', h('span', 'mb-orb', icon('sparkle')), h('p', '', el('h3', '', 'Morning Board insight'), el('span', '', m().range))),
+    insight: { title: 'Insight', size: 4, draw: () => h('section', 'mb-card mb-insight', h('div', 'mb-orb-row', h('span', 'mb-orb', icon('sparkle')), h('p', '', el('h3', '', 'Insight'), el('span', '', m().range))),
       said ? reply() : h('div', 'mb-story', h('div', 'mb-row', badge(change() < 0 ? 'fall' : 'rise', change() < 0 ? 'bad' : 'good'), h('p', '', el('strong', '', `TV listening is ${moved(change())}`), el('small', '', `${short(m().total)} h/day vs last month`))), el('p', '', `${fastest().name} leads the channels (+${shift(fastest())}%). ${lead().name} grows fastest of the big three (${lead().up > 0 ? '+' : ''}${lead().up}%).`)),
       h('div', 'mb-chips', ...ASKS.map((item) => press(item.q, `ask-${item.q}`, () => answer(item.q), ''))), askBox()) },
     needs: { title: 'Needs you', size: 4, draw: flagCard },

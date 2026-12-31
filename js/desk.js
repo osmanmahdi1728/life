@@ -1,4 +1,4 @@
-// Dispatch Desk: the whole working day of an invented TV delivery team. Every view reads the same deliveries,
+// Delivery Tracker: the whole working day of an invented TV delivery team. Every view reads the same deliveries,
 // so an answer given in one place shows everywhere. Nothing is sent or saved.
 const Desk = (() => {
   const { $, el, button, say } = Kit;
@@ -169,7 +169,7 @@ const Desk = (() => {
     const title = el('h2', '', decision.title(batch.length));
     title.id = 'approve-title';
     dialog.replaceChildren(
-      h('div', 'ap-bar', h('i', 'dk-logo', icon('truck')), el('span', '', 'Dispatch Desk wants to make a change'), el('span', 'sim', 'Simulated'), shut),
+      h('div', 'ap-bar', h('i', 'dk-logo', icon('truck')), el('span', '', 'Delivery Tracker wants to make a change'), el('span', 'sim', 'Simulated'), shut),
       h('div', 'ap-body', ...[
         h('div', 'ap-top', title, el('span', `risk ${decision.risk === 'High risk' ? 'high' : ''}`, decision.risk)),
         decision.warning ? h('p', `ap-warn ${decision.risk === 'High risk' ? 'high' : ''}`, icon('alert'), decision.warning) : null,

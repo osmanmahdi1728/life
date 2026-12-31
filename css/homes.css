@@ -1,4 +1,4 @@
-/* Doorstep: warm paper and a deep wine red. The house fronts carry the color. */
+/* Property Manager: warm paper and a deep wine red. The house fronts carry the color. */
 .ho { --win: #f4eee6; --rule: #e8dfd3; --hover: #f8f2ea; --on: #f1e2dc; --soft: #665750; --edge-in: #92807a; --ink: #2a1318; --go: #6b1f33; --go-hover: #862b43; --a: #6b1f33; --a-ink: #fff; --tabs: 3; min-height: 51rem; }
 .ho-front { display: block; width: 100%; height: 100%; }
 .ho-calls { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1rem; align-items: start; } .ho-col { display: grid; gap: 1rem; min-width: 0; }

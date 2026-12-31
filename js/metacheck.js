@@ -1,4 +1,4 @@
-// MetaCheck: a browser version of the real app's rules (validator/rules.py) and estimate (validator/royalty.py).
+// Royalty Checker: a browser version of the real app's rules (validator/rules.py) and estimate (validator/royalty.py).
 // The artist, the releases and the music database answers are invented.
 (() => {
   const { $, el, button, say, money } = Kit;

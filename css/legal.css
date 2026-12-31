@@ -1,4 +1,4 @@
-/* Second Read and Matter Sync: the two project pages. Both demos carry their own styles. */
+/* Contract Checker and Legal Data Sync: the two project pages. Both demos carry their own styles. */
 .head .links { margin-top: 1.5rem; }
 .p-read .btn.quiet:hover { background: rgb(18 18 17 / .08); }
 .head.p-sync .btn.quiet { color: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .55); }
@@ -12,7 +12,7 @@
 .scores td { font-weight: 600; }
 .scores tbody th { font-weight: 400; }
 
-/* The way from Second Read to Matter Sync */
+/* The way from Contract Checker to Legal Data Sync */
 .sync { background: #14513f; color: #fff; overflow: hidden; }
 .sync .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
 .sync-text { padding-block: clamp(3rem, 7vw, 6rem); }

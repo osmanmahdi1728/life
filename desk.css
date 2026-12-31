@@ -1,4 +1,4 @@
-/* Dispatch Desk: a warm grey desk with white cards, and a near-black room for the crew. */
+/* Delivery Tracker: a warm grey desk with white cards, and a near-black room for the crew. */
 .demo:has(.dk) { width: min(100% - 3rem, 92rem); }
 .dk, .dk-dialog {
   --canvas: oklch(.958 .003 80); --card: #fff; --well: oklch(.965 .003 80); --on: oklch(.945 .003 80); --line: rgb(20 20 30 / .085); --edge: rgb(20 20 30 / .16); --ink: oklch(.2 .006 270); --ink-2: oklch(.36 .008 270); --soft: oklch(.46 .008 270);

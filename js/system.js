@@ -1,4 +1,4 @@
-// How Dispatch Desk is built: pick a stuck delivery, watch where it goes, and switch a system off.
+// How the Delivery Tracker is built: pick a stuck delivery, watch where it goes, and switch a system off.
 (() => {
   const { $, el, button } = Kit;
   const { h, icon, key, updater, recall, remember } = App;

@@ -1,4 +1,4 @@
-/* Waybill: the map is the app. Lime marks what is moving, red only what will be late. */
+/* Route Planner: the map is the app. Lime marks what is moving, red only what will be late. */
 .fr { --win: #eef0ea; --rule: #dfe3d8; --hover: #f1f4ea; --on: #e6ebd9; --soft: #535a4b; --edge-in: #7f8874; --ink: #141a0d; --go: #17210c; --go-hover: #2f3d1d; --a: #d3ec58; --a-ink: #17210c; min-height: 50rem; }
 .fr[data-view=map] .app-main, .fr[data-view=driver] .app-main { padding: 0; }
 .fr-map { position: relative; height: 100%; min-height: 50rem; }

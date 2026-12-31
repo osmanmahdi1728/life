@@ -1,4 +1,4 @@
-// Keeps: a café's stamp card, from both sides. The shop works on the left, the customer's phone shows the result.
+// Loyalty Cards: a café's stamp card, from both sides. The shop works on the left, the customer's phone shows the result.
 // The café and its customers are invented. Nothing is sent.
 (() => {
   const { $, el, button, say } = Kit;

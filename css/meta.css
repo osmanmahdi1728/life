@@ -1,4 +1,4 @@
-/* MetaCheck: a dark studio tool. The covers bring the color, and red or amber always means a field to fix. */
+/* Royalty Checker: a dark studio tool. The covers bring the color, and red or amber always means a field to fix. */
 .mc { --win: #141416; --side: #1a1a1d; --card: #1e1e22; --raise: #29292e; --ink: #f6f6f3; --soft: #b0b0b3; --rule: #2f2f34; --hover: #29292e; --on: #303036; --edge-in: #77777f; --rim: inset 0 0 0 1px #2a2a2f; --go: #f6f6f3; --go-ink: #141416; --go-hover: #fff; --a: #ffc857; --a-ink: #141416; --bad: #ff9a80; --good: #6fdca3; min-height: 48rem; }
 .mc .app-side { gap: 1.3rem; }
 .mc-list button { display: flex; align-items: center; gap: .8rem; width: 100%; min-height: 60px; padding: .4rem .5rem; border: 0; border-radius: 12px; background: none; text-align: left; cursor: pointer; }

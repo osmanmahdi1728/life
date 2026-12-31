@@ -1,4 +1,4 @@
-// Ready Check: what is missing before a TV launch can move on, and who can answer it.
+// Launch Checklist: what is missing before a TV launch can move on, and who can answer it.
 // The projects, the people and every reply are invented. A reply only fills an answer when it is clear,
 // and the words it came from are kept next to it.
 (() => {

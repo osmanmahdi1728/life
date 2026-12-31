@@ -1,4 +1,4 @@
-// The Crew view of Dispatch Desk: four helpers share the work, check each other, and stop at the person.
+// The Crew view of Delivery Tracker: four helpers share the work, check each other, and stop at the person.
 // They follow fixed rules in the browser. The steps are paced so a visitor can follow them.
 const Crew = (() => {
   const { el, button, say } = Kit;
