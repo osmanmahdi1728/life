@@ -6,12 +6,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <!-- Remove this line when the site is ready to be found. -->
   <meta name="robots" content="noindex">
-  <title>Dispatch Desk: order tracker for a print shop, by Osman Mahdi</title>
-  <meta name="description" content="People open stuck orders one by one and solve the same problem again and again. Dispatch Desk groups the ones that need the same answer, then waits for your yes. Answer a decision, then put the crew to work.">
+  <title>Dispatch Desk: delivery tracker for TV channels, by Osman Mahdi</title>
+  <meta name="description" content="People open stuck deliveries one by one and solve the same problem again and again. Dispatch Desk groups the ones that need the same answer, then waits for your yes. Answer a decision, then put the crew to work.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Osman Mahdi">
-  <meta property="og:title" content="Dispatch Desk: order tracker for a print shop, by Osman Mahdi">
-  <meta property="og:description" content="People open stuck orders one by one and solve the same problem again and again. Dispatch Desk groups the ones that need the same answer, then waits for your yes. Answer a decision, then put the crew to work.">
+  <meta property="og:title" content="Dispatch Desk: delivery tracker for TV channels, by Osman Mahdi">
+  <meta property="og:description" content="People open stuck deliveries one by one and solve the same problem again and again. Dispatch Desk groups the ones that need the same answer, then waits for your yes. Answer a decision, then put the crew to work.">
   <meta property="og:url" content="https://osmanmahdi-portfolio.vercel.app/desk.html">
   <meta property="og:image" content="https://osmanmahdi-portfolio.vercel.app/share/desk.jpg">
   <meta property="og:image:width" content="1200">
@@ -31,9 +31,9 @@
     <header class="top wrap">
       <a class="name" href="index.html">Osman Mahdi</a>
       <nav aria-label="Main">
-        <a class="roomy" href="index.html#legal">Legal</a>
         <a href="index.html#work" aria-current="true">Work</a>
         <a href="index.html#experience">Experience</a>
+        <a class="roomy" href="index.html#personal">Personal</a>
         <a href="index.html#templates">Templates</a>
         <a href="widgets.html">Widgets</a>
         <a href="resume.html">Resume</a>
@@ -43,24 +43,31 @@
   <main id="main" tabindex="-1">
     <div class="head p-desk"><div class="wrap head-in">
       <h1>Dispatch Desk</h1>
-      <div><p class="lead">Dispatch Desk groups the stuck orders that need the same answer, then waits for your yes. Answer a decision, then put the crew to work. The print shop is invented.</p><p class="ask">Walkthrough of the design available on inquiry. <a href="mailto:osman.mahdi@outlook.com?subject=Dispatch%20Desk">Email me</a></p></div>
+      <div><p class="lead">Dispatch Desk groups the stuck deliveries that need the same answer, then waits for your yes. Answer a decision, then put the crew to work. The clients and shows are invented.</p><p class="ask">Walkthrough of the design available on inquiry. <a href="mailto:osman.mahdi@outlook.com?subject=Dispatch%20Desk">Email me</a></p></div>
     </div></div>
     <section class="wrap demo" aria-label="Working demo">
       <div class="dk panel">
         <aside class="dk-side">
-          <p class="dk-brand"><i aria-hidden="true"></i><span><strong>Dispatch Desk</strong>Print shop</span></p>
+          <p class="dk-brand"><i aria-hidden="true"></i><span><strong>Dispatch Desk</strong>Coordinator</span></p>
           <nav aria-label="Dispatch Desk"><ul id="dk-nav"></ul></nav>
-          <div class="dk-flow">
-            <div class="dk-flow-top"><p><strong>Check all orders</strong><span id="check-note">12 min ago</span></p><button id="check" type="button" aria-label="Check all orders now"></button></div>
-            <ol id="chain"><li>Orders</li><li>Files</li><li>Press</li><li>Courier</li></ol>
+          <div>
+            <p class="dk-label">Workflows</p>
+            <div class="dk-flow">
+              <div class="dk-flow-top"><p><strong>Check deliveries</strong><span id="check-note">12 min ago</span></p><button id="check" type="button" aria-label="Check all deliveries now"></button></div>
+              <ol id="chain"><li>Tickets</li><li>Orders</li><li>Media</li><li>Client</li></ol>
+              <button id="chase" type="button"><span><strong>Chase content</strong><span id="chase-note"></span></span></button>
+            </div>
           </div>
-          <p class="dk-ready" id="dk-ready"></p>
-          <button class="link" id="restart" type="button">Start over</button>
+          <div class="dk-end">
+            <div class="dk-health"><p>On track <strong id="dk-ready"></strong></p><div id="dk-runs" aria-hidden="true"></div></div>
+            <p class="dk-user"><i aria-hidden="true">AM</i><span><strong>Alex Morgan</strong>Invented data</span></p>
+            <button class="link" id="restart" type="button">Start over</button>
+          </div>
         </aside>
         <div class="dk-main">
           <div class="dk-search">
             <span id="dk-search-icon"></span>
-            <input id="find" type="search" maxlength="40" autocomplete="off" placeholder="Search orders, customers, decisions" aria-label="Search orders, customers and decisions" aria-controls="found">
+            <input id="find" type="search" maxlength="40" autocomplete="off" placeholder="Search deliveries, clients, decisions" aria-label="Search deliveries, clients and decisions" aria-controls="found">
             <kbd aria-hidden="true">⌘K</kbd>
             <ul id="found" hidden></ul>
           </div>
@@ -109,7 +116,7 @@
     <section class="wrap notes" aria-labelledby="notes-title">
       <h2 id="notes-title">Three decisions behind it</h2>
       <ul>
-        <li><h3>Group by answer</h3><p>Five orders missing the same file need one message.</p></li>
+        <li><h3>Group by answer</h3><p>Five deliveries missing content from the same team need one message.</p></li>
         <li><h3>A second pair of eyes</h3><p>One helper writes, another one checks. When it finds a mistake, you can turn it into a rule.</p></li>
         <li><h3>Nothing changes without a yes</h3><p>Risky steps are listed first, and anything that can be undone has an Undo.</p></li>
       </ul>

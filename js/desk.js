@@ -1,86 +1,88 @@
-// Dispatch Desk: the whole working day of an invented print shop. Every view reads the same orders,
+// Dispatch Desk: the whole working day of an invented TV delivery team. Every view reads the same deliveries,
 // so an answer given in one place shows everywhere. Nothing is sent or saved.
 const Desk = (() => {
   const { $, el, button, say } = Kit;
-  const STAGES = ['Ordered', 'Files in', 'Printed', 'Packed', 'Sent'];
+  const STAGES = ['Requested', 'In Orders', 'Files', 'Packaged', 'Delivered'];
   const MOST_ORDERS = 26;
   const { h, icon, list, count, still } = App;
   const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, still.matches ? 0 : ms); });
 
+  // ticket, title, client, what it needs, stage reached, days until it is due
   const START = [
-    [201, 'Spring catalogue', 'Juniper Books', 'date', 0, 2], [202, 'Event posters', 'Harbor Museum', 'date', 0, 3],
-    [203, 'Poetry series, book 1', 'Lumen Press', 'file', 0, -1], [204, 'Poetry series, book 2', 'Lumen Press', 'file', 0, 0],
-    [205, 'Poetry series, book 3', 'Lumen Press', 'file', 0, 2], [206, 'Cookbook', 'Lumen Press', 'file', 0, 4],
-    [207, 'Travel journal', 'Lumen Press', 'file', 0, 6], [208, 'Class schedule', 'Atlas Gym', 'jam', 1, 1],
-    [209, 'Price list', 'Atlas Gym', 'jam', 1, 1], [210, 'Staff handbook', 'Atlas Gym', 'jam', 1, 5],
-    [211, 'Menu cards', 'Café Nord', 'retry', 1, 0], [212, 'Loyalty cards', 'Café Nord', 'retry', 1, 3],
-    [213, 'Exhibition guide', 'Harbor Museum', 'ready', 3, 2], [214, 'Postcards', 'Harbor Museum', 'ready', 3, 2],
-    [215, 'Gift tags', 'Fern & Co', 'ready', 3, 3], [216, 'Seed packets', 'Fern & Co', 'ready', 3, 5],
-    [217, 'Photo book', 'Fern & Co', 'call', 2, 1], [218, 'Bookmarks', 'Juniper Books', 'ok', 2, 7],
-    [219, 'Tote bags', 'Café Nord', 'ok', 2, 9], [220, 'Wall calendar', 'Atlas Gym', 'ok', 2, 12],
+    [335, 'Northwind Festival, monthly', 'Northwind Video', 'file', 2, -1], [341, 'Northwind Karaoke, February', 'Northwind Video', 'file', 2, 0],
+    [307, 'Orbit Kids Classical, February', 'Orbit Kids', 'file', 2, 6], [312, 'Orbit Kids Bedtime, spring', 'Orbit Kids', 'file', 2, 8], [272, 'Maple Cable Karaoke, January', 'Maple Cable', 'file', 2, 2],
+    [493, 'Bluewave Air Concerts, April', 'Bluewave Air', 'jam', 3, 0], [494, 'Bluewave Air Concerts, May', 'Bluewave Air', 'jam', 3, 1], [508, 'Bluewave Air Jazz, winter', 'Bluewave Air', 'jam', 3, 5],
+    [319, 'Lumen Streaming Concert TV', 'Lumen Streaming', 'retry', 1, 1], [324, 'Lumen Streaming Yoga, new year', 'Lumen Streaming', 'retry', 1, 3],
+    [410, 'Lumen Streaming Calm playlists', 'Lumen Streaming', 'ready', 3, 4], [411, 'Lumen Streaming Focus playlists', 'Lumen Streaming', 'ready', 3, 4], [367, 'Bluewave Air Kids, holidays', 'Bluewave Air', 'ready', 3, 3], [372, 'Maple Cable Country, January', 'Maple Cable', 'ready', 3, 5],
+    [415, 'Northwind Opera, winter', 'Northwind Video', 'date', 0, 2], [418, 'Maple Cable Folk, February', 'Maple Cable', 'date', 0, 3],
+    [388, 'Orbit Kids Animal Songs', 'Orbit Kids', 'call', 2, 1],
+    [420, 'Maple Cable Jazz, spring', 'Maple Cable', 'ok', 2, 9], [422, 'Northwind Soul, spring', 'Northwind Video', 'ok', 1, 11], [425, 'Orbit Kids Dance, spring', 'Orbit Kids', 'ok', 2, 13],
   ];
   const WHY = {
-    file: 'The cover file never arrived', jam: 'The press has A4 paper, the order says A5', date: 'The due date says March 2028',
-    retry: 'The upload stopped halfway and nobody tried again', ready: 'Packed, and the customer doesn’t know',
-    call: '“Ink too heavy on page 14.” Design or press?', ok: 'Nothing. It’s on track',
+    file: 'A rating or a “Coming up next” cue is missing', jam: 'The client refused HD. The order says 4K', date: 'The due date says January 2028',
+    retry: 'The upload stopped halfway and nobody tried again', ready: 'Packaged, and the client doesn’t know',
+    call: '“Unexpected end of stream.” Content or Media?', ok: 'Nothing. It’s on track',
   };
-  const numbers = (orders) => list(orders.map((o) => o.id));
+  const ref = (o) => `DEL-${o.id}`;
+  const deliveries = (n) => count(n, 'delivery', 'deliveries');
+  const numbers = (orders) => list(orders.map(ref));
   const customers = (orders) => [...new Set(orders.map((o) => o.client))];
 
   const DECISIONS = [
     {
-      kind: 'file', risk: 'Low risk',
-      title: (n) => `Ask Lumen Press for ${count(n, 'file')}`,
-      sub: 'One message covers all of them',
-      draft: (orders) => `Hi, ${orders.length === 1 ? 'one of your orders is' : `${orders.length} of your orders are`} waiting for a final file (${numbers(orders)}).${orders.some((o) => o.due < 0) ? ' The first one was due yesterday.' : ''} Could you send ${orders.length === 1 ? 'it' : 'them'} today?`,
+      kind: 'file', risk: 'Low risk', warning: 'Maya is notified as soon as it posts.',
+      title: (n) => `Ask Content for ${count(n, 'fix', 'fixes')}`,
+      sub: 'Missing ratings and cues, one message for all',
+      draft: (orders) => `Hi Maya, ${orders.length === 1 ? 'one delivery is' : `${orders.length} deliveries are`} missing a rating or a “Coming up next” cue (${numbers(orders)}).${orders.some((o) => o.due < 0) ? ' The first one was due yesterday.' : ''} Could you add ${orders.length === 1 ? 'it' : 'them'} today?`,
       act: () => 'Send 1 message',
-      steps: () => ['Send the message to Lumen Press', 'Mark the orders as waiting for a file'],
-      did: (n) => `Asked for ${count(n, 'file')}`,
+      steps: (orders) => ['Comment to Maya Tran', `Mark ${numbers(orders)} as waiting for Content`],
+      did: (n) => `Asked Content for ${count(n, 'fix', 'fixes')}`,
     },
     {
-      kind: 'jam', risk: 'High risk', warning: 'Paper can’t be un-printed, so there is no undo for this one.', stage: 2,
-      title: (n) => `Reprint ${count(n, 'order')} on A4`,
-      sub: 'The press stopped on the wrong paper size',
-      act: (n) => `Reprint ${count(n, 'order')}`,
-      steps: (orders) => orders.map((o) => `Print ${o.id}, ${o.title}, on A4`),
-      did: (n) => `${count(n, 'order')} reprinted on A4`,
+      kind: 'jam', risk: 'High risk', warning: 'The client gets the files right away, so there is no undo for this one.', stage: 4,
+      title: (n) => `Send ${count(n, 'package')} again in 4K`,
+      sub: 'The client refused the HD version',
+      act: (n) => `Send ${count(n, 'package')}`,
+      steps: (orders) => orders.map((o) => `Send ${ref(o)} in 4K to ${o.client}`),
+      did: (n) => `${count(n, 'package')} sent again in 4K`,
+    },
+    {
+      kind: 'retry', risk: 'Low risk', stage: 2,
+      title: (n) => `Retry ${count(n, 'upload')} once`,
+      sub: 'Looks temporary and was never retried',
+      act: (n) => `Retry ${count(n, 'upload')}`,
+      steps: (orders) => orders.map((o) => `Upload ${ref(o)}, ${o.title}, again`),
+      did: (n) => `${count(n, 'upload')} went through`,
+    },
+    {
+      kind: 'ready', risk: 'Low risk', warning: 'Clients are notified as soon as it posts.', stage: 4,
+      title: (n) => `Post the ready note on ${deliveries(n)}`,
+      sub: 'One note for each client',
+      draft: (orders) => `Good news, your packages are ready (${numbers(orders)}). They go out today.`,
+      act: (n, orders) => `Post ${count(customers(orders).length, 'note')}`,
+      steps: (orders) => customers(orders).map((name) => `Note to ${name}`),
+      did: (n) => `Ready note posted on ${deliveries(n)}`,
     },
     {
       kind: 'date', risk: 'Low risk', stage: 1,
       title: (n) => `Fix ${count(n, 'due date')} typed a year too late`,
-      sub: 'March 2028 should be March 2027',
+      sub: 'January 2028 should be January 2027',
       act: (n) => `Fix ${count(n, 'date')}`,
-      steps: (orders) => orders.map((o) => `Change ${o.id} from March 2028 to March 2027`),
+      steps: (orders) => orders.map((o) => `Change ${ref(o)} from January 2028 to January 2027`),
       did: (n) => `${count(n, 'date')} fixed`,
-    },
-    {
-      kind: 'retry', risk: 'Low risk', stage: 2,
-      title: (n) => `Try ${count(n, 'upload')} again`,
-      sub: 'Looks temporary, and nobody has retried',
-      act: (n) => `Retry ${count(n, 'upload')}`,
-      steps: (orders) => orders.map((o) => `Send ${o.id}, ${o.title}, to the press again`),
-      did: (n) => `${count(n, 'upload')} went through`,
-    },
-    {
-      kind: 'ready', risk: 'Low risk', stage: 4,
-      title: (n) => `Tell customers ${count(n, 'order is', 'orders are')} ready`,
-      sub: 'One note for each customer',
-      draft: (orders) => `Good news, your order is printed and packed (${numbers(orders)}). It leaves the shop today.`,
-      act: (n, orders) => `Send ${count(customers(orders).length, 'note')}`,
-      steps: (orders) => customers(orders).map((name) => `Send the note to ${name}`),
-      did: (n) => `${count(n, 'order')} on the way`,
     },
     {
       kind: 'call',
       title: (n) => (n === 1 ? 'Say who owns 1 error' : `Say who owns ${n} errors`),
-      sub: 'No rule covers it, so nothing was guessed',
-      did: (n, orders) => `${numbers(orders)} went to ${orders[0].owner}`,
+      sub: 'Unexpected end of stream while muxing segment 14',
+      did: (n, orders) => `${numbers(orders)} went to the ${orders[0].owner}`,
     },
   ];
   const byKind = (kind) => DECISIONS.find((d) => d.kind === kind);
 
-  const TEAMS = ['Press team', 'Design team'];
-  const VIEWS = [['today', 'Today'], ['crew', 'Crew'], ['orders', 'Orders'], ['owes', 'Who owes what'], ['activity', 'Activity']];
+  const TEAMS = ['Media team', 'Content team'];
+  const GLYPH = { file: 'message', jam: 'alert', date: 'date', retry: 'retry', ready: 'orders', call: 'question', ok: 'check' };
+  const VIEWS = [['today', 'Today'], ['crew', 'Crew'], ['orders', 'Deliveries'], ['owes', 'Who owes what'], ['activity', 'Activity']];
   let orders;
   let log;
   let view = 'today';
@@ -90,6 +92,7 @@ const Desk = (() => {
   let filter = 'All';
   let checking = false;
   let picked = null;
+  let byTicket = false;
 
   const waiting = (kind) => orders.filter((o) => o.kind === kind && !o.done);
   const chosen = (kind) => waiting(kind).filter((o) => !o.out);
@@ -101,20 +104,20 @@ const Desk = (() => {
     if (!o.done) return 'stuck';
     return o.kind === 'file' || o.kind === 'call' ? 'asked' : 'moving';
   }
-  const LABEL = { sent: 'Sent', ready: 'Ready', moving: 'Moving', asked: 'Waiting for a reply', stuck: 'Needs an answer' };
-  const owner = (o) => (o.kind === 'file' ? 'Lumen Press' : status(o) === 'asked' ? o.owner : ['stuck', 'ready'].includes(status(o)) ? 'You' : null);
+  const LABEL = { sent: 'Delivered', ready: 'Ready', moving: 'Moving', asked: 'Waiting for a reply', stuck: 'Needs an answer' };
+  const owner = (o) => (o.kind === 'file' ? 'Maya Tran' : status(o) === 'asked' ? o.owner : ['stuck', 'ready'].includes(status(o)) ? 'You' : null);
 
   function due(o) {
-    if (o.kind === 'date' && !o.done) return { text: 'March 2028', tone: 'warn' };
-    if (status(o) === 'sent') return { text: 'Sent', tone: 'good' };
-    if (o.due < 0) return { text: `${count(-o.due, 'day')} late`, tone: 'bad' };
+    if (o.kind === 'date' && !o.done) return { text: 'Jan 2028', tone: 'warn' };
+    if (status(o) === 'sent') return { text: 'Delivered', tone: 'good' };
+    if (o.due < 0) return { text: `${-o.due}d late`, tone: 'bad' };
     if (o.due === 0) return { text: 'Today', tone: 'warn' };
-    return { text: o.due === 1 ? 'Tomorrow' : `In ${o.due} days`, tone: '' };
+    return { text: o.due === 1 ? 'Tomorrow' : `In ${o.due}d`, tone: '' };
   }
   const duePill = (o) => { const d = due(o); return el('span', `due ${d.tone}`, d.text); };
   // An order with a wrong year sorts last until the year is fixed: that is why nobody noticed it.
   const urgency = (o) => (status(o) === 'sent' ? 900 : o.kind === 'date' && !o.done ? 800 : o.due);
-  const face = (name) => { const node = el('span', `face f${name.length % 5}`, name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase()); node.setAttribute('aria-hidden', 'true'); return node; };
+  const face = (name) => { const node = el('span', `face f${name.length % 5}`, (name === 'You' ? 'Alex Morgan' : name).split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase()); node.setAttribute('aria-hidden', 'true'); return node; };
 
   function record(text) { log.unshift({ text, n: log.length + 1 }); }
 
@@ -149,23 +152,34 @@ const Desk = (() => {
     const batch = chosen(kind);
     const dialog = $('approve');
     const steps = decision.steps(batch).map((text) => h('li', '', h('span', 'tick', icon('check')), el('span', '', text)));
-    const yes = button(decision.act(batch.length, batch), run);
-    const no = button('Not yet', () => dialog.close(), 'btn quiet');
-    const text = decision.draft && (decision.edited ?? decision.draft(batch));
+    const yes = button(decision.act(batch.length, batch), run, 'btn teal');
+    const no = button('Not yet', () => dialog.close(), 'btn plain');
+    const shut = button('', () => dialog.close(), 'ap-x');
+    shut.append(icon('close'));
+    shut.setAttribute('aria-label', 'Close');
+    let text = null;
+    if (decision.draft) {
+      text = el('textarea');
+      text.rows = 4;
+      text.maxLength = 300;
+      text.setAttribute('aria-label', 'Message');
+      text.value = decision.edited ?? decision.draft(batch);
+      text.addEventListener('input', () => { decision.edited = text.value; });
+    }
     const title = el('h2', '', decision.title(batch.length));
     title.id = 'approve-title';
-    dialog.replaceChildren(...[
-      h('div', 'ap-top', title, el('span', `risk ${decision.risk === 'High risk' ? 'high' : ''}`, decision.risk)),
-      decision.warning ? el('p', 'ap-warn', decision.warning) : null,
-      text ? el('blockquote', '', text) : null,
-      h('ol', 'ap-steps', ...steps),
-      h('div', 'ap-foot', no, yes),
-    ].filter(Boolean));
+    dialog.replaceChildren(
+      h('div', 'ap-bar', h('i', 'dk-logo', icon('truck')), el('span', '', 'Dispatch Desk wants to make a change'), el('span', 'sim', 'Simulated'), shut),
+      h('div', 'ap-body', ...[
+        h('div', 'ap-top', title, el('span', `risk ${decision.risk === 'High risk' ? 'high' : ''}`, decision.risk)),
+        decision.warning ? h('p', `ap-warn ${decision.risk === 'High risk' ? 'high' : ''}`, icon('alert'), decision.warning) : null,
+        text, h('ol', 'ap-steps', ...steps)].filter(Boolean)),
+      h('div', 'ap-foot', no, yes));
     dialog.showModal();
     yes.focus();
     async function run() {
-      yes.disabled = true;
-      no.disabled = true;
+      [yes, no, shut].forEach((b) => { b.disabled = true; });
+      if (text) text.readOnly = true;
       yes.textContent = 'Working';
       dialog.dataset.busy = 'yes';
       for (const step of steps) {
@@ -188,9 +202,10 @@ const Desk = (() => {
     const head = button('', () => { open = isOpen ? null : d.kind; paint(); focusHead(d.kind); }, 'dk-head');
     head.id = `d-${d.kind}`;
     head.setAttribute('aria-expanded', String(isOpen));
-    head.append(h('span', `mark ${d.kind}`, icon(d.kind)), h('span', 'dk-title', el('strong', '', d.title(orders.length)), el('span', '', d.sub)), icon('down'));
+    head.append(h('span', `mark ${d.kind}`, icon(GLYPH[d.kind]), el('b', '', String(orders.length))), h('span', 'dk-title', el('strong', '', d.title(orders.length)), el('span', '', d.sub)), icon('down'));
     const late = orders.filter((o) => o.due < 0 && o.kind !== 'date').length;
-    if (late) head.lastChild.before(el('span', 'due bad', `${late} late`));
+    if (d.kind === 'file') head.lastChild.before(face('Maya Tran'));
+    if (late) head.lastChild.before(el('span', 'due bad dot', `${late} late`));
     const li = h('li', `dk-row${isOpen ? ' open' : ''}`, head);
     if (isOpen) li.append(d.kind === 'call' ? callBody(orders) : decisionBody(d, orders));
     return li;
@@ -199,32 +214,24 @@ const Desk = (() => {
   function decisionBody(d, all) {
     const batch = chosen(d.kind);
     const picks = h('div', 'picks', ...all.map((o) => {
-      const pick = button('', () => { o.out = !o.out; d.edited = undefined; paint(); document.querySelector(`[data-pick="${o.id}"]`).focus({ preventScroll: true }); say(`Order ${o.id} ${o.out ? 'left out' : 'included'}.`); }, 'pick');
+      const pick = button('', () => { o.out = !o.out; d.edited = undefined; paint(); document.querySelector(`[data-pick="${o.id}"]`).focus({ preventScroll: true }); say(`${ref(o)} ${o.out ? 'left out' : 'included'}.`); }, 'pick');
       pick.dataset.pick = o.id;
       pick.setAttribute('aria-pressed', String(!o.out));
-      pick.append(h('span', 'box', icon('check')), el('b', '', String(o.id)), el('span', 'pick-name', o.title), duePill(o));
+      pick.append(h('span', 'box', icon('check')), el('code', '', ref(o)), el('span', 'pick-name', o.title), duePill(o));
       return pick;
     }));
-    const body = h('div', 'dk-body', picks);
-    if (batch.length && d.draft) {
-      const text = el('textarea');
-      text.rows = 3;
-      text.maxLength = 300;
-      text.setAttribute('aria-label', 'Message');
-      text.value = d.edited ?? d.draft(batch);
-      text.addEventListener('input', () => { d.edited = text.value; });
-      body.append(text);
-    }
-    const act = button(d.act(batch.length, batch), () => approve(d.kind));
+    const act = button('', () => approve(d.kind));
+    act.append(d.act(batch.length, batch), icon('arrow'));
     act.dataset.act = d.kind;
     act.disabled = !batch.length;
-    body.append(act);
-    return body;
+    const later = button('', () => { open = openDecisions().find((x) => x !== d)?.kind ?? null; paint(); focusHead(open); }, 'btn plain');
+    later.append(icon('clock'), 'Later');
+    return h('div', 'dk-body', picks, h('div', 'dk-act', act, later));
   }
 
   function callBody(all) {
     const [o] = all;
-    return h('div', 'dk-body', h('p', '', `${o.id}, ${o.title}: `, el('strong', '', o.kind === 'call' && o.own ? `“${o.title}”` : '“Ink too heavy on page 14.”')), h('div', 'asks', ...TEAMS.map((team) => button(team, () => { settle('call', [o], team); focusHead(); }, 'btn quiet'))));
+    return h('div', 'dk-body', h('p', '', el('code', '', ref(o)), ` ${o.own ? `“${o.title}”` : `${o.title}. No rule covers this error.`}`), h('div', 'asks', ...TEAMS.map((team) => button(team, () => { settle('call', [o], team); focusHead(); }, 'btn quiet'))));
   }
 
   function strip() {
@@ -247,13 +254,14 @@ const Desk = (() => {
     const good = groups[0][1] + groups[1][1];
     const dots = h('div', 'dots', ...groups.flatMap(([, n, tone]) => Array.from({ length: n }, () => el('i', tone))));
     dots.setAttribute('aria-hidden', 'true');
-    return h('section', 'card', el('h3', '', 'Order health'),
+    return h('section', 'card', h('div', 'card-top', h('span', 'disc', icon('shield')), el('h3', '', 'Package health'), el('span', 'due', deliveries(orders.length))),
       h('p', 'big', `${Math.round((good / orders.length) * 100)}%`, el('span', '', `${good} of ${orders.length} on track`)), dots,
-      h('ul', 'key', ...groups.map(([name, n, tone]) => h('li', '', el('i', tone), `${name} ${n}`))));
+      h('ul', 'key', ...groups.map(([name, n, tone]) => h('li', '', el('i', tone), name, el('b', '', String(n))))));
   }
 
   function stages() {
-    return h('section', 'card', el('h3', '', 'Where orders are'), h('ul', 'stages', ...STAGES.map((name, i) => {
+    const jammed = orders.filter((o) => ['stuck', 'asked'].includes(status(o))).length;
+    return h('section', 'card', h('div', 'card-top', h('span', 'disc', icon('layers')), el('h3', '', 'Where deliveries are'), jammed ? el('span', 'due bad dot', `${jammed} stuck`) : null), h('ul', 'stages', ...STAGES.map((name, i) => {
       const reached = orders.filter((o) => o.stage >= i).length;
       const stuck = orders.filter((o) => o.stage === i && ['stuck', 'asked'].includes(status(o))).length;
       const bar = h('span', 'bar-line', el('i'), el('i', 'stuck'));
@@ -263,7 +271,7 @@ const Desk = (() => {
     })));
   }
 
-  const row = (o, extra) => { const b = button('', () => showOrder(o), 'line'); b.append(el('b', '', String(o.id)), el('span', 'line-name', o.title), extra ?? duePill(o)); return h('li', '', b); };
+  const row = (o, extra) => { const b = button('', () => showOrder(o), 'line'); b.append(el('code', '', ref(o)), el('span', 'line-name', o.title), extra ?? duePill(o)); return h('li', '', b); };
 
   const WIDGETS = {
     days: ['Next 14 days', () => {
@@ -272,20 +280,20 @@ const Desk = (() => {
         const cell = button('', () => { picked = picked === day ? null : day; paint(); document.querySelector(`[data-day="${day}"]`).focus({ preventScroll: true }); }, `day${day === 0 ? ' now' : ''}`);
         cell.dataset.day = day;
         cell.setAttribute('aria-pressed', String(picked === day));
-        cell.setAttribute('aria-label', `${day === 0 ? 'Today' : day === 1 ? 'Tomorrow' : `In ${day} days`}: ${count(here.length, 'order')}`);
+        cell.setAttribute('aria-label', `${day === 0 ? 'Today' : day === 1 ? 'Tomorrow' : `In ${day} days`}: ${deliveries(here.length)}`);
         cell.append(h('span', 'stack', ...here.map((o) => el('i', `h-${status(o)}`))), el('span', '', day === 0 ? 'Now' : `+${day}`));
         return cell;
       });
       const show = orders.filter((o) => status(o) !== 'sent' && !(o.kind === 'date' && !o.done) && (picked === null || Math.max(o.due, 0) === picked)).sort((a, b) => a.due - b.due).slice(0, 4);
       return [h('div', 'day-row', ...cells), show.length ? h('ul', 'lines', ...show.map((o) => row(o))) : el('p', 'calm', 'Nothing due that day.')];
     }],
-    owes: ['Who owes what', () => [h('ul', 'people-list', ...owedBy().map(([name, items]) => h('li', '', face(name), h('span', '', el('strong', '', name), el('span', '', count(items.length, 'order'))), duePill([...items].sort((a, b) => urgency(a) - urgency(b))[0]))))]],
+    owes: ['Who owes what', () => [h('ul', 'people-list', ...owedBy().map(([name, items]) => h('li', '', face(name), h('span', '', el('strong', '', name), el('span', '', deliveries(items.length))), duePill([...items].sort((a, b) => urgency(a) - urgency(b))[0]))))]],
     problems: ['Top problems', () => {
-      const rows = [['No final file', 'file'], ['Wrong paper size', 'jam'], ['Upload stopped', 'retry'], ['Wrong year', 'date'], ['No clear owner', 'call']].map(([name, kind]) => [name, waiting(kind).length, kind]).filter(([, n]) => n);
+      const rows = [['Missing rating or cue', 'file'], ['Wrong format', 'jam'], ['Upload stopped', 'retry'], ['Wrong year', 'date'], ['No clear owner', 'call']].map(([name, kind]) => [name, waiting(kind).length, kind]).filter(([, n]) => n);
       return [rows.length ? h('ul', 'problems', ...rows.map(([name, n, kind]) => { const bar = el('i', `t-${kind}`); bar.style.width = `${(n / Math.max(...rows.map((r) => r[1]))) * 100}%`; return h('li', '', el('span', '', name), el('b', '', String(n)), bar); })) : el('p', 'calm', 'No open problems.')];
     }],
     recent: ['Just done', () => [log.length ? h('ul', 'lines plain-lines', ...log.slice(0, 4).map((entry) => el('li', '', entry.text))) : el('p', 'calm', 'Your answers will show up here.')]],
-    clients: ['By customer', () => [h('ul', 'people-list', ...customers(orders).map((name) => {
+    clients: ['By client', () => [h('ul', 'people-list', ...customers(orders).map((name) => {
       const items = orders.filter((o) => o.client === name);
       const good = items.filter((o) => ['ready', 'sent', 'moving'].includes(status(o))).length;
       return h('li', '', face(name), h('span', '', el('strong', '', name), el('span', '', `${good} of ${items.length} on track`)), h('span', 'mini-dots', ...items.map((o) => el('i', `h-${status(o)}`))));
@@ -333,14 +341,22 @@ const Desk = (() => {
     const left = openDecisions();
     const done = DECISIONS.filter((d) => d.last);
     const total = left.reduce((sum, d) => sum + waiting(d.kind).length, 0);
-    const inbox = h('section', 'inbox', el('h2', '', left.length ? `${count(left.length, 'decision needs', 'decisions need')} you` : 'Nothing needs you right now'),
-      el('p', 'calm', left.length ? `${count(total, 'order')}, grouped by the answer they need.` : 'Every order is moving or waiting for a reply.'), strip(),
-      h('ul', 'dk-list', ...left.map(decisionRow)),
+    const rows = byTicket
+      ? h('ul', 'dk-list tickets', ...[...orders].filter((o) => status(o) !== 'sent').sort((a, b) => urgency(a) - urgency(b)).slice(0, 9).map((o) => { const b = button('', () => showOrder(o), 'dk-head'); b.append(h('span', `mark ${o.kind}`, icon(GLYPH[o.kind])), h('span', 'dk-title', el('strong', '', o.title), el('span', '', o.done ? LABEL[status(o)] : WHY[o.kind])), duePill(o)); return h('li', 'dk-row', b); }))
+      : h('ul', 'dk-list', ...left.map(decisionRow));
+    const inbox = h('section', 'inbox', el('h3', '', left.length ? `${count(left.length, 'decision needs', 'decisions need')} you` : 'Nothing needs you right now'),
+      el('p', 'calm', left.length ? `Grouped from ${deliveries(total)} by the answer they need.` : 'Every delivery is moving or waiting for a reply.'), strip(), rows,
       done.length ? h('ul', 'done-list', ...done.map((d) => h('li', '', icon('check'), el('span', '', d.did(d.last.length, d.last)), d.risk === 'High risk' ? null : button('Undo', () => undo(d.kind), 'link')))) : null);
-    const next = [...orders].filter((o) => status(o) !== 'sent').sort((a, b) => urgency(a) - urgency(b)).slice(0, 6);
+    const next = [...orders].filter((o) => status(o) !== 'sent').sort((a, b) => urgency(a) - urgency(b)).slice(0, 7);
+    const late = orders.filter((o) => o.due < 0 && status(o) !== 'sent').length;
+    const tabs = h('div', 'dk-tabs', ...[[false, 'Decisions', left.length], [true, 'Deliveries', orders.filter((o) => status(o) !== 'sent').length]].map(([id, name, n]) => { const b = button('', () => { byTicket = id; paint(); document.querySelector('.dk-tabs [aria-pressed=true]').focus({ preventScroll: true }); }, ''); b.append(name, el('em', '', String(n))); b.setAttribute('aria-pressed', String(byTicket === id)); return b; }));
+    tabs.setAttribute('role', 'group');
+    tabs.setAttribute('aria-label', 'Show work by');
+    const all = button('', () => go('orders'), 'card-foot');
+    all.append(`View all ${deliveries(orders.length)}`, icon('arrow'));
     const hour = new Date().getHours();
-    return [h('div', 'dk-hello', el('h2', '', `Good ${hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening'}, Alex`)),
-      h('div', 'today-top', inbox, h('section', 'card next-up', el('h3', '', 'Due next'), h('ul', 'lines', ...next.map((o) => row(o))))),
+    return [h('div', 'dk-hello', h('div', '', el('h2', '', `Good ${hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening'}, Alex`), el('p', 'calm', `${deliveries(orders.length)}, ${late || 'none'} past due.`)), tabs),
+      h('div', 'today-top', inbox, h('section', 'card next-up', h('div', 'card-top', h('span', 'disc', icon('date')), el('h3', '', 'Due next'), late ? el('span', 'due bad dot', `${late} late`) : null), h('ul', 'lines two-line', ...next.map((o) => { const b = button('', () => showOrder(o), 'line'); b.append(h('span', 'line-name', el('strong', '', o.title), h('small', '', el('i', `h-${status(o)}`), el('code', '', ref(o)), ` · ${LABEL[status(o)]}`)), duePill(o)); return h('li', '', b); })), all)),
       h('div', 'two', health(), stages()), ...board()];
   }
 
@@ -350,20 +366,20 @@ const Desk = (() => {
 
   function ordersView() {
     const shown = orders.filter(FILTERS[filter]).sort((a, b) => urgency(a) - urgency(b));
-    return [el('h2', '', 'Orders'),
+    return [el('h2', '', 'Deliveries'),
       h('div', 'filters', ...Object.keys(FILTERS).map((name) => { const b = button(`${name} ${orders.filter(FILTERS[name]).length}`, () => { filter = name; paint(); document.querySelector('.filters [aria-pressed=true]').focus({ preventScroll: true }); }, 'btn quiet'); b.setAttribute('aria-pressed', String(filter === name)); return b; })),
       h('ul', 'table card', ...shown.map((o) => {
         const b = button('', () => showOrder(o), 'table-row');
         const who = owner(o);
-        b.append(h('span', 'cell-name', el('strong', '', o.title), el('span', '', `${o.id}, ${o.client}`)), h('span', 'cell-stage', steps(o), el('span', '', ['stuck', 'asked'].includes(status(o)) ? `Stuck at ${STAGES[o.stage].toLowerCase()}` : STAGES[o.stage])),
+        b.append(h('span', 'cell-name', el('strong', '', o.title), el('span', '', `${ref(o)} · ${o.client}`)), h('span', 'cell-stage', steps(o), el('span', '', ['stuck', 'asked'].includes(status(o)) ? `Stuck · ${STAGES[o.stage]}` : STAGES[o.stage])),
           who ? h('span', 'cell-who', face(who), who) : el('span', 'cell-who', ''), duePill(o));
         return h('li', '', b);
-      }), shown.length ? null : el('li', 'calm none', 'No orders here.'))];
+      }), shown.length ? null : el('li', 'calm none', 'No deliveries here.'))];
   }
 
   function owesView() {
     return [el('h2', '', 'Who owes what'), h('div', 'owe-lanes', ...owedBy().map(([name, items]) => {
-      const lane = h('section', 'card', h('div', 'lane-head', face(name), h('div', '', el('h3', '', name), el('p', 'calm', count(items.length, 'order')))), h('ul', 'lines', ...[...items].sort((a, b) => urgency(a) - urgency(b)).map((o) => row(o))));
+      const lane = h('section', 'card', h('div', 'lane-head', face(name), h('div', '', el('h3', '', name), el('p', 'calm', deliveries(items.length)))), h('ul', 'lines', ...[...items].sort((a, b) => urgency(a) - urgency(b)).map((o) => row(o))));
       if (name === 'You') lane.append(button('Go to your decisions', () => go('today'), 'btn quiet'));
       else if (items.some((o) => status(o) === 'stuck')) lane.append(button('Write the first message', () => { open = 'file'; go('today'); focusHead('file'); }));
       else {
@@ -395,7 +411,7 @@ const Desk = (() => {
     const title = el('h2', '', o.title);
     title.id = 'sheet-title';
     const who = owner(o);
-    const parts = [h('div', 'ap-top', h('div', '', title, el('p', 'calm', `${o.id}, ${o.client}`)), duePill(o)),
+    const parts = [h('div', 'ap-top', h('div', '', title, el('p', 'calm', `${ref(o)} · ${o.client}`)), duePill(o)),
       h('ol', 'track', ...STAGES.map((name, i) => h('li', i < o.stage || state === 'sent' ? 'on' : i === o.stage ? (['stuck', 'asked'].includes(state) ? 'bad' : 'on') : '', name))),
       h('dl', 'facts-small', el('dt', '', 'What’s wrong'), el('dd', '', o.done || o.kind === 'ok' ? (state === 'asked' ? `Asked ${who}, no reply yet` : 'Nothing. It’s on track') : o.own ? o.title : WHY[o.kind]), el('dt', '', 'Status'), el('dd', '', LABEL[state]), who ? el('dt', '', 'Next move') : null, who ? el('dd', '', who) : null)];
     const foot = h('div', 'ap-foot', button('Close', () => sheet.close(), 'btn quiet'));
@@ -410,7 +426,7 @@ const Desk = (() => {
     if (!q) return [];
     const hits = VIEWS.filter(([, name]) => name.toLowerCase().includes(q)).map(([id, name]) => ({ name, note: 'Page', act: () => go(id) }));
     openDecisions().forEach((d) => { const name = d.title(waiting(d.kind).length); if (name.toLowerCase().includes(q)) hits.push({ name, note: 'Decision', act: () => { open = d.kind; go('today'); focusHead(d.kind); } }); });
-    orders.forEach((o) => { if (`${o.id} ${o.title} ${o.client} ${owner(o) || ''}`.toLowerCase().includes(q)) hits.push({ name: `${o.id}, ${o.title}`, note: o.client, act: () => showOrder(o) }); });
+    orders.forEach((o) => { if (`${ref(o)} ${o.title} ${o.client} ${owner(o) || ''}`.toLowerCase().includes(q)) hits.push({ name: `${ref(o)}, ${o.title}`, note: o.client, act: () => showOrder(o) }); });
     return hits.slice(0, 6);
   }
   function drawResults() {
@@ -418,7 +434,7 @@ const Desk = (() => {
     const text = $('find').value;
     const hits = results(text);
     box.hidden = !text.trim();
-    box.replaceChildren(...(hits.length ? hits.map((hit) => { const b = button('', () => { $('find').value = ''; box.hidden = true; hit.act(); }, 'hit'); b.append(el('span', '', hit.name), el('span', 'calm', hit.note)); return h('li', '', b); }) : [el('li', 'calm none', 'Nothing found. Try “poetry” or “gym”.')]));
+    box.replaceChildren(...(hits.length ? hits.map((hit) => { const b = button('', () => { $('find').value = ''; box.hidden = true; hit.act(); }, 'hit'); b.append(el('span', '', hit.name), el('span', 'calm', hit.note)); return h('li', '', b); }) : [el('li', 'calm none', 'Nothing found. Try “karaoke” or “Maple”.')]));
   }
 
   // ——— Frame ———
@@ -433,7 +449,10 @@ const Desk = (() => {
       return h('li', '', b);
     }));
     const good = orders.filter((o) => ['ready', 'sent', 'moving'].includes(status(o))).length;
-    $('dk-ready').textContent = `${Math.round((good / orders.length) * 100)}% on track`;
+    $('dk-runs').replaceChildren(...orders.map((o, i) => el('i', i < good ? 'on' : '')));
+    const chase = owedBy().filter(([name]) => name !== 'You').reduce((sum, [, items]) => sum + items.length, 0);
+    $('chase-note').textContent = `${chase} waiting on others`;
+    $('dk-ready').textContent = `${Math.round((good / orders.length) * 100)}%`;
   }
 
   const MAKE = { today, orders: ordersView, owes: owesView, activity: activityView };
@@ -463,8 +482,8 @@ const Desk = (() => {
       await wait(620);
       chain[i].className = 'ok';
     }
-    $('check-note').textContent = `Just now, ${orders.length} orders`;
-    say(`${orders.length} orders checked. ${count(openDecisions().length, 'decision')} for you.`);
+    $('check-note').textContent = `Just now · ${deliveries(orders.length)}`;
+    say(`${deliveries(orders.length)} checked. ${count(openDecisions().length, 'decision')} for you.`);
     await wait(900);
     chain.forEach((node) => { node.className = ''; });
     $('check').disabled = false;
@@ -472,7 +491,7 @@ const Desk = (() => {
   }
 
   function addOrder(text, kind) {
-    const o = { id: 201 + orders.length, title: text.slice(0, 48), client: kind === 'file' ? 'Lumen Press' : 'Your order', kind, stage: { file: 0, date: 0, jam: 1, retry: 1, ready: 3, call: 2 }[kind], due: 3, own: true };
+    const o = { id: 430 + orders.length, title: text.slice(0, 48), client: 'Added by you', kind, stage: { file: 2, date: 0, jam: 3, retry: 1, ready: 3, call: 2 }[kind], due: 3, own: true };
     orders.push(o);
     byKind(kind).edited = undefined;
     side();
@@ -482,10 +501,11 @@ const Desk = (() => {
   function reset() {
     orders = START.map(([id, title, client, kind, stage, dueIn]) => ({ id, title, client, kind, stage, due: dueIn }));
     log = [];
-    open = 'file';
+    open = document.querySelector('.dk').hasAttribute('data-closed') ? null : 'file';
     editing = false;
     picked = null;
     filter = 'All';
+    byTicket = false;
     shownWidgets = ['days', 'owes', 'problems', 'recent'];
     DECISIONS.forEach((d) => { d.last = null; d.edited = undefined; });
   }
@@ -497,6 +517,10 @@ const Desk = (() => {
     });
     $('dk-search-icon').append(icon('search'));
     $('check').append(icon('play'));
+    document.querySelector('.dk-brand i').append(icon('truck'));
+    $('chase').prepend(h('span', 'mark file', icon('message')));
+    $('chase').append(icon('arrow'));
+    $('chase').addEventListener('click', () => go('owes'));
     $('check').addEventListener('click', check);
     $('find').addEventListener('input', drawResults);
     $('find').addEventListener('keydown', (event) => {
@@ -521,7 +545,7 @@ const Desk = (() => {
   }
 
   return {
-    h, icon, list, count, still, waiting, chosen, openDecisions, byKind, settle, approve, addOrder, status, owner, due, urgency, owedBy, start, TEAMS,
+    h, icon, list, count, still, waiting, chosen, openDecisions, byKind, settle, approve, addOrder, status, owner, due, urgency, owedBy, start, TEAMS, ref, deliveries,
     all: () => orders, full: () => orders.length >= MOST_ORDERS,
   };
 })();

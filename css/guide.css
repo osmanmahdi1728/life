@@ -1,77 +1,35 @@
-/* Dot: a climbing gym’s own app, with Dot on top of it. The gym is plain on purpose. Coral belongs to Dot. */
-.gy { --win: #f6f3ee; --side: #fbf9f5; --rule: #e6e0d6; --hover: #f4efe7; --on: #ebe4d8; --a: #26241f; --a-ink: #fff; --dot: #e8481c; --soft: #5b564c; --col: #d9d0c1; min-height: 50rem; }
-.gy .app-main { padding-bottom: 11.5rem; }
-.gy .app-view { gap: 1.1rem; }
-.g-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .75rem; min-height: 44px; }
-.g-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.g-next { display: grid; gap: .15rem; background: var(--k); box-shadow: none; }
-.g-next h3 { margin-top: 1.1rem; font-size: 1.4rem; letter-spacing: -.02em; }
-.g-next .tile-top p { color: var(--ink); font-weight: 500; font-size: 1rem; }
-.g-next .calm { color: #3d3a33; }
-.g-next .track-bar { --fill: #26241f; margin-top: .7rem; background: rgb(38 36 31 / .16); }
-.k-start { --k: #ffd9a0; } .k-skill { --k: #c4ddf3; } .k-open { --k: #cfe6c9; } .k-kids { --k: #f9cfd4; }
-.g-visits { height: 5.4rem; margin-top: 1rem; }
-.g-axis { display: flex; justify-content: space-between; margin-top: .4rem; color: var(--soft); font-size: .94rem; }
-.g-people { margin-top: .3rem; }
-.g-people li { display: flex; align-items: center; gap: .8rem; min-height: 64px; }
-.g-people li + li { border-top: 1px solid var(--rule); }
-.gy .g-next .tag { background: rgb(255 255 255 / .75); }
-.g-people li > span:not(.tag) { flex: 1; min-width: 0; }
-.g-people strong { display: block; font-weight: 600; } .g-people small { color: var(--soft); font-size: .97rem; }
-.g-people .btn { min-width: 7rem; }
-.g-people .off strong, .g-people .off small { opacity: .7; }
-.g-week-box { padding: .9rem; overflow-x: auto; }
-.g-week { display: grid; grid-template-columns: 4.7rem repeat(7, minmax(6.1rem, 1fr)); gap: .4rem; }
-.g-week > strong { padding-bottom: .3rem; text-align: center; font-weight: 500; color: var(--soft); } .g-week > .on { color: var(--ink); font-weight: 700; }
-.g-at { padding-top: .45rem; color: var(--soft); font-size: .94rem; }
-.gc { display: grid; align-content: space-between; min-height: 5.4rem; padding: .5rem .6rem; border-radius: 11px; background: var(--k); line-height: 1.2; }
-.gc b { font-weight: 600; } .gc span { font-size: .94rem; } .gc small { display: none; }
-.gc.new { animation: rise .3s var(--ease) both; box-shadow: inset 0 0 0 2px var(--ink); }
-.g-none { border-radius: 11px; background: var(--win); }
-.g-form { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
-.g-form input { flex: 0 1 17rem; min-width: 0; min-height: 46px; padding: .5rem .8rem; border: 1px solid var(--edge-in); border-radius: 9px; }
-.g-form p { flex: 1 1 14rem; }
-.g-hours { margin-top: .5rem; }
-.g-hours li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) 9rem auto; align-items: center; gap: 1rem; min-height: 54px; }
-.g-hours li + li { border-top: 1px solid var(--rule); }
-.g-hours strong { font-weight: 500; } .g-time { text-align: right; }
-.g-span { position: relative; height: .8rem; border-radius: 9px; background: var(--win); } .g-span i { position: absolute; inset-block: 0; border-radius: 9px; background: #8db08a; transition: width .25s var(--ease); }
-.g-step { display: flex; gap: .3rem; } .g-step button { width: 44px; height: 44px; border: 0; border-radius: 10px; background: var(--win); font-size: 1.2rem; cursor: pointer; } .g-step button:hover { background: var(--on); }
+/* Dot, a small navy stingray on top of Dispatch Desk. The desk's own styles are in desk.css. */
+.demo:has(.gy) { width: min(100% - 3rem, 92rem); }
+.gy { --navy: #13213f; --glow: #7fe3cf; position: relative; font: 400 .8438rem/1.45 "Inter", "Geist", system-ui, sans-serif; letter-spacing: -.006em; }
+.gy .ico { width: 1rem; height: 1rem; }
+.gy button { cursor: pointer; }
+.ray { display: block; width: 100%; height: 100%; overflow: visible; }
+.ray .body { fill: var(--navy); stroke: #fff; stroke-width: 5; stroke-linejoin: round; paint-order: stroke; } .ray .wing { fill: #3f6296; } .ray .tail { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; } .ray .tail + .tail { stroke: var(--navy); stroke-width: 3; }
+.ray .eye { fill: #fff; } .ray .spot { fill: #a9c4ea; } .ray .smile { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; }
+.ring { position: absolute; z-index: 6; border: 2px solid #1fa892; border-radius: 17px; box-shadow: 0 0 0 4px rgb(127 227 207 / .38); pointer-events: none; animation: rise .3s .25s var(--ease) both; }
+.ray-fly { position: absolute; z-index: 8; left: 0; top: 0; width: 42px; height: 42px; pointer-events: none; transition: transform .75s cubic-bezier(.3, .9, .3, 1), opacity .2s; filter: drop-shadow(0 5px 8px rgb(19 33 63 / .35)); }
+.ray-fly.home { opacity: 0; }
+.bubble { position: absolute; z-index: 7; left: 0; top: 0; padding: .6rem .8rem; border-radius: 13px; background: var(--navy); color: #fff; font-weight: 500; line-height: 1.45; pointer-events: none; box-shadow: 0 14px 30px -10px rgb(19 33 63 / .6); transition: transform .75s cubic-bezier(.3, .9, .3, 1); }
+.g-dots { display: flex; gap: 4px; margin-top: .5rem; } .g-dots i { width: .9rem; height: 3px; border-radius: 3px; background: rgb(255 255 255 / .28); } .g-dots .on { background: var(--glow); }
 
-/* Dot’s own bar, floating over the app */
-.g-dock { position: absolute; z-index: 3; left: calc(14.5rem + 1.5rem); right: 1.5rem; bottom: 1.25rem; padding: .7rem; border-radius: 20px; background: rgb(28 26 22 / .82); -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12), 0 24px 50px -14px rgb(40 28 12 / .55); }
-.gy .g-dock :focus-visible { outline-color: #fff; }
-.g-dock .asks { display: flex; gap: .4rem; margin: 0 0 .6rem; overflow-x: auto; scrollbar-width: none; }
-.g-dock .asks button { display: flex; align-items: center; gap: .4rem; flex: none; min-height: 44px; padding: .3rem .9rem; border: 0; border-radius: 12px; background: rgb(255 255 255 / .12); color: #fff; font-weight: 500; cursor: pointer; }
-.g-dock .asks button:hover { background: rgb(255 255 255 / .22); }
-.g-dock .asks .mine { background: var(--dot); background: #c23a13; }
-.g-dock .asks .ico { width: 1rem; }
+/* Always at the bottom right of what is on screen */
+.g-dock { position: sticky; z-index: 9; bottom: 1rem; height: 0; }
+.g-dock > * { position: absolute; right: 1.1rem; }
+#launch { bottom: 1rem; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; padding: .55rem; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px var(--glow), 0 12px 28px -8px rgb(19 33 63 / .5); transition: transform .2s var(--ease); }
+#launch:hover { transform: scale(1.05); } #launch .ray { transition: opacity .2s; } #launch.away .ray { opacity: .25; }
+.gy :focus-visible { outline: 2px solid #13213f; outline-offset: 3px; }
+.g-panel { bottom: 5rem; width: min(21rem, calc(100% - 2.2rem)); padding: .85rem; border-radius: 18px; background: var(--navy); color: #fff; box-shadow: 0 26px 60px -18px rgb(19 33 63 / .75), 0 0 0 1px rgb(19 33 63 / .2); animation: rise .25s var(--ease) both; }
+.g-panel :focus-visible { outline-color: #fff; }
+#dot-says { padding: .1rem .2rem .7rem; font-size: .9rem; font-weight: 500; }
+.g-panel .asks { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .7rem; }
+.g-panel .asks button { display: flex; align-items: center; gap: .35rem; min-height: 2.1rem; padding: .3rem .75rem; border: 0; border-radius: 99px; background: rgb(255 255 255 / .11); color: #fff; font: inherit; font-weight: 500; } .g-panel .asks button:hover { background: rgb(255 255 255 / .2); }
+.g-panel .asks .mine { background: var(--glow); color: #0c2b2a; } .g-panel .asks .mine:hover { background: #a3eedf; }
 .g-ask { position: relative; }
-.gy .g-dock input { width: 100%; min-height: 48px; padding: .5rem 3.4rem .5rem 1rem; border: 0; border-radius: 13px; background: rgb(255 255 255 / .1); color: #fff; }
-.gy .g-dock ::placeholder { color: #cfcac0; }
-#ask-go { position: absolute; right: 2px; top: 2px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 11px; background: #fff; color: #1c1a16; cursor: pointer; }
-#ask-go .ico { width: 1.1rem; }
-.g-teach strong { display: block; padding: .2rem .35rem .6rem; }
-.g-teach-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .5rem; }
-.gy .g-teach .btn { min-height: 48px; background: #fff; color: #1c1a16; } .gy .g-teach .quiet { background: rgb(255 255 255 / .12); color: #fff; box-shadow: none; } .gy .g-teach .btn:disabled { background: rgb(255 255 255 / .12); color: #fff; }
-.gy .g-teach input { padding-right: 1rem; }
+.g-panel input { width: 100%; min-height: 2.6rem; padding: .4rem .9rem; border: 0; border-radius: 99px; background: rgb(255 255 255 / .1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16); color: #fff; font: inherit; } .g-ask input { padding-right: 3rem; } .g-panel ::placeholder { color: #c3cde0; opacity: 1; }
+#ask-go { position: absolute; right: .3rem; top: .3rem; display: grid; place-items: center; width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: #fff; color: var(--navy); }
+.g-teach strong { display: block; padding: 0 .2rem .5rem; font-weight: 600; } .g-teach-row { display: flex; flex-wrap: wrap; gap: .4rem; }
+.g-teach .btn { min-height: 2.25rem; padding: .3rem .9rem; border-radius: 99px; background: #fff; color: var(--navy); font-size: .8438rem; } .g-teach .btn:hover { background: #e8eefb; } .g-teach .btn.quiet { background: none; color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .3); } .g-teach .btn:disabled { background: rgb(255 255 255 / .14); color: #fff; }
+.picking .dk-main :is(button[id], [data-act], [data-widget], .next-up, .inbox, .table, .owe-lanes .card), .picking .dk-side button[id] { outline: 2px dashed #1fa892; outline-offset: 2px; cursor: crosshair; }
 
-.ring { position: absolute; z-index: 2; border: 3px solid var(--dot); border-radius: 18px; pointer-events: none; animation: rise .3s .25s var(--ease) both; }
-.dot { position: absolute; z-index: 5; left: 0; top: 0; pointer-events: none; transition: transform .7s cubic-bezier(.3, .9, .3, 1); filter: drop-shadow(0 6px 10px rgb(60 20 5 / .3)); }
-.dot path { fill: var(--dot); } .eye { fill: #fff; }
-.bubble { position: absolute; z-index: 5; left: 0; top: 0; padding: .8rem 1rem; border-radius: 15px; background: #1c1a16; color: #fff; line-height: 1.4; pointer-events: none; box-shadow: 0 14px 34px -10px rgb(40 28 12 / .5); transition: transform .7s cubic-bezier(.3, .9, .3, 1); }
-.g-dots { display: flex; gap: 5px; margin-top: .6rem; } .g-dots i { width: 1.1rem; height: 4px; border-radius: 4px; background: rgb(255 255 255 / .25); } .g-dots .on { background: var(--dot); }
-.picking .app-main button, .picking #tonight { outline: 2px dashed var(--dot); outline-offset: 4px; cursor: crosshair; }
-
-@media (max-width: 1180px) { .g-hours li { grid-template-columns: 6.5rem minmax(0, 1fr) 8rem auto; } }
-@media (max-width: 1000px) { .g-dock { left: 1rem; right: 1rem; } }
-@media (max-width: 760px) {
-  .g-people li { padding-block: .7rem; }
-  .g-cards { grid-template-columns: minmax(0, 1fr); }
-  .g-week { grid-template-columns: minmax(0, 1fr); } .g-week > strong, .g-week > span, .g-none { display: none; }
-  .g-week-box { padding: .5rem; } .gc { grid-template-columns: minmax(0, 1fr) auto; min-height: 58px; align-items: center; } .gc small { display: block; grid-row: 2; } .gc span { grid-area: 1 / 2 / span 2; }
-  .g-hours li { grid-template-columns: minmax(0, 1fr) auto; gap: .3rem 1rem; padding-block: .5rem; } .g-span { grid-row: 2; grid-column: 1 / -1; } .g-step { grid-row: 3; }
-  .g-teach-row { grid-template-columns: 1fr 1fr; } .g-teach input { grid-column: 1 / -1; }
-  .gy .app-main { padding-bottom: 12rem; } .g-dock { left: .6rem; right: .6rem; bottom: .6rem; }
-  .g-people .btn { min-width: 0; }
-}
+@media (max-width: 1000px) { .g-panel .asks button, .g-panel input, .g-teach .btn { min-height: 44px; } #ask-go { right: 0; top: 0; width: 44px; height: 44px; } }
+@media (max-width: 560px) { .g-panel input { font-size: 1rem; } .g-dock > * { right: 0; } .g-panel { width: 100%; } }

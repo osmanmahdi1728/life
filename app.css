@@ -1,3 +1,6 @@
+/* Geist, for the demos that follow the real enterprise apps. Pages that don't use it never load it. */
+@font-face { font-family: "Geist"; src: url("fonts/geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
 /* The frame the project apps share: window, sidebar, cards, small charts. Each app sets its own colors in css/. */
 .ico { flex: none; width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 

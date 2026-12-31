@@ -6,12 +6,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <!-- Remove this line when the site is ready to be found. -->
   <meta name="robots" content="noindex">
-  <title>Morning Board: dashboard for a bakery chain, by Osman Mahdi</title>
-  <meta name="description" content="Most dashboards show everything and leave you to work out what matters. This one opens with a sentence, then what needs you. Change the day and watch it rewrite itself.">
+  <title>Morning Board: TV listening dashboard, by Osman Mahdi</title>
+  <meta name="description" content="Most dashboards show everything and leave you to work out what matters. This one opens with a sentence, then what needs you. Change the month and watch it rewrite itself.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Osman Mahdi">
-  <meta property="og:title" content="Morning Board: dashboard for a bakery chain, by Osman Mahdi">
-  <meta property="og:description" content="Most dashboards show everything and leave you to work out what matters. This one opens with a sentence, then what needs you. Change the day and watch it rewrite itself.">
+  <meta property="og:title" content="Morning Board: TV listening dashboard, by Osman Mahdi">
+  <meta property="og:description" content="Most dashboards show everything and leave you to work out what matters. This one opens with a sentence, then what needs you. Change the month and watch it rewrite itself.">
   <meta property="og:url" content="https://osmanmahdi-portfolio.vercel.app/board.html">
   <meta property="og:image" content="https://osmanmahdi-portfolio.vercel.app/share/board.jpg">
   <meta property="og:image:width" content="1200">
@@ -31,9 +31,9 @@
     <header class="top wrap">
       <a class="name" href="index.html">Osman Mahdi</a>
       <nav aria-label="Main">
-        <a class="roomy" href="index.html#legal">Legal</a>
         <a href="index.html#work" aria-current="true">Work</a>
         <a href="index.html#experience">Experience</a>
+        <a class="roomy" href="index.html#personal">Personal</a>
         <a href="index.html#templates">Templates</a>
         <a href="widgets.html">Widgets</a>
         <a href="resume.html">Resume</a>
@@ -43,20 +43,27 @@
   <main id="main" tabindex="-1">
     <div class="head p-board"><div class="wrap head-in">
       <h1>Morning Board</h1>
-      <div><p class="lead">This dashboard opens with a sentence and the few things that need you. Change the day and it rewrites itself. The bakery chain is invented.</p><p class="ask">Walkthrough of the design available on inquiry. <a href="mailto:osman.mahdi@outlook.com?subject=Morning%20Board">Email me</a></p></div>
+      <div><p class="lead">Leaders see what changed and the few things that need them. Switch the layout or the month and it rewrites itself. The channels and numbers are invented.</p><p class="ask">Walkthrough of the design available on inquiry. <a href="mailto:osman.mahdi@outlook.com?subject=Morning%20Board">Email me</a></p></div>
     </div></div>
     <section class="wrap demo" aria-label="Working demo">
-      <div class="app mb" id="mb">
-        <aside class="app-side">
-          <p class="app-brand"><i aria-hidden="true">M</i><span><strong>Morning Board</strong>Four bakeries</span></p>
-          <nav aria-label="Morning Board"><ul class="app-nav" id="mb-nav"></ul></nav>
-          <div><p class="app-label" id="mb-label">Shops</p><ul class="app-list" id="mb-shops" aria-labelledby="mb-label"></ul></div>
-          <div class="app-foot">
-            <div class="mb-pick" id="mb-days" role="group" aria-label="Day"></div>
-            <div class="mb-pick two" id="mb-layouts" role="group" aria-label="Layout"></div>
+      <div class="mb ledger" id="mb">
+        <aside class="mb-side">
+          <p class="mb-brand"><svg viewBox="0 0 28 28" aria-hidden="true"><rect class="bg" width="28" height="28" rx="8"/><path class="star" d="M14 5l2.200 6.800L23 14l-6.800 2.200L14 23l-2.200-6.800L5 14l6.800-2.200z"/><circle class="spot" cx="21" cy="7" r="2"/></svg><span><strong>Morning Board</strong>Listening</span></p>
+          <nav aria-label="Morning Board"><ul class="mb-list" id="mb-nav"></ul></nav>
+          <div><p class="mb-label" id="mb-label">Platforms, hours a day</p><ul class="mb-list" id="mb-platforms" aria-labelledby="mb-label"></ul></div>
+          <div class="mb-end">
+            <div class="mb-end-row"><span aria-hidden="true">Layout</span><div id="mb-layout"></div></div>
+            <div class="mb-user"><i aria-hidden="true">A</i><span><strong>Alex Morgan</strong>Invented data</span><button id="mb-theme" type="button" aria-label="Dark mode" aria-pressed="false"></button></div>
           </div>
         </aside>
-        <div class="app-main"><div class="app-view" id="mb-view"></div></div>
+        <div class="mb-main">
+          <div class="mb-bar">
+            <p class="mb-crumb" id="mb-crumb"></p>
+            <div class="mb-search"><span id="mb-search-icon"></span><input id="mb-find" type="search" maxlength="40" autocomplete="off" placeholder="Search channels and pages…" aria-label="Search channels and pages" aria-controls="mb-found"><ul class="mb-found" id="mb-found" hidden></ul></div>
+            <button class="mb-btn dark" id="mb-askbtn" type="button">Ask Morning Board</button>
+          </div>
+          <div class="mb-view" id="mb-view"></div>
+        </div>
       </div>
     </section>
     <section class="real p-board" aria-labelledby="real-title">
